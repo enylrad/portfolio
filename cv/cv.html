@@ -6,141 +6,218 @@
   <title>David Pérez Salort — CV</title>
   <meta name="robots" content="noindex">
   <!--
-    One-page PDF CV template. Renders in Spanish or English with ?lang=es|en
+    One-page, two-column PDF CV template. Renders in Spanish or English with ?lang=es|en
     and is exported to PDF with a headless browser (see README, "CV PDF" section).
+    The page is laid out in CSS px on an A4 sheet (794 × 1123 px at 96 dpi).
   -->
   <style>
     @font-face { font-family: 'Inter'; src: url('../assets/fonts/inter.woff2') format('woff2-variations'); font-weight: 100 900; }
     @font-face { font-family: 'Space Grotesk'; src: url('../assets/fonts/space-grotesk.woff2') format('woff2-variations'); font-weight: 300 700; }
 
-    :root { --ink: #0f172a; --text: #1f2937; --muted: #5b6474; --line: #dfe3ea; --accent: #0a7d42; }
-    @page { size: A4; margin: 14mm 16mm; }
+    :root {
+      --accent: #0f7a43; --ink: #16181d; --text: #2c313a; --muted: #6b7280;
+      --line: #d6ddd9; --side: #eef2f0; --side-w: 249px;
+    }
+    @page { size: A4; margin: 0; }
     * { box-sizing: border-box; }
-    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-ligatures: no-common-ligatures; }
-    body { margin: 0; background: #fff; color: var(--text); font: 400 9.4pt/1.45 'Inter', system-ui, sans-serif; }
+    /* The sidebar color is painted on the root so it always reaches the bottom edge of the sheet (and of the window on screen). */
+    html {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; font-variant-ligatures: no-common-ligatures;
+      background: linear-gradient(to right, var(--side) var(--side-w), #fff var(--side-w));
+    }
+    body { margin: 0; color: var(--text); font: 400 12.5px/1.5 'Inter', system-ui, sans-serif; }
     h1, h2, h3, p, ul { margin: 0; padding: 0; }
     ul { list-style: none; }
     a { color: inherit; text-decoration: none; }
 
-    .page { width: 178mm; }
+    .page { position: relative; display: flex; width: 794px; height: 1122px; overflow: hidden; }
 
-    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 4mm; border-bottom: 1.5px solid var(--ink); }
-    .name { font: 700 22pt/1 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: var(--ink); }
-    .role { margin-top: 1.8mm; font: 600 11pt/1.2 'Space Grotesk', sans-serif; color: var(--accent); }
-    .contact { text-align: right; font-size: 8.8pt; line-height: 1.6; color: var(--muted); }
-    .summary { margin-top: 4mm; font-size: 9.6pt; }
+    /* ---------- Sidebar ---------- */
+    .side { flex: none; width: var(--side-w); padding: 44px 24px 36px 34px; }
+    .side-sec + .side-sec { margin-top: 26px; }
+    .side-title {
+      margin-bottom: 11px;
+      font: 700 11px/1 'Space Grotesk', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+    }
 
-    .chips { margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.6mm; }
-    .chips li { padding: .7mm 2.2mm; border: 1px solid #c9d0da; border-radius: 1mm; font-size: 8.6pt; font-weight: 600; color: var(--ink); }
+    .contact li { display: flex; align-items: center; gap: 9px; font-size: 11.6px; line-height: 1.25; color: var(--text); }
+    .contact li + li { margin-top: 8px; }
+    .contact a { color: var(--accent); font-weight: 500; }
+    .contact svg { flex: none; width: 13px; height: 13px; fill: var(--accent); }
 
-    .sec { margin-top: 6mm; }
+    .skill-group + .skill-group { margin-top: 11px; }
+    .skill-label { margin-bottom: 5px; font: 500 11.4px/1.2 'Inter', sans-serif; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chips li { padding: 3px 7px; background: #fff; border: 1px solid var(--line); font-size: 11px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+
+    .edu li + li { margin-top: 10px; }
+    .edu b { display: block; font-size: 11.6px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .edu span { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+    .certs { margin-top: 12px; }
+    .certs b { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .certs p { margin-top: 2px; font-size: 11px; line-height: 1.45; color: var(--text); }
+
+    .langs li { display: flex; justify-content: space-between; gap: 8px; font-size: 11.6px; }
+    .langs li + li { margin-top: 6px; }
+    .langs span:first-child { color: var(--ink); font-weight: 500; }
+    .langs span:last-child { color: var(--muted); text-align: right; }
+
+    /* ---------- Main column ---------- */
+    .main { flex: 1; padding: 44px 46px 36px 42px; }
+    .name { font: 700 31px/1 'Space Grotesk', sans-serif; letter-spacing: -.02em; color: var(--ink); }
+    .role { margin-top: 9px; font: 600 14px/1.3 'Space Grotesk', sans-serif; color: var(--accent); }
+    .summary { margin-top: 14px; font-size: 12.6px; line-height: 1.6; color: var(--text); }
+
+    .sec { margin-top: 24px; }
     .sec-title {
-      margin-bottom: 3mm; padding-bottom: 1.2mm; border-bottom: 1px solid var(--line);
-      font: 700 8.6pt/1 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
-      font-variant-ligatures: none;
+      margin-bottom: 14px; padding-bottom: 7px; border-bottom: 1px solid var(--ink);
+      font: 700 13px/1 'Space Grotesk', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
     }
 
     .job { break-inside: avoid; }
-    .job + .job { margin-top: 3.8mm; }
-    .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
-    .job h3 { font: 600 10.4pt/1.3 'Space Grotesk', sans-serif; color: var(--ink); }
-    .job h3 span { font-weight: 500; color: var(--muted); }
-    .job-date { flex: none; font-size: 8.8pt; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .job ul { margin-top: 1.2mm; display: grid; gap: .5mm; }
-    .job li { position: relative; padding-left: 4mm; }
-    .job li::before { content: ''; position: absolute; left: .6mm; top: .6em; width: 1.3mm; height: 1.3mm; background: var(--accent); }
-    .job-tech { margin-top: 1.1mm; font-size: 8.6pt; color: var(--muted); }
-    .job-tech b { font-weight: 600; color: var(--text); }
-
-    .rows p + p { margin-top: 1.3mm; }
-    .rows b { font-weight: 600; color: var(--ink); }
+    .job + .job { margin-top: 17px; }
+    .job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .job h3 { font: 600 14px/1.3 'Space Grotesk', sans-serif; color: var(--ink); }
+    .job-date { flex: none; font-size: 11.6px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .job-org { margin-top: 2px; font-size: 11.8px; color: var(--muted); }
+    .job-org b { font-weight: 600; color: var(--text); }
+    .job ul { margin-top: 6px; display: grid; gap: 3px; }
+    .job li { position: relative; padding-left: 15px; font-size: 12.2px; line-height: 1.5; color: var(--text); }
+    .job li::before { content: ''; position: absolute; left: 1px; top: .58em; width: 5px; height: 5px; background: var(--accent); }
   </style>
 </head>
 <body>
   <main class="page" id="cv"></main>
 
   <script>
-    const KEY_TECH = ['Kotlin', 'Kotlin Multiplatform', 'Jetpack Compose', 'Coroutines', 'Flow', 'Hilt', 'Koin', 'Dagger 2', 'Room', 'Retrofit', 'Ktor', 'Bluetooth', 'MVVM', 'Clean Architecture'];
+    // Contact icons (16×16 viewBox), filled with the accent color.
+    const ICONS = {
+      pin: 'M8 0a5.5 5.5 0 0 0-5.5 5.5C2.5 9.6 8 16 8 16s5.5-6.4 5.5-10.5A5.5 5.5 0 0 0 8 0Zm0 7.8a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z',
+      mail: 'M1 3h14a1 1 0 0 1 1 1v.4L8 9 0 4.4V4a1 1 0 0 1 1-1Zm-1 3.2 8 4.6 8-4.6V12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V6.2Z',
+      linkedin: 'M1.5 0h13A1.5 1.5 0 0 1 16 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0Zm1 6v7.5h2.4V6H2.5Zm1.2-3.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM6.4 6v7.5h2.4V9.8c0-1 .2-1.9 1.4-1.9s1.2 1.1 1.2 2v3.6h2.4V9.4c0-2-.4-3.6-2.8-3.6-1.1 0-1.9.6-2.2 1.2V6H6.4Z',
+      github: 'M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z',
+      web: 'M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm5.9 7.2h-2.6a12 12 0 0 0-1.1-5 6.4 6.4 0 0 1 3.7 5ZM8 1.7c.7.9 1.6 2.8 1.7 5.5H6.3C6.4 4.5 7.3 2.6 8 1.7ZM5.8 2.2a12 12 0 0 0-1.1 5H2.1a6.4 6.4 0 0 1 3.7-5Zm-3.7 6.6h2.6a12 12 0 0 0 1.1 5 6.4 6.4 0 0 1-3.7-5ZM8 14.3c-.7-.9-1.6-2.8-1.7-5.5h3.4c-.1 2.7-1 4.6-1.7 5.5Zm2.2-.5a12 12 0 0 0 1.1-5h2.6a6.4 6.4 0 0 1-3.7 5Z',
+    };
+
+    // Contact details. Deliberately no phone number: this PDF is public on the website.
+    const CONTACT = [
+      ['mail', 'david.perez.salort@gmail.com', 'mailto:david.perez.salort@gmail.com'],
+      ['linkedin', 'linkedin.com/in/davidperezsalort', 'https://www.linkedin.com/in/davidperezsalort/'],
+      ['github', 'github.com/enylrad', 'https://github.com/enylrad'],
+      ['web', 'dperez.dev', 'https://dperez.dev'],
+    ];
+
+    // Skill chips per group; the group labels are translated.
+    const SKILLS = (label) => [
+      [label.langs, ['Kotlin', 'Java', 'Dart']],
+      ['Android', ['Jetpack Compose', 'Coroutines', 'Flow', 'Room', 'Retrofit', 'Ktor', 'Bluetooth']],
+      [label.arch, ['Kotlin Multiplatform', 'MVVM', 'Clean Architecture', 'Hilt · Koin · Dagger 2']],
+      [label.tools, ['Gradle', 'Git', 'TeamCity', 'SonarQube', 'Firebase', 'Flutter', label.ai]],
+    ];
 
     const DATA = {
       es: {
-        role: 'Senior Android Software Engineer',
+        role: 'Senior Android Engineer · Kotlin, KMP y automoción',
         location: 'Galicia, España · Remoto',
-        summary: 'Desarrollador Android con más de 10 años de experiencia, los últimos 7 como Senior en automoción y movilidad. Especializado en Kotlin, arquitectura de apps y software para vehículos; actualmente en proyectos de Stellantis.',
-        techLabel: 'Tecnologías',
-        expT: 'Experiencia',
+        summary: 'Desarrollador Android desde 2015, especializado en Kotlin y en arquitectura de apps. Los últimos tres años he construido software Android para plataformas de vehículo de Stellantis, desde la conectividad Bluetooth dispositivo-vehículo hasta lógica compartida con Kotlin Multiplatform. Antes fui el único desarrollador Android detrás de 12 apps de cliente en Google Play, entre ellas LaLiga Fantasy MARCA. Me apoyo en IA (Claude, GitHub Copilot, Gemini) en el día a día para code reviews, refactorización y mejora continua.',
+        t: { contact: 'Contacto', skills: 'Aptitudes', edu: 'Formación', langs: 'Idiomas', exp: 'Experiencia' },
+        skillLabels: { langs: 'Lenguajes', arch: 'Arquitectura', tools: 'Herramientas', ai: 'Desarrollo con IA' },
+        edu: [
+          ['Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)', 'IES Número 1 · 2013 – 2015'],
+          ['Técnico Superior en Administración de Sistemas en Red (ASIR)', 'IES Pere Maria Orts i Bosch · 2011 – 2013'],
+        ],
+        certsT: 'Certificaciones',
+        certs: 'Clean Code (Fundae, 2020) · CCNA Exploration (Cisco, 2012)',
+        langs: [['Español', 'Nativo'], ['Catalán', 'Nativo'], ['Inglés', 'Profesional básico']],
         jobs: [
-          ['Senior Android Engineer', 'Coremain · Stellantis', 'Jun 2024 — Actualidad', [
-            'Desarrollo Android nativo para plataformas de vehículo.',
-            'Lógica compartida entre plataformas con Kotlin Multiplatform.',
-            'Calidad continua: code reviews, TeamCity y SonarQube.'],
-            'Kotlin, KMP, Jetpack Compose, Coroutines, Flow, Koin, TeamCity, SonarQube'],
-          ['Senior Android Engineer', 'SIVSA · Stellantis', 'Mar 2023 — May 2024', [
-            'Conectividad dispositivo-vehículo: implementación de protocolos Bluetooth.',
-            'Funcionalidades en Kotlin sobre arquitectura MVVM.'],
-            'Kotlin, Bluetooth, MVVM'],
-          ['Senior Android Engineer', 'SIVSA · Proyecto OMNI', 'Oct 2019 — Feb 2023', [
-            'Refactorización de arquitectura hacia patrones modernos y mantenibles.',
-            'Code reviews, buenas prácticas de equipo e integraciones de CI/CD.'],
-            'Kotlin, Java, CI/CD'],
-          ['Android Developer', 'zinkers.io', 'Mar 2016 — Jun 2019', [
-            'Único desarrollador Android: 12 apps de cliente, del diseño a Google Play y su mantenimiento.',
-            'Apps: LaLiga Fantasy MARCA, SmartStation (white-label con product flavors), Padeltrack, Bingo Falomir, Styloo, Haulap, IOBI Cloud.'],
-            'Kotlin, Java, MVP, MVVM, Dagger 2, Retrofit, RxJava, Room, Firebase, Crashlytics'],
-          ['Android Developer (prácticas)', 'Incomar Informática', 'Mar 2015 — May 2015', [
-            'App nativa de gestión de gastos con servicios web JSON y back-end en PHP y MySQL.'],
-            ''],
-        ],
-        stackT: 'Stack',
-        stack: [
-          ['Arquitectura', 'MVVM, MVP, Clean Code'],
-          ['Herramientas', 'Gradle, Git, TeamCity, SonarQube, Jira, Firebase, Crashlytics'],
-          ['También', 'Java, RxJava, Flutter · IA en el día a día (Claude, GitHub Copilot, Gemini)'],
-        ],
-        otherT: 'Formación e idiomas',
-        other: [
-          ['Formación', 'Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM), 2015 · Técnico Superior en Administración de Sistemas en Red (ASIR), 2013'],
-          ['Idiomas', 'Español (nativo) · Inglés (profesional básico) · Gallego y catalán'],
+          {
+            role: 'Senior Android Engineer en Stellantis', date: 'Mar 2023 — Actualidad',
+            org: '<b>Coremain</b> (2024 – actualidad) · <b>SIVSA</b> (2023 – 2024) · Remoto',
+            bullets: [
+              'Funcionalidades Android nativas para plataformas de vehículo de Stellantis con Kotlin, Jetpack Compose, Coroutines y Flow.',
+              'Lógica de negocio compartida entre plataformas con Kotlin Multiplatform.',
+              'Conectividad dispositivo-vehículo: implementación de protocolos Bluetooth para la comunicación con el vehículo.',
+              'Control de calidad continuo mediante code reviews, CI en TeamCity y SonarQube.',
+            ],
+          },
+          {
+            role: 'Senior Android Engineer · OMNI', date: 'Oct 2019 — Feb 2023',
+            org: '<b>SIVSA</b> · Remoto',
+            bullets: [
+              'Evolución y mantenimiento de la app Android de OMNI durante tres años y medio.',
+              'Refactorización de una arquitectura legacy compleja hacia patrones modernos y mantenibles en Kotlin y Java.',
+              'Impulso de code reviews, buenas prácticas de equipo e integraciones de CI/CD.',
+            ],
+          },
+          {
+            role: 'Android Developer', date: 'Mar 2016 — Jun 2019',
+            org: '<b>zinkers.io</b> · Pedreguer, Alicante',
+            bullets: [
+              'Único desarrollador Android: 12 apps de cliente desde el diseño hasta Google Play y su mantenimiento.',
+              'Publiqué LaLiga Fantasy MARCA, Padeltrack (tiempo real con Socket.io), Bingo Falomir, Styloo, Haulap e IOBI Cloud.',
+              'Construí SmartStation, plataforma white-label para gasolineras: un solo código, una app por cliente con product flavors de Gradle.',
+              'Coordinación con equipos de iOS, back-end y diseño; estabilidad monitorizada con Crashlytics.',
+            ],
+          },
+          {
+            role: 'Android Developer (prácticas)', date: 'Mar 2015 — May 2015',
+            org: '<b>Incomar Informática</b> · Dénia, Alicante',
+            bullets: [
+              'App nativa de gestión de gastos para una flota de taxis, con servicios web JSON y back-end en PHP y MySQL.',
+            ],
+          },
         ],
       },
       en: {
-        role: 'Senior Android Software Engineer',
+        role: 'Senior Android Engineer · Kotlin, KMP & Automotive',
         location: 'Galicia, Spain · Remote',
-        summary: 'Android developer with 10+ years of experience, the last 7 as a Senior in automotive and mobility. Specialised in Kotlin, app architecture and in-vehicle software; currently working on Stellantis projects.',
-        techLabel: 'Tech',
-        expT: 'Experience',
+        summary: 'Android developer since 2015, specialised in Kotlin and app architecture. For the last three years I have built Android software for Stellantis vehicle platforms, from device-to-vehicle Bluetooth connectivity to shared logic in Kotlin Multiplatform. Before that, I was the sole Android developer behind 12 client apps on Google Play, including LaLiga Fantasy MARCA. I work with AI tools (Claude, GitHub Copilot, Gemini) as part of my daily workflow for code reviews, refactoring and continuous improvement.',
+        t: { contact: 'Contact', skills: 'Skills', edu: 'Education', langs: 'Languages', exp: 'Experience' },
+        skillLabels: { langs: 'Languages', arch: 'Architecture', tools: 'Tooling', ai: 'AI-assisted dev' },
+        edu: [
+          ['Higher Technician in Multiplatform App Development (DAM)', 'IES Número 1 · 2013 – 2015'],
+          ['Higher Technician in Network Systems Administration (ASIR)', 'IES Pere Maria Orts i Bosch · 2011 – 2013'],
+        ],
+        certsT: 'Certifications',
+        certs: 'Clean Code (Fundae, 2020) · CCNA Exploration (Cisco, 2012)',
+        langs: [['Spanish', 'Native'], ['Catalan', 'Native'], ['English', 'Basic professional']],
         jobs: [
-          ['Senior Android Engineer', 'Coremain · Stellantis', 'Jun 2024 — Present', [
-            'Native Android development for vehicle platforms.',
-            'Shared cross-platform logic with Kotlin Multiplatform.',
-            'Continuous quality: code reviews, TeamCity and SonarQube.'],
-            'Kotlin, KMP, Jetpack Compose, Coroutines, Flow, Koin, TeamCity, SonarQube'],
-          ['Senior Android Engineer', 'SIVSA · Stellantis', 'Mar 2023 — May 2024', [
-            'Device-to-vehicle connectivity: implemented Bluetooth protocols.',
-            'Kotlin features on an MVVM architecture.'],
-            'Kotlin, Bluetooth, MVVM'],
-          ['Senior Android Engineer', 'SIVSA · OMNI project', 'Oct 2019 — Feb 2023', [
-            'Refactored the architecture towards modern, maintainable patterns.',
-            'Code reviews, team best practices and CI/CD integrations.'],
-            'Kotlin, Java, CI/CD'],
-          ['Android Developer', 'zinkers.io', 'Mar 2016 — Jun 2019', [
-            'Sole Android developer: 12 client apps, from design to Google Play release and maintenance.',
-            'Apps: LaLiga Fantasy MARCA, SmartStation (white-label with product flavors), Padeltrack, Bingo Falomir, Styloo, Haulap, IOBI Cloud.'],
-            'Kotlin, Java, MVP, MVVM, Dagger 2, Retrofit, RxJava, Room, Firebase, Crashlytics'],
-          ['Android Developer (internship)', 'Incomar Informática', 'Mar 2015 — May 2015', [
-            'Native expense-management app with JSON web services and a PHP and MySQL back end.'],
-            ''],
-        ],
-        stackT: 'Stack',
-        stack: [
-          ['Architecture', 'MVVM, MVP, Clean Code'],
-          ['Tools', 'Gradle, Git, TeamCity, SonarQube, Jira, Firebase, Crashlytics'],
-          ['Also', 'Java, RxJava, Flutter · AI in daily work (Claude, GitHub Copilot, Gemini)'],
-        ],
-        otherT: 'Education & languages',
-        other: [
-          ['Education', 'Higher Diploma in Cross-Platform Application Development (DAM), 2015 · Higher Diploma in Networked Systems Administration (ASIR), 2013'],
-          ['Languages', 'Spanish (native) · English (limited working proficiency) · Galician and Catalan'],
+          {
+            role: 'Senior Android Engineer at Stellantis', date: 'Mar 2023 — Present',
+            org: '<b>Coremain</b> (2024 – present) · <b>SIVSA</b> (2023 – 2024) · Remote',
+            bullets: [
+              'Native Android features for Stellantis vehicle platforms in Kotlin, Jetpack Compose, Coroutines and Flow.',
+              'Shared business logic across platforms with Kotlin Multiplatform.',
+              'Device-to-vehicle connectivity: implemented Bluetooth protocols for vehicle communication.',
+              'Continuous quality through code reviews, TeamCity CI and SonarQube.',
+            ],
+          },
+          {
+            role: 'Senior Android Engineer · OMNI', date: 'Oct 2019 — Feb 2023',
+            org: '<b>SIVSA</b> · Remote',
+            bullets: [
+              'Evolved and maintained the OMNI Android app over three and a half years.',
+              'Refactored a complex legacy architecture toward modern, maintainable patterns in Kotlin and Java.',
+              'Drove code reviews, team best practices and CI/CD integrations.',
+            ],
+          },
+          {
+            role: 'Android Developer', date: 'Mar 2016 — Jun 2019',
+            org: '<b>zinkers.io</b> · Pedreguer, Alicante',
+            bullets: [
+              'Sole Android developer: 12 client apps taken from design to Google Play release and maintenance.',
+              'Shipped LaLiga Fantasy MARCA, Padeltrack (real-time with Socket.io), Bingo Falomir, Styloo, Haulap and IOBI Cloud.',
+              'Built SmartStation, a white-label gas-station platform: one codebase, one app per client via Gradle product flavors.',
+              'Worked alongside iOS, back-end and design teams; stability tracked with Crashlytics.',
+            ],
+          },
+          {
+            role: 'Android Developer (Internship)', date: 'Mar 2015 — May 2015',
+            org: '<b>Incomar Informática</b> · Dénia, Alicante',
+            bullets: [
+              'Native app for taxi-fleet expense management, with JSON web services and a PHP/MySQL back-end.',
+            ],
+          },
         ],
       },
     };
@@ -151,42 +228,56 @@
     document.title = `David Pérez Salort — CV (${lang.toUpperCase()})`;
 
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-    const rows = (list) => `<div class="rows">${list.map(([k, v]) => `<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}</div>`;
+    const icon = (name) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
 
     document.getElementById('cv').innerHTML = `
-      <header class="head">
-        <div>
+      <aside class="side">
+        <section class="side-sec">
+          <h2 class="side-title">${esc(d.t.contact)}</h2>
+          <ul class="contact">
+            <li>${icon('pin')}<span>${esc(d.location)}</span></li>
+            ${CONTACT.map(([ic, label, href]) => `<li>${icon(ic)}<a href="${href}">${esc(label)}</a></li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="side-sec">
+          <h2 class="side-title">${esc(d.t.skills)}</h2>
+          ${SKILLS(d.skillLabels).map(([label, chips]) => `
+            <div class="skill-group">
+              <p class="skill-label">${esc(label)}</p>
+              <ul class="chips">${chips.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+            </div>`).join('')}
+        </section>
+
+        <section class="side-sec">
+          <h2 class="side-title">${esc(d.t.edu)}</h2>
+          <ul class="edu">${d.edu.map(([title, where]) => `<li><b>${esc(title)}</b><span>${esc(where)}</span></li>`).join('')}</ul>
+          <div class="certs"><b>${esc(d.certsT)}</b><p>${esc(d.certs)}</p></div>
+        </section>
+
+        <section class="side-sec">
+          <h2 class="side-title">${esc(d.t.langs)}</h2>
+          <ul class="langs">${d.langs.map(([l, lvl]) => `<li><span>${esc(l)}</span><span>${esc(lvl)}</span></li>`).join('')}</ul>
+        </section>
+      </aside>
+
+      <div class="main">
+        <header>
           <h1 class="name">David Pérez Salort</h1>
           <p class="role">${esc(d.role)}</p>
-        </div>
-        <p class="contact">
-          ${esc(d.location)}<br>
-          <a href="mailto:david.perez.salort@gmail.com">david.perez.salort@gmail.com</a><br>
-          <a href="https://www.linkedin.com/in/davidperezsalort/">linkedin.com/in/davidperezsalort</a> · <a href="https://github.com/enylrad">github.com/enylrad</a>
-        </p>
-      </header>
-      <p class="summary">${esc(d.summary)}</p>
-      <ul class="chips">${KEY_TECH.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+          <p class="summary">${esc(d.summary)}</p>
+        </header>
 
-      <section class="sec">
-        <h2 class="sec-title">${esc(d.expT)}</h2>
-        ${d.jobs.map(([role, org, date, bullets, tech]) => `
-          <article class="job">
-            <div class="job-top"><h3>${esc(role)} <span>· ${esc(org)}</span></h3><span class="job-date">${esc(date)}</span></div>
-            <ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
-            ${tech ? `<p class="job-tech"><b>${esc(d.techLabel)}:</b> ${esc(tech)}</p>` : ''}
-          </article>`).join('')}
-      </section>
-
-      <section class="sec">
-        <h2 class="sec-title">${esc(d.stackT)}</h2>
-        ${rows(d.stack)}
-      </section>
-
-      <section class="sec">
-        <h2 class="sec-title">${esc(d.otherT)}</h2>
-        ${rows(d.other)}
-      </section>
+        <section class="sec">
+          <h2 class="sec-title">${esc(d.t.exp)}</h2>
+          ${d.jobs.map((j) => `
+            <article class="job">
+              <div class="job-top"><h3>${esc(j.role)}</h3><span class="job-date">${esc(j.date)}</span></div>
+              <p class="job-org">${j.org}</p>
+              <ul>${j.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+            </article>`).join('')}
+        </section>
+      </div>
     `;
   </script>
 </body>

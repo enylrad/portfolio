@@ -56,17 +56,19 @@ Konami code (↑↑↓↓←→←→BA) or clicking the footer droid opens "Dro
 
 ## CV PDF
 
-The "Download CV" button serves `cv/David-Perez-Salort-CV-ES.pdf` or `-EN.pdf` depending on the active language. The PDFs are generated from `cv/cv.html`: a single page focused on experience and technologies, in ES/EN via `?lang=`. To regenerate them, with the local server running:
+The "Download CV" button serves `cv/David-Perez-Salort-CV-ES.pdf` or `-EN.pdf` depending on the active language. The PDFs are generated from `cv/cv.html`: a single A4 page in two columns (a sidebar with contact, skills, education and languages; the main column with the summary and experience), in ES/EN via `?lang=`. All the copy lives in the `DATA` object of that file. The CV deliberately has no phone number, since the PDF is public.
+
+To regenerate them, run from the repo root (Git Bash) with the local server running. The output path must be absolute, because Edge does not resolve relative paths:
 
 ```bash
 EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 for L in es en; do
   "$EDGE" --headless=new --no-pdf-header-footer --virtual-time-budget=6000 \
-    --print-to-pdf="cv/David-Perez-Salort-CV-${L^^}.pdf" "http://localhost:8000/cv/cv.html?lang=$L"
+    --print-to-pdf="$(pwd -W)/cv/David-Perez-Salort-CV-${L^^}.pdf" "http://localhost:8000/cv/cv.html?lang=$L"
 done
 ```
 
-If you change the experience or the stack on the site, update `cv/cv.html` as well and regenerate the PDFs.
+If you change the experience or the stack on the site, update `cv/cv.html` as well and regenerate the PDFs. Check that each one still fits on one page.
 
 ## Deploying to Firebase Hosting
 
