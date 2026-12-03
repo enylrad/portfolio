@@ -146,7 +146,7 @@ export const en = {
   'lang.esLevel': 'Native',
   'lang.en': 'English',
   'lang.enLevel': 'Professional working proficiency',
-  'lang.more': 'I also speak Galician and Catalan.',
+  'lang.more': 'I also speak Catalan and fully understand Galician.',
 
   'contact.kicker': 'Contact',
   'contact.title': "Let's build something solid.",
