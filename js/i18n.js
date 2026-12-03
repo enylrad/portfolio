@@ -140,7 +140,6 @@ export const en = {
   'edu.degrees': 'Qualifications & certifications',
   'edu.d1': 'Higher Diploma in Cross-Platform Application Development (DAM)',
   'edu.d2': 'Higher Diploma in Networked Computer Systems Administration (ASIR)',
-  'edu.d3': 'Diploma in Electrical Equipment and Installations',
   'edu.c4': 'CCNA Exploration: Network Fundamentals, LAN Switching and Wireless, Routing Protocols',
   'edu.langs': 'Languages',
   'lang.es': 'Spanish',
