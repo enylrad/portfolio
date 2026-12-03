@@ -686,7 +686,7 @@ main, .footer { position: relative; z-index: 1; }
 .case-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .cart[data-context="auto"] { --cc: var(--accent-2); }
 .cart.case h3 { font: 600 1.2rem/1.25 var(--font-display); letter-spacing: -.02em; }
-.case-body { flex: 1; margin: 12px 20px 0; display: grid; gap: 4px; }
+.case-body { flex: 1; margin: 12px 20px 0; display: grid; align-content: start; gap: 4px; }
 .case-body dt { margin-top: 8px; font: 600 .78rem/1 var(--font-pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
 .case-body dt:first-child { margin-top: 0; }
 .case-body dd { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }

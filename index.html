@@ -190,13 +190,14 @@
     .<span class="f">stateIn</span>(viewModelScope,
         <span class="f">WhileSubscribed</span>(5_000), <span class="t">Idle</span>)
 
-<span class="k">fun</span> <span class="f">connect</span>(car: <span class="t">Car</span>) =
+<span class="k">fun</span> <span class="f">connect</span>(car: <span class="t">Car</span>) {
     viewModelScope.<span class="f">launch</span> {
         link.<span class="f">connect</span>(car)
-    }</code></pre>
+    }
+}</code></pre>
             </div>
             <span aria-hidden="true" class="float-chip chip-a">Kotlin</span>
-            <span aria-hidden="true" class="float-chip chip-b">Jetpack Compose</span>
+            <span aria-hidden="true" class="float-chip chip-b">Coroutines</span>
             <span aria-hidden="true" class="float-chip chip-c">Bluetooth</span>
           </div>
         </div>
@@ -208,7 +209,7 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Kotlin</span><span>Kotlin Multiplatform</span><span>Jetpack Compose</span><span>Coroutines</span><span>Flow</span><span>Hilt</span><span>Room</span><span>Ktor</span><span>Bluetooth</span><span>Gradle</span><span>TeamCity</span><span>SonarQube</span><span>Flutter</span><span>GitHub Copilot</span>
+        <span>Kotlin</span><span>Kotlin Multiplatform</span><span>Jetpack Compose</span><span>Coroutines</span><span>Flow</span><span>Hilt</span><span>Room</span><span>Ktor</span><span>Bluetooth</span><span>Gradle</span><span>TeamCity</span><span>SonarQube</span><span>Koin</span><span>JUnit</span><span>MockK</span>
       </div>
     </div>
 
@@ -231,10 +232,10 @@
           <p class="section-kicker reveal">01 — <span data-i18n="about.kicker">Perfil</span></p>
           <h2 class="section-title" id="about-title"><span class="mask"><span data-i18n="about.title">Android nativo por oficio. Mejora continua por convicción.</span></span></h2>
           <p class="reveal" data-i18n="about.p1">Mi interés por la tecnología empezó pronto: montando mis propios ordenadores y explorando el diseño 3D. En la programación encontré el terreno donde unir creatividad y resolución de problemas.</p>
-          <p class="reveal" data-i18n="about.p2">Desde 2015 me dedico al desarrollo Android. Empecé con Java y hoy trabajo con Kotlin, Jetpack Compose, Coroutines y Flow, aplicando arquitecturas limpias y buenas prácticas para construir productos robustos, mantenibles y de alto rendimiento. Mi etapa con Flutter me aportó una visión multiplataforma que sigo aplicando al diseñar soluciones.</p>
+          <p class="reveal" data-i18n="about.p2">Desde 2015 me dedico al desarrollo Android. Empecé con Java y hoy trabajo con Kotlin, Jetpack Compose, Coroutines y Flow. Los últimos años los he dedicado al software de vehículo: conectividad Bluetooth entre el teléfono y el coche, y lógica compartida con Kotlin Multiplatform. Mi etapa con Flutter me dio la visión multiplataforma que hoy aplico con KMP.</p>
           <p class="reveal" data-i18n="about.p3">Me gusta aprender cada día y usar las herramientas que me hacen mejor, la IA incluida, para cuidar la calidad de cada entrega.</p>
           <ul class="about-pillars reveal">
-            <li><strong data-i18n="about.pillar1t">Calidad</strong><span data-i18n="about.pillar1">Código limpio, revisado y testeable.</span></li>
+            <li><strong data-i18n="about.pillar1t">Calidad</strong><span data-i18n="about.pillar1">Código revisado y cubierto por tests.</span></li>
             <li><strong data-i18n="about.pillar2t">Arquitectura</strong><span data-i18n="about.pillar2">Soluciones escalables y fáciles de mantener.</span></li>
             <li><strong data-i18n="about.pillar3t">Mejora continua</strong><span data-i18n="about.pillar3">Aprender cada día, con las mejores herramientas.</span></li>
           </ul>
@@ -272,7 +273,7 @@
           <div class="skill-group">
             <h3 class="skill-group-title reveal"><span class="sg-index">C</span><span data-i18n="skills.data">Conectividad y datos</span></h3>
             <ul class="tech-grid">
-              <li class="tech-card reveal" style="--c:#3b82f6"><span class="tech-icon">Bt</span><span class="tech-name">Bluetooth</span><span class="tech-desc" data-i18n="tech.bt">Clásico (vehículo) y BLE</span></li>
+              <li class="tech-card reveal" style="--c:#3b82f6"><span class="tech-icon">Bt</span><span class="tech-name">Bluetooth</span><span class="tech-desc" data-i18n="tech.bt">Vehículo y dispositivos BLE</span></li>
               <li class="tech-card reveal" style="--c:#34d399"><span class="tech-icon">Rm</span><span class="tech-name">Room</span><span class="tech-desc" data-i18n="tech.room">Persistencia local</span></li>
               <li class="tech-card reveal" style="--c:#a78bfa"><span class="tech-icon">Kr</span><span class="tech-name">Ktor</span><span class="tech-desc" data-i18n="tech.ktor">Cliente HTTP asíncrono</span></li>
             </ul>
@@ -308,7 +309,7 @@
           <div class="extra-block extra-ai reveal">
             <h3><span class="ai-spark" aria-hidden="true">✦</span> <span data-i18n="skills.aiTitle">IA en mi flujo de trabajo</span></h3>
             <ul class="pill-list">
-              <li>Claude</li><li>GitHub Copilot</li><li>Gemini</li><li data-i18n="skills.aiAssistants">Asistentes de código con IA</li>
+              <li>Claude</li><li>GitHub Copilot</li><li>Gemini</li>
             </ul>
             <p data-i18n="skills.aiText">La uso para acelerar revisiones, refactorizaciones y la mejora continua, siempre con criterio de ingeniería: todo lo que genera pasa por review y tests.</p>
           </div>
@@ -335,11 +336,11 @@
               <p class="tl-highlight" data-i18n="exp.hlAuto">Integración de software automotriz</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">Coremain · <span data-i18n="exp.stellantis">Proyecto Stellantis</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e1.summary">Software Android para las plataformas de vehículo de Stellantis, con parte de la lógica de negocio compartida entre plataformas.</p>
+              <p data-i18n="exp.e1.summary">Software Android para las plataformas de vehículo de Stellantis.</p>
               <ul>
-                <li data-i18n="exp.e1.b1">Funcionalidades nativas en Kotlin con Jetpack Compose, Coroutines y Flow, integradas en plataformas de vehículo.</li>
-                <li data-i18n="exp.e1.kmp">Lógica de negocio en módulos Kotlin Multiplatform: qué se comparte y qué se queda nativo, con el límite definido por interfaces e inyección con Koin.</li>
-                <li data-i18n="exp.e1.b3">Calidad en cada entrega: tests unitarios (JUnit, MockK, coroutines-test), code reviews, CI en TeamCity y análisis con SonarQube.</li>
+                <li data-i18n="exp.e1.b1">Funcionalidades nativas en Kotlin con Jetpack Compose, Coroutines y Flow para plataformas de vehículo.</li>
+                <li data-i18n="exp.e1.kmp">Desarrollo de los módulos Kotlin Multiplatform que comparten la lógica de negocio entre plataformas.</li>
+                <li data-i18n="exp.e1.b3">Calidad en cada entrega: tests unitarios, code reviews, CI en TeamCity y SonarQube.</li>
               </ul>
               <ul class="tl-tags"><li>Kotlin</li><li>KMP</li><li>Compose</li><li>Koin</li><li>Coroutines</li><li>JUnit</li><li>TeamCity</li><li>SonarQube</li></ul>
             </article>
@@ -352,12 +353,12 @@
               <p class="tl-highlight" data-i18n="exp.hlBt">Conectividad Bluetooth</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">SIVSA · <span data-i18n="exp.stellantis">Proyecto Stellantis</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e2.summary">Conectividad entre el teléfono y el vehículo sobre Bluetooth clásico, dentro del ecosistema de Stellantis.</p>
+              <p data-i18n="exp.e2.summary">Conectividad Bluetooth entre el teléfono y el vehículo, dentro del ecosistema de Stellantis.</p>
               <ul>
-                <li data-i18n="exp.e2.b1">Implementación de protocolos de Bluetooth clásico para la comunicación entre el dispositivo y las plataformas de vehículo.</li>
-                <li data-i18n="exp.e2.b2">Funcionalidades en Kotlin sobre MVVM, con la lógica de conexión separada de la capa de presentación.</li>
+                <li data-i18n="exp.e2.b1">Implementación de la comunicación Bluetooth entre el dispositivo y las plataformas de vehículo.</li>
+                <li data-i18n="exp.e2.b2">Funcionalidades en Kotlin sobre arquitectura MVVM.</li>
               </ul>
-              <ul class="tl-tags"><li>Bluetooth Classic</li><li>Kotlin</li><li>MVVM</li><li data-i18n="exp.tagAuto">Automoción</li></ul>
+              <ul class="tl-tags"><li>Bluetooth</li><li>Kotlin</li><li>MVVM</li><li data-i18n="exp.tagAuto">Automoción</li></ul>
             </article>
           </li>
 
@@ -368,11 +369,11 @@
               <p class="tl-highlight" data-i18n="exp.hlArch">Arquitectura y mantenimiento</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">SIVSA · <span data-i18n="exp.omni">Proyecto OMNI</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e3.summary">Tres años y medio evolucionando la app Android de OMNI en producción, con comunicación con dispositivos por Bluetooth Low Energy.</p>
+              <p data-i18n="exp.e3.summary">Evolución de la app Android de OMNI en producción durante tres años y medio.</p>
               <ul>
-                <li data-i18n="exp.e3.b1">Refactorización de una arquitectura legacy compleja hacia patrones modernos y mantenibles en Kotlin y Java, con la app en producción.</li>
+                <li data-i18n="exp.e3.b1">Migración de una base de código legacy en Java hacia Kotlin y patrones modernos y mantenibles.</li>
                 <li data-i18n="exp.e3.ble">Comunicación con dispositivos por Bluetooth Low Energy (BLE).</li>
-                <li data-i18n="exp.e3.b2">Impulso de code reviews y buenas prácticas dentro del equipo, e integraciones de CI/CD.</li>
+                <li data-i18n="exp.e3.b2">Code reviews, buenas prácticas de equipo e integraciones de CI/CD.</li>
               </ul>
               <ul class="tl-tags"><li>Kotlin</li><li>Java</li><li>BLE</li><li>CI/CD</li><li>Code review</li></ul>
             </article>
@@ -426,33 +427,33 @@
             <h3 data-i18n="cases.bt.title">Conectividad teléfono–vehículo</h3>
             <dl class="case-body">
               <dt data-i18n="cases.challenge">Reto</dt>
-              <dd data-i18n="cases.bt.challenge">Que el teléfono y la plataforma del vehículo se entiendan por Bluetooth clásico, donde el emparejamiento, los perfiles y las desconexiones forman parte del uso normal.</dd>
+              <dd data-i18n="cases.bt.challenge">Mantener estable el enlace Bluetooth entre el teléfono y el vehículo en condiciones reales: caídas de conexión, segundo plano y permisos.</dd>
               <dt data-i18n="cases.approach">Enfoque</dt>
-              <dd data-i18n="cases.bt.approach">Protocolos implementados en Kotlin sobre MVVM, con la lógica de conexión fuera de la UI para que la presentación solo refleje el estado.</dd>
+              <dd data-i18n="cases.bt.approach">La conexión modelada como una máquina de estados, con reconexión automática ante caídas, el protocolo sobre perfiles y sockets Bluetooth, y todo coordinado con el ciclo de vida de Android (servicios, permisos y segundo plano).</dd>
             </dl>
-            <ul class="cart-tags"><li>Bluetooth Classic</li><li>Kotlin</li><li>MVVM</li></ul>
+            <ul class="cart-tags"><li>Bluetooth</li><li>Kotlin</li><li>State machine</li><li>Android services</li></ul>
           </li>
           <li class="cart case reveal" data-context="auto">
             <div class="cart-art"><span class="cart-icon" data-sprite="c-kmp"></span><p class="cart-label"><span class="cart-ctx">Stellantis</span><span class="cart-date">2024 — <span data-i18n="exp.present">Actualidad</span></span></p></div>
             <h3 data-i18n="cases.kmp.title">Lógica compartida con KMP</h3>
             <dl class="case-body">
               <dt data-i18n="cases.challenge">Reto</dt>
-              <dd data-i18n="cases.kmp.challenge">Escribir una sola vez la lógica de negocio que necesitan varias plataformas sin renunciar a una app Android nativa.</dd>
+              <dd data-i18n="cases.kmp.challenge">Compartir entre plataformas todo lo que no es UI sin acoplar el código común a Android.</dd>
               <dt data-i18n="cases.approach">Enfoque</dt>
-              <dd data-i18n="cases.kmp.approach">Módulos Kotlin Multiplatform con un límite claro entre lo común y lo nativo: interfaces, inyección con Koin, Coroutines y Flow, y tests unitarios del código compartido.</dd>
+              <dd data-i18n="cases.kmp.approach">Modelos de dominio, casos de uso y contratos de red en commonMain; la lógica reactiva se expone como Flow a las demás plataformas y se cubre con tests en commonTest.</dd>
             </dl>
-            <ul class="cart-tags"><li>KMP</li><li>Compose</li><li>Koin</li><li>Flow</li><li>JUnit</li></ul>
+            <ul class="cart-tags"><li>KMP</li><li>commonMain</li><li>Flow</li><li>commonTest</li></ul>
           </li>
           <li class="cart case reveal" data-context="auto">
             <div class="cart-art"><span class="cart-icon" data-sprite="c-layers"></span><p class="cart-label"><span class="cart-ctx">OMNI</span><span class="cart-date">2019 — 2023</span></p></div>
             <h3 data-i18n="cases.legacy.title">Modernizar una app en producción</h3>
             <dl class="case-body">
               <dt data-i18n="cases.challenge">Reto</dt>
-              <dd data-i18n="cases.legacy.challenge">Una arquitectura legacy compleja, con comunicación BLE con dispositivos, que no se podía parar para reescribirla.</dd>
+              <dd data-i18n="cases.legacy.challenge">Una base de código legacy en Java, con comunicación BLE con dispositivos, que no podía dejar de publicar versiones.</dd>
               <dt data-i18n="cases.approach">Enfoque</dt>
-              <dd data-i18n="cases.legacy.approach">Refactorización progresiva hacia patrones modernos en Kotlin y Java durante tres años y medio, apoyada en code reviews, buenas prácticas de equipo y CI/CD.</dd>
+              <dd data-i18n="cases.legacy.approach">Migración gradual a Kotlin con Java y Kotlin conviviendo, refactorizando hacia patrones modernos sin congelar las entregas, con code reviews y CI/CD como red de seguridad.</dd>
             </dl>
-            <ul class="cart-tags"><li>Kotlin</li><li>Java</li><li>BLE</li><li>CI/CD</li></ul>
+            <ul class="cart-tags"><li>Java → Kotlin</li><li>BLE</li><li>Code review</li><li>CI/CD</li></ul>
           </li>
         </ul>
 
@@ -509,7 +510,6 @@
           <div class="edu-col">
             <h3 class="edu-head reveal" data-i18n="edu.certs">Certificaciones</h3>
             <ul class="edu-list">
-              <li class="reveal"><span class="edu-year">2020</span><strong data-i18n="edu.c1">Formación en Clean Code</strong><span>Fundae</span></li>
               <li class="reveal"><span class="edu-year">2012</span><strong data-i18n="edu.c4">CCNA Exploration: Network Fundamentals, LAN Switching and Wireless, Routing Protocols</strong><span>Cisco</span></li>
             </ul>
           </div>
