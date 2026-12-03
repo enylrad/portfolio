@@ -37,8 +37,8 @@
   --border: rgba(255, 255, 255, .09);
   --border-strong: rgba(255, 255, 255, .16);
   --text: #e9ecf2;
-  --muted: #98a1b1;
-  --faint: #7f8899;
+  --muted: #a9b1bf;
+  --faint: #939cad;
   --accent: #3ddc84;
   --accent-text: #4ae391;
   --accent-2: #8b6cff;
@@ -76,8 +76,8 @@
   --border: rgba(12, 18, 32, .1);
   --border-strong: rgba(12, 18, 32, .18);
   --text: #0b0e14;
-  --muted: #4d5666;
-  --faint: #626b7c;
+  --muted: #434b5a;
+  --faint: #556071;
   --accent: #1fb866;
   --accent-text: #0a7d42;
   --accent-2: #6a4cf0;
@@ -468,7 +468,7 @@ main, .footer { position: relative; z-index: 1; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Sections ---------- */
-.section { position: relative; padding: clamp(90px, 13vw, 160px) 0; }
+.section { position: relative; padding: clamp(72px, 9vw, 120px) 0; }
 .section-head { max-width: 780px; margin-bottom: clamp(44px, 6vw, 72px); }
 .section-kicker { display: flex; align-items: center; gap: 10px; font: 600 .9rem/1 var(--font-pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 18px; }
 .section-kicker::before { content: ''; width: 10px; height: 10px; background: var(--accent); box-shadow: 4px 4px 0 var(--px-shadow); }
@@ -522,7 +522,7 @@ main, .footer { position: relative; z-index: 1; }
 .skill-group .skill-group-title { margin: 14px 0 0; }
 .skill-group-title { display: flex; align-items: center; gap: 12px; font: 600 1.05rem var(--font-display); margin-bottom: 16px; }
 .sg-index { display: grid; place-items: center; width: 26px; height: 26px; font: 600 .9rem var(--font-pixel); color: var(--on-accent); background: var(--accent); box-shadow: 3px 3px 0 var(--px-shadow); }
-.tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 20px; }
+.tech-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .tech-card {
   --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
   position: relative; isolation: isolate;
@@ -577,7 +577,7 @@ main, .footer { position: relative; z-index: 1; }
   .skill-group, .skill-extra { grid-template-columns: 1fr; }
   .skill-group { gap: 4px; }
 }
-@media (max-width: 420px) {
+@media (max-width: 760px) {
   .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .tech-card { padding: 14px; }
 }
@@ -689,7 +689,7 @@ main, .footer { position: relative; z-index: 1; }
 .case-body { flex: 1; margin: 12px 20px 0; display: grid; align-content: start; gap: 4px; }
 .case-body dt { margin-top: 8px; font: 600 .78rem/1 var(--font-pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
 .case-body dt:first-child { margin-top: 0; }
-.case-body dd { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+.case-body dd { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--muted); }
 
 /* Product era (2015–2019), condensed below the case studies */
 .projects-sub { margin-top: clamp(72px, 9vw, 112px); }
