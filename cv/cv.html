@@ -53,9 +53,6 @@
     .edu li + li { margin-top: 10px; }
     .edu b { display: block; font-size: 11.6px; font-weight: 600; line-height: 1.35; color: var(--ink); }
     .edu span { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
-    .certs { margin-top: 12px; }
-    .certs b { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
-    .certs p { margin-top: 2px; font-size: 11px; line-height: 1.45; color: var(--text); }
 
     .langs li { display: flex; justify-content: space-between; gap: 8px; font-size: 11.6px; }
     .langs li + li { margin-top: 6px; }
@@ -121,14 +118,13 @@
         role: 'Senior Android Engineer · Kotlin, KMP y automoción',
         location: 'Galicia, España · Remoto',
         summary: 'Desarrollador Android desde 2015, especializado en Kotlin y en arquitectura de apps. Los últimos tres años he construido software Android para plataformas de vehículo de Stellantis, desde la conectividad Bluetooth dispositivo-vehículo hasta lógica compartida con Kotlin Multiplatform. Antes fui el único desarrollador Android detrás de 12 apps de cliente en Google Play, entre ellas LaLiga Fantasy MARCA. Me apoyo en IA (Claude, GitHub Copilot, Gemini) en el día a día para code reviews, refactorización y mejora continua.',
-        t: { contact: 'Contacto', skills: 'Aptitudes', edu: 'Formación', langs: 'Idiomas', exp: 'Experiencia' },
+        t: { contact: 'Contacto', skills: 'Aptitudes', edu: 'Formación y certificaciones', langs: 'Idiomas', exp: 'Experiencia' },
         skillLabels: { langs: 'Lenguajes', arch: 'Arquitectura', quality: 'Calidad y testing', tools: 'Herramientas', ai: 'Desarrollo con IA' },
         edu: [
           ['Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)', 'IES Número 1 · 2013 – 2015'],
           ['Técnico Superior en Administración de Sistemas en Red (ASIR)', 'IES Pere Maria Orts i Bosch · 2011 – 2013'],
+          ['CCNA Exploration', 'Cisco · 2012'],
         ],
-        certsT: 'Certificaciones',
-        certs: 'CCNA Exploration (Cisco, 2012)',
         langs: [['Español', 'Nativo'], ['Catalán', 'Nativo'], ['Inglés', 'Profesional (uso diario)']],
         jobs: [
           {
@@ -145,7 +141,7 @@
             role: 'Senior Android Engineer · OMNI', date: 'Oct 2019 — Feb 2023',
             org: '<b>SIVSA</b> · Remoto',
             bullets: [
-              'Evolución y mantenimiento de la app Android de OMNI durante tres años y medio, con comunicación con dispositivos por BLE.',
+              'Tres años y medio evolucionando OMNI, un servicio de teleasistencia por videollamada en el televisor: app Android en el TV Box y app móvil, integración de Jitsi Meet, cámaras y mando por BLE (escaneo, conexión y GATT).',
               'Refactorización de una arquitectura legacy compleja hacia patrones modernos y mantenibles en Kotlin y Java.',
               'Impulso de code reviews, buenas prácticas de equipo e integraciones de CI/CD.',
             ],
@@ -173,14 +169,13 @@
         role: 'Senior Android Engineer · Kotlin, KMP & Automotive',
         location: 'Galicia, Spain · Remote',
         summary: 'Android developer since 2015, specialised in Kotlin and app architecture. For the last three years I have built Android software for Stellantis vehicle platforms, from device-to-vehicle Bluetooth connectivity to shared logic in Kotlin Multiplatform. Before that, I was the sole Android developer behind 12 client apps on Google Play, including LaLiga Fantasy MARCA. I work with AI tools (Claude, GitHub Copilot, Gemini) as part of my daily workflow for code reviews, refactoring and continuous improvement.',
-        t: { contact: 'Contact', skills: 'Skills', edu: 'Education', langs: 'Languages', exp: 'Experience' },
+        t: { contact: 'Contact', skills: 'Skills', edu: 'Education & certifications', langs: 'Languages', exp: 'Experience' },
         skillLabels: { langs: 'Languages', arch: 'Architecture', quality: 'Quality & testing', tools: 'Tooling', ai: 'AI-assisted dev' },
         edu: [
           ['Higher Technician in Multiplatform App Development (DAM)', 'IES Número 1 · 2013 – 2015'],
           ['Higher Technician in Network Systems Administration (ASIR)', 'IES Pere Maria Orts i Bosch · 2011 – 2013'],
+          ['CCNA Exploration', 'Cisco · 2012'],
         ],
-        certsT: 'Certifications',
-        certs: 'CCNA Exploration (Cisco, 2012)',
         langs: [['Spanish', 'Native'], ['Catalan', 'Native'], ['English', 'Professional working']],
         jobs: [
           {
@@ -197,7 +192,7 @@
             role: 'Senior Android Engineer · OMNI', date: 'Oct 2019 — Feb 2023',
             org: '<b>SIVSA</b> · Remote',
             bullets: [
-              'Evolved and maintained the OMNI Android app over three and a half years, including communication with devices over BLE.',
+              'Three and a half years evolving OMNI, a video-call telecare service on the TV: Android apps on the TV box and the phone, Jitsi Meet integration, cameras and a BLE remote (scanning, connection and GATT).',
               'Refactored a complex legacy architecture toward modern, maintainable patterns in Kotlin and Java.',
               'Drove code reviews, team best practices and CI/CD integrations.',
             ],
@@ -253,7 +248,6 @@
         <section class="side-sec">
           <h2 class="side-title">${esc(d.t.edu)}</h2>
           <ul class="edu">${d.edu.map(([title, where]) => `<li><b>${esc(title)}</b><span>${esc(where)}</span></li>`).join('')}</ul>
-          <div class="certs"><b>${esc(d.certsT)}</b><p>${esc(d.certs)}</p></div>
         </section>
 
         <section class="side-sec">

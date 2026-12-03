@@ -233,7 +233,7 @@
           <h2 class="section-title" id="about-title"><span class="mask"><span data-i18n="about.title">Android nativo por oficio. Mejora continua por convicción.</span></span></h2>
           <p class="reveal" data-i18n="about.p1">Mi interés por la tecnología empezó pronto: montando mis propios ordenadores y explorando el diseño 3D. En la programación encontré el terreno donde unir creatividad y resolución de problemas.</p>
           <p class="reveal" data-i18n="about.p2">Desde 2015 me dedico al desarrollo Android. Empecé con Java y hoy trabajo con Kotlin, Jetpack Compose, Coroutines y Flow. Los últimos años los he dedicado al software de vehículo: conectividad Bluetooth entre el teléfono y el coche, y lógica compartida con Kotlin Multiplatform. Mi etapa con Flutter me dio la visión multiplataforma que hoy aplico con KMP.</p>
-          <p class="reveal" data-i18n="about.p3">Me gusta aprender cada día y usar las herramientas que me hacen mejor, la IA incluida, para cuidar la calidad de cada entrega.</p>
+          <p class="reveal" data-i18n="about.p3">Me centro en lo que hace que una app aguante en el tiempo: arquitectura clara, código revisado y con tests, y calidad medida con SonarQube y CI. La IA forma parte de mi día a día, siempre con criterio.</p>
           <ul class="about-pillars reveal">
             <li><strong data-i18n="about.pillar1t">Calidad</strong><span data-i18n="about.pillar1">Código revisado y cubierto por tests.</span></li>
             <li><strong data-i18n="about.pillar2t">Arquitectura</strong><span data-i18n="about.pillar2">Soluciones escalables y fáciles de mantener.</span></li>
@@ -303,7 +303,7 @@
           <div class="extra-block reveal">
             <h3 data-i18n="skills.alsoTitle">También he trabajado con</h3>
             <ul class="pill-list">
-              <li>Flutter</li><li>Dart</li><li>Dagger 2</li><li>Retrofit</li><li>RxJava</li><li>Firebase</li><li>Crashlytics</li><li>MVVM</li><li>Clean Architecture</li>
+              <li>Jitsi Meet</li><li>Flutter</li><li>Dart</li><li>Dagger 2</li><li>Retrofit</li><li>RxJava</li><li>Firebase</li><li>Crashlytics</li><li>MVVM</li><li>Clean Architecture</li>
             </ul>
           </div>
           <div class="extra-block extra-ai reveal">
@@ -369,13 +369,13 @@
               <p class="tl-highlight" data-i18n="exp.hlArch">Arquitectura y mantenimiento</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">SIVSA · <span data-i18n="exp.omni">Proyecto OMNI</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e3.summary">Evolución de la app Android de OMNI en producción durante tres años y medio.</p>
+              <p data-i18n="exp.e3.summary">Tres años y medio evolucionando OMNI, un servicio de teleasistencia por videollamada en el televisor: app en el TV Box y app móvil.</p>
               <ul>
                 <li data-i18n="exp.e3.b1">Migración de una base de código legacy en Java hacia Kotlin y patrones modernos y mantenibles.</li>
-                <li data-i18n="exp.e3.ble">Comunicación con dispositivos por Bluetooth Low Energy (BLE).</li>
+                <li data-i18n="exp.e3.ble">Hardware conectado: cámaras, videollamada con Jitsi Meet y mando por Bluetooth Low Energy (BLE).</li>
                 <li data-i18n="exp.e3.b2">Code reviews, buenas prácticas de equipo e integraciones de CI/CD.</li>
               </ul>
-              <ul class="tl-tags"><li>Kotlin</li><li>Java</li><li>BLE</li><li>CI/CD</li><li>Code review</li></ul>
+              <ul class="tl-tags"><li>Kotlin</li><li>Java</li><li>Android TV</li><li>Jitsi</li><li>BLE</li></ul>
             </article>
           </li>
 
@@ -440,20 +440,20 @@
               <dt data-i18n="cases.challenge">Reto</dt>
               <dd data-i18n="cases.kmp.challenge">Compartir entre plataformas todo lo que no es UI sin acoplar el código común a Android.</dd>
               <dt data-i18n="cases.approach">Enfoque</dt>
-              <dd data-i18n="cases.kmp.approach">Modelos de dominio, casos de uso y contratos de red en commonMain; la lógica reactiva se expone como Flow a las demás plataformas y se cubre con tests en commonTest.</dd>
+              <dd data-i18n="cases.kmp.approach">Modelos de dominio, casos de uso y contratos de red en commonMain, cubiertos con tests en commonTest; cada plataforma integra ese módulo en su propia app.</dd>
             </dl>
-            <ul class="cart-tags"><li>KMP</li><li>commonMain</li><li>Flow</li><li>commonTest</li></ul>
+            <ul class="cart-tags"><li>KMP</li><li>commonMain</li><li>commonTest</li><li>Coroutines</li></ul>
           </li>
           <li class="cart case reveal" data-context="auto">
             <div class="cart-art"><span class="cart-icon" data-sprite="c-layers"></span><p class="cart-label"><span class="cart-ctx">OMNI</span><span class="cart-date">2019 — 2023</span></p></div>
-            <h3 data-i18n="cases.legacy.title">Modernizar una app en producción</h3>
+            <h3 data-i18n="cases.legacy.title">Teleasistencia en el televisor</h3>
             <dl class="case-body">
               <dt data-i18n="cases.challenge">Reto</dt>
-              <dd data-i18n="cases.legacy.challenge">Una base de código legacy en Java, con comunicación BLE con dispositivos, que no podía dejar de publicar versiones.</dd>
+              <dd data-i18n="cases.legacy.challenge">Un servicio de teleasistencia por videollamada en el televisor, con app Android en el TV Box y en el móvil, cámara y un mando por BLE, sobre una base de código legacy en Java que no podía dejar de publicar versiones.</dd>
               <dt data-i18n="cases.approach">Enfoque</dt>
-              <dd data-i18n="cases.legacy.approach">Migración gradual a Kotlin con Java y Kotlin conviviendo, refactorizando hacia patrones modernos sin congelar las entregas, con code reviews y CI/CD como red de seguridad.</dd>
+              <dd data-i18n="cases.legacy.approach">Videollamada integrada con Jitsi Meet, gestión de las cámaras desde el TV Box y sincronización del mando por BLE (escaneo, conexión y lectura, escritura y notificaciones GATT). Todo mientras migrábamos gradualmente a Kotlin, con Java y Kotlin conviviendo y sin congelar entregas.</dd>
             </dl>
-            <ul class="cart-tags"><li>Java → Kotlin</li><li>BLE</li><li>Code review</li><li>CI/CD</li></ul>
+            <ul class="cart-tags"><li>Android TV Box</li><li>Jitsi Meet</li><li>BLE · GATT</li><li>Java → Kotlin</li></ul>
           </li>
         </ul>
 
@@ -500,27 +500,22 @@
         </header>
         <div class="edu-grid">
           <div class="edu-col">
-            <h3 class="edu-head reveal" data-i18n="edu.degrees">Titulaciones</h3>
+            <h3 class="edu-head reveal" data-i18n="edu.degrees">Titulaciones y certificaciones</h3>
             <ul class="edu-list">
               <li class="reveal"><span class="edu-year">2013 — 2015</span><strong data-i18n="edu.d1">Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</strong><span>IES Número 1</span></li>
               <li class="reveal"><span class="edu-year">2011 — 2013</span><strong data-i18n="edu.d2">Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)</strong><span>IES Pere Maria Orts i Bosch</span></li>
               <li class="reveal"><span class="edu-year">2008 — 2011</span><strong data-i18n="edu.d3">Técnico en Equipos e Instalaciones Eléctricas</strong><span>IES Maria Ibars</span></li>
-            </ul>
-          </div>
-          <div class="edu-col">
-            <h3 class="edu-head reveal" data-i18n="edu.certs">Certificaciones</h3>
-            <ul class="edu-list">
               <li class="reveal"><span class="edu-year">2012</span><strong data-i18n="edu.c4">CCNA Exploration: Network Fundamentals, LAN Switching and Wireless, Routing Protocols</strong><span>Cisco</span></li>
             </ul>
           </div>
-        </div>
-        <div class="edu-langs reveal">
-          <h3 class="edu-head" data-i18n="edu.langs">Idiomas</h3>
-          <ul class="lang-list">
-            <li><span class="lang-code">ES</span><strong data-i18n="lang.es">Español</strong><span data-i18n="lang.esLevel">Nativo</span></li>
-            <li><span class="lang-code">EN</span><strong data-i18n="lang.en">Inglés</strong><span data-i18n="lang.enLevel">Profesional (uso diario en el trabajo)</span></li>
-          </ul>
-          <p class="lang-more" data-i18n="lang.more">También hablo gallego y catalán.</p>
+          <div class="edu-col edu-langs reveal">
+            <h3 class="edu-head" data-i18n="edu.langs">Idiomas</h3>
+            <ul class="lang-list">
+              <li><span class="lang-code">ES</span><strong data-i18n="lang.es">Español</strong><span data-i18n="lang.esLevel">Nativo</span></li>
+              <li><span class="lang-code">EN</span><strong data-i18n="lang.en">Inglés</strong><span data-i18n="lang.enLevel">Profesional (uso diario en el trabajo)</span></li>
+            </ul>
+            <p class="lang-more" data-i18n="lang.more">También hablo gallego y catalán.</p>
+          </div>
         </div>
       </div>
     </section>
