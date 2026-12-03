@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>David Pérez Salort · Senior Android Software Engineer</title>
-  <meta name="description" content="Senior Android Software Engineer especializado en Kotlin, arquitectura de aplicaciones móviles e integración de software automotriz. Galicia, España.">
+  <meta name="description" content="Senior Android Software Engineer: apps nativas en Kotlin, Kotlin Multiplatform y conectividad Bluetooth con el vehículo para plataformas de Stellantis. Galicia, España.">
   <meta name="author" content="David Pérez Salort">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#07090d">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="David Pérez Salort · Senior Android Software Engineer">
-  <meta property="og:description" content="Desarrollo Android nativo con Kotlin, arquitectura móvil e integración de software automotriz.">
+  <meta property="og:description" content="Android nativo con Kotlin, Kotlin Multiplatform y conectividad Bluetooth con el vehículo.">
   <meta property="og:url" content="https://dperez.dev/">
   <meta property="og:image" content="https://dperez.dev/assets/img/avatar.jpeg">
   <meta name="twitter:card" content="summary">
@@ -52,7 +52,7 @@
     "address": { "@type": "PostalAddress", "addressRegion": "Galicia", "addressCountry": "ES" },
     "sameAs": ["https://www.linkedin.com/in/davidperezsalort/", "https://github.com/enylrad"],
     "knowsLanguage": ["es", "en", "gl", "ca"],
-    "knowsAbout": ["Android", "Kotlin", "Kotlin Multiplatform", "Jetpack Compose", "Kotlin Coroutines", "Automotive software", "Bluetooth"]
+    "knowsAbout": ["Android", "Kotlin", "Kotlin Multiplatform", "Jetpack Compose", "Kotlin Coroutines", "Automotive software", "Bluetooth", "Bluetooth Low Energy", "Unit testing"]
   }
   </script>
 </head>
@@ -111,11 +111,11 @@
           <p class="hero-role" data-hero>
             <span class="role-bracket" aria-hidden="true">&lt;</span><span class="role-text" data-type="Senior Android Software Engineer">Senior Android Software Engineer</span><span class="role-bracket" aria-hidden="true"> /&gt;</span><span class="caret" aria-hidden="true"></span>
           </p>
-          <p class="hero-desc" data-hero data-i18n="hero.desc">Ingeniero de software especializado en desarrollo nativo con Kotlin, arquitectura de aplicaciones móviles e integración de software automotriz. Hoy construyo software para vehículos de Stellantis.</p>
+          <p class="hero-desc" data-hero data-i18n="hero.desc">Ingeniero Android centrado en el software que habla con el hardware: apps nativas en Kotlin, lógica compartida con Kotlin Multiplatform y conectividad Bluetooth con el vehículo. Hoy construyo software para las plataformas de vehículo de Stellantis.</p>
           <ul class="hero-tags" data-hero>
             <li data-i18n="hero.tag1">Android nativo</li>
-            <li data-i18n="hero.tag2">Kotlin first</li>
-            <li data-i18n="hero.tag3">Software automotriz</li>
+            <li data-i18n="hero.tag2">Kotlin Multiplatform</li>
+            <li data-i18n="hero.tag3">Conectividad Bluetooth</li>
           </ul>
           <div class="hero-ctas" data-hero>
             <a class="btn btn-primary magnetic" href="#experience">
@@ -186,18 +186,18 @@
             </div>
             <div class="code-card" aria-hidden="true">
               <div class="code-head"><i></i><i></i><i></i><span>VehicleViewModel.kt</span></div>
-<pre><code><span class="k">val</span> state <span class="k">by</span> vm.connection
-    .<span class="f">collectAsStateWithLifecycle</span>()
+<pre><code><span class="k">val</span> state = link.connection
+    .<span class="f">stateIn</span>(viewModelScope,
+        <span class="f">WhileSubscribed</span>(5_000), <span class="t">Idle</span>)
 
-<span class="f">LaunchedEffect</span>(state) {
-    <span class="k">if</span> (state <span class="k">is</span> <span class="t">Connected</span>) {
-        bt.<span class="f">startStreaming</span>()
-    }
-}</code></pre>
+<span class="k">fun</span> <span class="f">connect</span>(car: <span class="t">Car</span>) =
+    viewModelScope.<span class="f">launch</span> {
+        link.<span class="f">connect</span>(car)
+    }</code></pre>
             </div>
             <span aria-hidden="true" class="float-chip chip-a">Kotlin</span>
             <span aria-hidden="true" class="float-chip chip-b">Jetpack Compose</span>
-            <span aria-hidden="true" class="float-chip chip-c">Bluetooth LE</span>
+            <span aria-hidden="true" class="float-chip chip-c">Bluetooth</span>
           </div>
         </div>
       </div>
@@ -266,17 +266,28 @@
             <ul class="tech-grid">
               <li class="tech-card reveal" style="--c:#4c8dff"><span class="tech-icon">Jc</span><span class="tech-name">Jetpack Compose</span><span class="tech-desc" data-i18n="tech.compose">UI declarativa</span></li>
               <li class="tech-card reveal" style="--c:#fbbf24"><span class="tech-icon">Hi</span><span class="tech-name">Hilt</span><span class="tech-desc" data-i18n="tech.hilt">Inyección de dependencias</span></li>
+              <li class="tech-card reveal" style="--c:#f472b6"><span class="tech-icon">Ko</span><span class="tech-name">Koin</span><span class="tech-desc" data-i18n="tech.koin">DI en Kotlin Multiplatform</span></li>
             </ul>
           </div>
           <div class="skill-group">
-            <h3 class="skill-group-title reveal"><span class="sg-index">C</span><span data-i18n="skills.data">Datos y red</span></h3>
+            <h3 class="skill-group-title reveal"><span class="sg-index">C</span><span data-i18n="skills.data">Conectividad y datos</span></h3>
             <ul class="tech-grid">
+              <li class="tech-card reveal" style="--c:#3b82f6"><span class="tech-icon">Bt</span><span class="tech-name">Bluetooth</span><span class="tech-desc" data-i18n="tech.bt">Clásico (vehículo) y BLE</span></li>
               <li class="tech-card reveal" style="--c:#34d399"><span class="tech-icon">Rm</span><span class="tech-name">Room</span><span class="tech-desc" data-i18n="tech.room">Persistencia local</span></li>
               <li class="tech-card reveal" style="--c:#a78bfa"><span class="tech-icon">Kr</span><span class="tech-name">Ktor</span><span class="tech-desc" data-i18n="tech.ktor">Cliente HTTP asíncrono</span></li>
             </ul>
           </div>
           <div class="skill-group">
-            <h3 class="skill-group-title reveal"><span class="sg-index">D</span><span data-i18n="skills.tooling">Entorno y CI/CD</span></h3>
+            <h3 class="skill-group-title reveal"><span class="sg-index">D</span><span data-i18n="skills.quality">Calidad y testing</span></h3>
+            <ul class="tech-grid">
+              <li class="tech-card reveal" style="--c:#ef4444"><span class="tech-icon">Ju</span><span class="tech-name">JUnit</span><span class="tech-desc" data-i18n="tech.junit">Tests unitarios</span></li>
+              <li class="tech-card reveal" style="--c:#10b981"><span class="tech-icon">Mk</span><span class="tech-name">MockK</span><span class="tech-desc" data-i18n="tech.mockk">Dobles de prueba en Kotlin</span></li>
+              <li class="tech-card reveal" style="--c:#c084fc"><span class="tech-icon">Ct</span><span class="tech-name">coroutines-test</span><span class="tech-desc" data-i18n="tech.coTest">Tests de Coroutines y Flow</span></li>
+              <li class="tech-card reveal" style="--c:#4e9bcd"><span class="tech-icon">Sq</span><span class="tech-name">SonarQube</span><span class="tech-desc" data-i18n="tech.sonar">Análisis estático</span></li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group-title reveal"><span class="sg-index">E</span><span data-i18n="skills.tooling">Entorno y CI/CD</span></h3>
             <ul class="tech-grid">
               <li class="tech-card reveal" style="--c:#3ddc84"><span class="tech-icon">As</span><span class="tech-name">Android Studio</span><span class="tech-desc" data-i18n="tech.studio">IDE y profiling</span></li>
               <li class="tech-card reveal" style="--c:#38bdf8"><span class="tech-icon">Gr</span><span class="tech-name">Gradle</span><span class="tech-desc" data-i18n="tech.gradle">Builds y variantes</span></li>
@@ -291,7 +302,7 @@
           <div class="extra-block reveal">
             <h3 data-i18n="skills.alsoTitle">También he trabajado con</h3>
             <ul class="pill-list">
-              <li>Flutter</li><li>Dart</li><li>Koin</li><li>Dagger 2</li><li>Retrofit</li><li>RxJava</li><li>Firebase</li><li>SonarQube</li><li>Bluetooth</li><li>MVVM</li><li>Clean Code</li>
+              <li>Flutter</li><li>Dart</li><li>Dagger 2</li><li>Retrofit</li><li>RxJava</li><li>Firebase</li><li>Crashlytics</li><li>MVVM</li><li>Clean Architecture</li>
             </ul>
           </div>
           <div class="extra-block extra-ai reveal">
@@ -299,7 +310,7 @@
             <ul class="pill-list">
               <li>Claude</li><li>GitHub Copilot</li><li>Gemini</li><li data-i18n="skills.aiAssistants">Asistentes de código con IA</li>
             </ul>
-            <p data-i18n="skills.aiText">La uso para acelerar revisiones, refactorizaciones y aprendizaje, siempre con criterio de ingeniería.</p>
+            <p data-i18n="skills.aiText">La uso para acelerar revisiones, refactorizaciones y la mejora continua, siempre con criterio de ingeniería: todo lo que genera pasa por review y tests.</p>
           </div>
         </div>
       </div>
@@ -324,14 +335,13 @@
               <p class="tl-highlight" data-i18n="exp.hlAuto">Integración de software automotriz</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">Coremain · <span data-i18n="exp.stellantis">Proyecto Stellantis</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e1.summary">Desarrollo de software Android para las plataformas de vehículo de Stellantis.</p>
+              <p data-i18n="exp.e1.summary">Software Android para las plataformas de vehículo de Stellantis, con parte de la lógica de negocio compartida entre plataformas.</p>
               <ul>
-                <li data-i18n="exp.e1.b1">Desarrollo de funcionalidades nativas en Kotlin con Jetpack Compose, Coroutines y Flow.</li>
-                <li data-i18n="exp.e1.kmp">Desarrollo con Kotlin Multiplatform para compartir lógica entre plataformas.</li>
-                <li data-i18n="exp.e1.b2">Integración de software Android en plataformas de vehículo.</li>
-                <li data-i18n="exp.e1.b3">Calidad continua con TeamCity y SonarQube, code reviews y seguimiento en Jira.</li>
+                <li data-i18n="exp.e1.b1">Funcionalidades nativas en Kotlin con Jetpack Compose, Coroutines y Flow, integradas en plataformas de vehículo.</li>
+                <li data-i18n="exp.e1.kmp">Lógica de negocio en módulos Kotlin Multiplatform: qué se comparte y qué se queda nativo, con el límite definido por interfaces e inyección con Koin.</li>
+                <li data-i18n="exp.e1.b3">Calidad en cada entrega: tests unitarios (JUnit, MockK, coroutines-test), code reviews, CI en TeamCity y análisis con SonarQube.</li>
               </ul>
-              <ul class="tl-tags"><li>Kotlin</li><li>KMP</li><li>Compose</li><li>Koin</li><li>Coroutines</li><li>TeamCity</li><li>SonarQube</li></ul>
+              <ul class="tl-tags"><li>Kotlin</li><li>KMP</li><li>Compose</li><li>Koin</li><li>Coroutines</li><li>JUnit</li><li>TeamCity</li><li>SonarQube</li></ul>
             </article>
           </li>
 
@@ -342,12 +352,12 @@
               <p class="tl-highlight" data-i18n="exp.hlBt">Conectividad Bluetooth</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">SIVSA · <span data-i18n="exp.stellantis">Proyecto Stellantis</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e2.summary">Desarrollo Android para el ecosistema de vehículos de Stellantis, con foco en la conectividad entre dispositivo y vehículo.</p>
+              <p data-i18n="exp.e2.summary">Conectividad entre el teléfono y el vehículo sobre Bluetooth clásico, dentro del ecosistema de Stellantis.</p>
               <ul>
-                <li data-i18n="exp.e2.b1">Implementación de protocolos Bluetooth para la comunicación con plataformas de vehículo.</li>
-                <li data-i18n="exp.e2.b2">Desarrollo y evolución de funcionalidades en Kotlin sobre arquitectura MVVM.</li>
+                <li data-i18n="exp.e2.b1">Implementación de protocolos de Bluetooth clásico para la comunicación entre el dispositivo y las plataformas de vehículo.</li>
+                <li data-i18n="exp.e2.b2">Funcionalidades en Kotlin sobre MVVM, con la lógica de conexión separada de la capa de presentación.</li>
               </ul>
-              <ul class="tl-tags"><li>Bluetooth</li><li>Kotlin</li><li>MVVM</li><li data-i18n="exp.tagAuto">Automoción</li></ul>
+              <ul class="tl-tags"><li>Bluetooth Classic</li><li>Kotlin</li><li>MVVM</li><li data-i18n="exp.tagAuto">Automoción</li></ul>
             </article>
           </li>
 
@@ -358,13 +368,13 @@
               <p class="tl-highlight" data-i18n="exp.hlArch">Arquitectura y mantenimiento</p>
               <h3>Senior Android Engineer</h3>
               <p class="tl-company">SIVSA · <span data-i18n="exp.omni">Proyecto OMNI</span> · <span data-i18n="exp.remote">Remoto</span></p>
-              <p data-i18n="exp.e3.summary">Evolución y mantenimiento de la aplicación Android del proyecto OMNI.</p>
+              <p data-i18n="exp.e3.summary">Tres años y medio evolucionando la app Android de OMNI en producción, con comunicación con dispositivos por Bluetooth Low Energy.</p>
               <ul>
-                <li data-i18n="exp.e3.b1">Refactorización de arquitecturas complejas hacia patrones modernos y mantenibles.</li>
-                <li data-i18n="exp.e3.b2">Code reviews y definición de buenas prácticas dentro del equipo.</li>
-                <li data-i18n="exp.e3.b3">Gestión de integraciones en entornos de CI/CD.</li>
+                <li data-i18n="exp.e3.b1">Refactorización de una arquitectura legacy compleja hacia patrones modernos y mantenibles en Kotlin y Java, con la app en producción.</li>
+                <li data-i18n="exp.e3.ble">Comunicación con dispositivos por Bluetooth Low Energy (BLE).</li>
+                <li data-i18n="exp.e3.b2">Impulso de code reviews y buenas prácticas dentro del equipo, e integraciones de CI/CD.</li>
               </ul>
-              <ul class="tl-tags"><li>Kotlin</li><li>Java</li><li>CI/CD</li><li>Code review</li></ul>
+              <ul class="tl-tags"><li>Kotlin</li><li>Java</li><li>BLE</li><li>CI/CD</li><li>Code review</li></ul>
             </article>
           </li>
 
@@ -374,11 +384,11 @@
             <article class="tl-card">
               <h3>Android Developer</h3>
               <p class="tl-company">zinkers.io · Pedreguer, Alicante</p>
-              <p data-i18n="exp.e4.summary">Único desarrollador Android del equipo, responsable del ciclo de vida completo de varias aplicaciones: del diseño a producción.</p>
+              <p data-i18n="exp.e4.summary">Único desarrollador Android: 12 apps de cliente, del diseño a Google Play y su mantenimiento.</p>
               <ul>
-                <li data-i18n="exp.e4.b1">Implementación de pantallas, flujos y funcionalidades a partir de diseños y especificaciones, con foco en el rendimiento.</li>
-                <li data-i18n="exp.e4.b2">Publicación en Google Play: fichas, versiones y actualizaciones.</li>
-                <li data-i18n="exp.e4.b3">Control de calidad y corrección proactiva de errores con Crashlytics.</li>
+                <li data-i18n="exp.e4.b1">Publiqué LaLiga Fantasy MARCA y construí SmartStation, una plataforma white-label: un solo código y una app por cliente con product flavors de Gradle.</li>
+                <li data-i18n="exp.e4.b2">Coordinación con los equipos de iOS, back-end y diseño.</li>
+                <li data-i18n="exp.e4.b3">Estabilidad en producción monitorizada con Crashlytics.</li>
               </ul>
               <ul class="tl-tags"><li>Kotlin</li><li>Java</li><li>MVP</li><li>MVVM</li><li>Dagger 2</li><li>Firebase</li></ul>
             </article>
@@ -405,96 +415,78 @@
       <div class="container">
         <header class="section-head">
           <p class="section-kicker reveal">04 — <span data-i18n="projects.kicker">Proyectos</span></p>
-          <h2 class="section-title" id="projects-title"><span class="mask"><span data-i18n="projects.title">Productos que he construido, publicado y mantenido.</span></span></h2>
-          <p class="section-lead reveal" data-i18n="projects.lead">Apps para clientes de sectores muy distintos: deporte, ocio, retail, industria y educación. En la mayoría fui el único desarrollador Android, de la primera pantalla a Google Play.</p>
+          <h2 class="section-title" id="projects-title"><span class="mask"><span data-i18n="projects.title">Problemas reales, contados sin romper ningún NDA.</span></span></h2>
+          <p class="section-lead reveal" data-i18n="projects.lead">Mi trabajo de los últimos años no es público. Esto es lo que resuelvo y cómo lo abordo.</p>
         </header>
 
+        <!-- Case studies: recent work, described at the level an NDA allows -->
+        <ul class="cart-grid case-grid">
+          <li class="cart case reveal" data-context="auto">
+            <div class="cart-art"><span class="cart-icon" data-sprite="c-car"></span><p class="cart-label"><span class="cart-ctx">Stellantis</span><span class="cart-date">2023 — <span data-i18n="exp.present">Actualidad</span></span></p></div>
+            <h3 data-i18n="cases.bt.title">Conectividad teléfono–vehículo</h3>
+            <dl class="case-body">
+              <dt data-i18n="cases.challenge">Reto</dt>
+              <dd data-i18n="cases.bt.challenge">Que el teléfono y la plataforma del vehículo se entiendan por Bluetooth clásico, donde el emparejamiento, los perfiles y las desconexiones forman parte del uso normal.</dd>
+              <dt data-i18n="cases.approach">Enfoque</dt>
+              <dd data-i18n="cases.bt.approach">Protocolos implementados en Kotlin sobre MVVM, con la lógica de conexión fuera de la UI para que la presentación solo refleje el estado.</dd>
+            </dl>
+            <ul class="cart-tags"><li>Bluetooth Classic</li><li>Kotlin</li><li>MVVM</li></ul>
+          </li>
+          <li class="cart case reveal" data-context="auto">
+            <div class="cart-art"><span class="cart-icon" data-sprite="c-kmp"></span><p class="cart-label"><span class="cart-ctx">Stellantis</span><span class="cart-date">2024 — <span data-i18n="exp.present">Actualidad</span></span></p></div>
+            <h3 data-i18n="cases.kmp.title">Lógica compartida con KMP</h3>
+            <dl class="case-body">
+              <dt data-i18n="cases.challenge">Reto</dt>
+              <dd data-i18n="cases.kmp.challenge">Escribir una sola vez la lógica de negocio que necesitan varias plataformas sin renunciar a una app Android nativa.</dd>
+              <dt data-i18n="cases.approach">Enfoque</dt>
+              <dd data-i18n="cases.kmp.approach">Módulos Kotlin Multiplatform con un límite claro entre lo común y lo nativo: interfaces, inyección con Koin, Coroutines y Flow, y tests unitarios del código compartido.</dd>
+            </dl>
+            <ul class="cart-tags"><li>KMP</li><li>Compose</li><li>Koin</li><li>Flow</li><li>JUnit</li></ul>
+          </li>
+          <li class="cart case reveal" data-context="auto">
+            <div class="cart-art"><span class="cart-icon" data-sprite="c-layers"></span><p class="cart-label"><span class="cart-ctx">OMNI</span><span class="cart-date">2019 — 2023</span></p></div>
+            <h3 data-i18n="cases.legacy.title">Modernizar una app en producción</h3>
+            <dl class="case-body">
+              <dt data-i18n="cases.challenge">Reto</dt>
+              <dd data-i18n="cases.legacy.challenge">Una arquitectura legacy compleja, con comunicación BLE con dispositivos, que no se podía parar para reescribirla.</dd>
+              <dt data-i18n="cases.approach">Enfoque</dt>
+              <dd data-i18n="cases.legacy.approach">Refactorización progresiva hacia patrones modernos en Kotlin y Java durante tres años y medio, apoyada en code reviews, buenas prácticas de equipo y CI/CD.</dd>
+            </dl>
+            <ul class="cart-tags"><li>Kotlin</li><li>Java</li><li>BLE</li><li>CI/CD</li></ul>
+          </li>
+        </ul>
+
+        <!-- Product era: client apps from 2015–2019, condensed -->
+        <header class="section-head projects-sub">
+          <h3 class="projects-sub-title reveal" data-i18n="projects.eraTitle">Etapa de producto · 2015 — 2019</h3>
+          <p class="section-lead reveal" data-i18n="projects.eraLead">Antes de la automoción fui el único desarrollador Android de 12 apps de cliente, de la primera pantalla a Google Play.</p>
+        </header>
         <ul class="cart-grid">
-          <li class="cart reveal" data-context="personal">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-mercurio"></span><p class="cart-label"><span class="cart-ctx"><span data-i18n="projects.ctx.personal">Personal</span></span><span class="cart-date">2018 — <span data-i18n="exp.present">Actualidad</span></span></p></div>
-            <h3>Mercurio</h3>
-            <p data-i18n="projects.mercurio">App informativa del Centro de FP Específica Mercurio. Primera versión nativa en Kotlin con Android Jetpack (MVVM, ViewModel, LiveData, Navigation) y Dagger 2; posteriormente migrada a Flutter/Dart. Contenidos gestionados en Firebase (Firestore y Storage) y monitorización con Crashlytics.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>Flutter</li><li>MVVM</li><li>Firestore</li><li>Dagger 2</li></ul>
-          </li>
           <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-bliver"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2019</span></p></div>
-            <h3>Bliver</h3>
-            <p data-i18n="projects.bliver">App para la creación y gestión de eventos. Desarrollo del cliente Android integrado con Firebase como back-end.</p>
-            <ul class="cart-tags"><li>Android</li><li>Firebase</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-istobal"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2019</span></p></div>
-            <h3>Istobal</h3>
-            <p data-i18n="projects.istobal">Mantenimiento evolutivo y correctivo de la app Android de Istobal: resolución de incidencias, actualizaciones y estabilidad en producción.</p>
-            <ul class="cart-tags"><li>Android</li></ul>
+            <div class="cart-art"><span class="cart-icon" data-sprite="p-fantasy"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2016 — 2017</span></p></div>
+            <h3>LaLiga Fantasy MARCA</h3>
+            <p data-i18n="projects.fantasy">Juego fantasy de la liga española para LaLiga y MARCA: desarrollo, publicación y mantenimiento de la app Android.</p>
+            <ul class="cart-tags"><li>Java</li><li>Google Play</li><li>Crashlytics</li></ul>
           </li>
           <li class="cart reveal" data-context="zinkers">
             <div class="cart-art"><span class="cart-icon" data-sprite="p-smartstation"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2018 — 2019</span></p></div>
             <h3>SmartStation</h3>
-            <p data-i18n="projects.smartstation">Plataforma white-label de gestión de estaciones de servicio. Una única base de código con product flavors de Gradle para generar una app personalizada por cliente; Dianaok fue la primera app de cliente.</p>
+            <p data-i18n="projects.smartstation">Plataforma white-label para estaciones de servicio: una única base de código con product flavors de Gradle que genera una app personalizada por cliente.</p>
             <ul class="cart-tags"><li>Android</li><li>Gradle flavors</li><li>White-label</li></ul>
           </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-haulap"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2018</span></p></div>
-            <h3>Haulap</h3>
-            <p data-i18n="projects.haulap">App Android en Kotlin sobre MVVM con Android Jetpack (ViewModel, LiveData, Room, Navigation y WorkManager para tareas en segundo plano). Programación reactiva con RxJava, red con Retrofit 2, inyección de dependencias con Dagger 2, Firebase y Crashlytics.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>MVVM</li><li>Room</li><li>WorkManager</li><li>RxJava</li><li>Dagger 2</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-vouzzer"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2018</span></p></div>
-            <h3>Vouzzer</h3>
-            <p data-i18n="projects.vouzzer">App Android en Kotlin con arquitectura MVP. Inyección de dependencias con Dagger 2, consumo de API REST con Retrofit 2, carga de imágenes con Glide, servicios de Firebase y monitorización de errores con Crashlytics.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>MVP</li><li>Dagger 2</li><li>Retrofit</li><li>Glide</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-solidalis"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2017 — 2018</span></p></div>
-            <h3>Solidalis</h3>
-            <p data-i18n="projects.solidalis">Desarrollo de la app Android en Kotlin con arquitectura MVP y Dagger 2, integración con API REST mediante Retrofit 2, Firebase y Crashlytics para el control de calidad en producción.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>MVP</li><li>Dagger 2</li><li>Retrofit</li><li>Crashlytics</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-falomir"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2017 — 2019</span></p></div>
-            <h3>Bingo Falomir</h3>
-            <p data-i18n="projects.falomir">App complementaria para el bingo de Falomir en Kotlin con MVP, Dagger 2, Firebase y Crashlytics. Desarrollo coordinado con los equipos de iOS y diseño mediante Trello, Slack e InVision.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>MVP</li><li>Dagger 2</li><li>Firebase</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-heregallery"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2017</span></p></div>
-            <h3>The Here Gallery</h3>
-            <p data-i18n="projects.heregallery">Marketplace de venta de cuadros. App Android en Kotlin con MVP y Dagger 2, Retrofit 2 para la API REST, Glide para la carga de imágenes, Firebase y Crashlytics.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>MVP</li><li>Retrofit</li><li>Glide</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-styloo"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2017</span></p></div>
-            <h3>Styloo</h3>
-            <p data-i18n="projects.styloo">Marketplace para negocios de estética. App Android en Kotlin (MVP, Dagger 2, Retrofit 2, Glide) desarrollada en coordinación con los equipos de back-end, iOS y diseño mediante Trello, Slack e InVision.</p>
-            <ul class="cart-tags"><li>Kotlin</li><li>MVP</li><li>Dagger 2</li><li>Retrofit</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-iobi"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2017 — 2019</span></p></div>
-            <h3>IOBI Cloud</h3>
-            <p data-i18n="projects.iobi">App para monitorizar desde el móvil las máquinas y procesos de la plataforma IOBI Cloud. Cliente nativo en Java que integra la plataforma mediante WebView, con Retrofit 2 y Butterknife.</p>
-            <ul class="cart-tags"><li>Java</li><li>WebView</li><li>Retrofit</li><li>Butterknife</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-padeltrack"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2016 — 2019</span></p></div>
-            <h3>Padeltrack</h3>
-            <p data-i18n="projects.padeltrack">App para organizar partidos de pádel. Retomé un proyecto iniciado en 2013: actualización a las versiones de Android de 2016, finalización del desarrollo y evolución posterior. Comunicación en tiempo real con Socket.io, Glide, Analytics y Crashlytics; seguimiento con el cliente vía Trello.</p>
-            <ul class="cart-tags"><li>Java</li><li>Socket.io</li><li>Glide</li><li>Analytics</li></ul>
-          </li>
-          <li class="cart reveal" data-context="zinkers">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-fantasy"></span><p class="cart-label"><span class="cart-ctx">zinkers.io</span><span class="cart-date">2016 — 2017</span></p></div>
-            <h3>LaLiga Fantasy MARCA</h3>
-            <p data-i18n="projects.fantasy">Juego fantasy de la liga española para LaLiga y MARCA, mi primera app profesional. Responsable del desarrollo, la publicación y el mantenimiento: red con OkHttp 3, imágenes con Picasso, monetización con Google Mobile Ads, deep linking con Branch y Crashlytics.</p>
-            <ul class="cart-tags"><li>Java</li><li>OkHttp</li><li>Picasso</li><li>Mobile Ads</li><li>Branch</li></ul>
-          </li>
-          <li class="cart reveal" data-context="edu">
-            <div class="cart-art"><span class="cart-icon" data-sprite="p-trivial"></span><p class="cart-label"><span class="cart-ctx"><span data-i18n="projects.ctx.edu">Formación</span></span><span class="cart-date">2015</span></p></div>
-            <h3>Trivial La Última y Apago</h3>
-            <p data-i18n="projects.trivial">Proyecto de fin de ciclo (DAM): app de trivial para el podcast La Última y Apago. Cliente Android en Java con SQLite para datos locales y back-end propio en PHP y MySQL.</p>
-            <ul class="cart-tags"><li>Java</li><li>SQLite</li><li>PHP</li><li>MySQL</li></ul>
+          <li class="cart reveal" data-context="personal">
+            <div class="cart-art"><span class="cart-icon" data-sprite="p-mercurio"></span><p class="cart-label"><span class="cart-ctx"><span data-i18n="projects.ctx.personal">Personal</span></span><span class="cart-date">2018 — <span data-i18n="exp.present">Actualidad</span></span></p></div>
+            <h3>Mercurio</h3>
+            <p data-i18n="projects.mercurio">App del Centro de FP Específica Mercurio: primera versión nativa en Kotlin con Android Jetpack, después migrada a Flutter, con contenidos en Firebase.</p>
+            <ul class="cart-tags"><li>Kotlin</li><li>Flutter</li><li>Firestore</li></ul>
           </li>
         </ul>
+        <div class="also-shipped reveal">
+          <p data-i18n="projects.alsoShipped">También publiqué</p>
+          <ul class="pill-list">
+            <li>Padeltrack</li><li>Bingo Falomir</li><li>Styloo</li><li>Haulap</li><li>IOBI Cloud</li><li>Vouzzer</li><li>Solidalis</li><li>The Here Gallery</li><li>Bliver</li><li>Istobal</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -518,8 +510,6 @@
             <h3 class="edu-head reveal" data-i18n="edu.certs">Certificaciones</h3>
             <ul class="edu-list">
               <li class="reveal"><span class="edu-year">2020</span><strong data-i18n="edu.c1">Formación en Clean Code</strong><span>Fundae</span></li>
-              <li class="reveal"><span class="edu-year">edX</span><strong data-i18n="edu.c2">Android: Introducción a la programación (certificado verificado)</strong><span>edX</span></li>
-              <li class="reveal"><span class="edu-year">Git</span><strong data-i18n="edu.c3">Git, control de versiones</strong><span>Clúster TIC Galicia</span></li>
               <li class="reveal"><span class="edu-year">2012</span><strong data-i18n="edu.c4">CCNA Exploration: Network Fundamentals, LAN Switching and Wireless, Routing Protocols</strong><span>Cisco</span></li>
             </ul>
           </div>
@@ -528,7 +518,7 @@
           <h3 class="edu-head" data-i18n="edu.langs">Idiomas</h3>
           <ul class="lang-list">
             <li><span class="lang-code">ES</span><strong data-i18n="lang.es">Español</strong><span data-i18n="lang.esLevel">Nativo</span></li>
-            <li><span class="lang-code">EN</span><strong data-i18n="lang.en">Inglés</strong><span data-i18n="lang.enLevel">Profesional básico</span></li>
+            <li><span class="lang-code">EN</span><strong data-i18n="lang.en">Inglés</strong><span data-i18n="lang.enLevel">Profesional (uso diario en el trabajo)</span></li>
           </ul>
           <p class="lang-more" data-i18n="lang.more">También hablo gallego y catalán.</p>
         </div>

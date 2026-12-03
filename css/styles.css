@@ -682,6 +682,22 @@ main, .footer { position: relative; z-index: 1; }
 .cart-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .cart-tags li { padding: 3px 8px; font: 500 .72rem var(--font-mono); color: var(--muted); background: var(--surface-2); }
 
+/* Case studies: wider cartridges with a challenge / approach breakdown */
+.case-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.cart[data-context="auto"] { --cc: var(--accent-2); }
+.cart.case h3 { font: 600 1.2rem/1.25 var(--font-display); letter-spacing: -.02em; }
+.case-body { flex: 1; margin: 12px 20px 0; display: grid; gap: 4px; }
+.case-body dt { margin-top: 8px; font: 600 .78rem/1 var(--font-pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
+.case-body dt:first-child { margin-top: 0; }
+.case-body dd { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+
+/* Product era (2015–2019), condensed below the case studies */
+.projects-sub { margin-top: clamp(72px, 9vw, 112px); }
+.projects-sub-title { font: 600 clamp(1.4rem, 2.6vw, 1.9rem)/1.15 var(--font-display); letter-spacing: -.025em; }
+.projects-sub .section-lead { margin-top: 14px; }
+.also-shipped { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+.also-shipped > p { font: 600 .9rem/1 var(--font-pixel); color: var(--faint); text-transform: uppercase; letter-spacing: .06em; }
+
 /* ---------- Education ---------- */
 .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); }
 .edu-head { font: 600 .9rem/1 var(--font-pixel); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding-bottom: 16px; border-bottom: 1px solid var(--border); }

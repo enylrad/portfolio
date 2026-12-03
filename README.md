@@ -36,7 +36,16 @@ It has to be served over HTTP (not `file://`), because `js/main.js` is an ES mod
 
 ## Projects
 
-Each project is an `<li class="cart">` in the `#projects` section of `index.html`. The label icon is a sprite from `js/sprites.js` (`data-sprite="p-<slug>"`) and the English copy lives in `js/i18n.js` under the `projects.<slug>` key.
+The `#projects` section of `index.html` has two parts:
+
+- **Case studies** (`<li class="cart case">`): recent work described at the level an NDA allows, as a challenge / approach `<dl>`. Icons are `c-<slug>` sprites and the copy uses the `cases.<slug>.*` keys.
+- **Product era 2015–2019**: three highlighted cartridges (`p-<slug>` sprites, `projects.<slug>` keys) plus a plain list of the other client apps.
+
+English copy lives in `js/i18n.js` under the same keys.
+
+## Default language
+
+`js/boot.js` uses the language saved in `localStorage` if there is one. Otherwise it picks Spanish for browsers in es/gl/ca/eu and English for everyone else.
 
 ## Easter egg
 

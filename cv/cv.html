@@ -112,7 +112,8 @@
       [label.langs, ['Kotlin', 'Java', 'Dart']],
       ['Android', ['Jetpack Compose', 'Coroutines', 'Flow', 'Room', 'Retrofit', 'Ktor', 'Bluetooth']],
       [label.arch, ['Kotlin Multiplatform', 'MVVM', 'Clean Architecture', 'Hilt · Koin · Dagger 2']],
-      [label.tools, ['Gradle', 'Git', 'TeamCity', 'SonarQube', 'Firebase', 'Flutter', label.ai]],
+      [label.quality, ['JUnit', 'MockK', 'coroutines-test', 'SonarQube']],
+      [label.tools, ['Gradle', 'Git', 'TeamCity', 'Firebase', 'Flutter', label.ai]],
     ];
 
     const DATA = {
@@ -121,30 +122,30 @@
         location: 'Galicia, España · Remoto',
         summary: 'Desarrollador Android desde 2015, especializado en Kotlin y en arquitectura de apps. Los últimos tres años he construido software Android para plataformas de vehículo de Stellantis, desde la conectividad Bluetooth dispositivo-vehículo hasta lógica compartida con Kotlin Multiplatform. Antes fui el único desarrollador Android detrás de 12 apps de cliente en Google Play, entre ellas LaLiga Fantasy MARCA. Me apoyo en IA (Claude, GitHub Copilot, Gemini) en el día a día para code reviews, refactorización y mejora continua.',
         t: { contact: 'Contacto', skills: 'Aptitudes', edu: 'Formación', langs: 'Idiomas', exp: 'Experiencia' },
-        skillLabels: { langs: 'Lenguajes', arch: 'Arquitectura', tools: 'Herramientas', ai: 'Desarrollo con IA' },
+        skillLabels: { langs: 'Lenguajes', arch: 'Arquitectura', quality: 'Calidad y testing', tools: 'Herramientas', ai: 'Desarrollo con IA' },
         edu: [
           ['Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)', 'IES Número 1 · 2013 – 2015'],
           ['Técnico Superior en Administración de Sistemas en Red (ASIR)', 'IES Pere Maria Orts i Bosch · 2011 – 2013'],
         ],
         certsT: 'Certificaciones',
         certs: 'Clean Code (Fundae, 2020) · CCNA Exploration (Cisco, 2012)',
-        langs: [['Español', 'Nativo'], ['Catalán', 'Nativo'], ['Inglés', 'Profesional básico']],
+        langs: [['Español', 'Nativo'], ['Catalán', 'Nativo'], ['Inglés', 'Profesional (uso diario)']],
         jobs: [
           {
             role: 'Senior Android Engineer en Stellantis', date: 'Mar 2023 — Actualidad',
             org: '<b>Coremain</b> (2024 – actualidad) · <b>SIVSA</b> (2023 – 2024) · Remoto',
             bullets: [
               'Funcionalidades Android nativas para plataformas de vehículo de Stellantis con Kotlin, Jetpack Compose, Coroutines y Flow.',
-              'Lógica de negocio compartida entre plataformas con Kotlin Multiplatform.',
-              'Conectividad dispositivo-vehículo: implementación de protocolos Bluetooth para la comunicación con el vehículo.',
-              'Control de calidad continuo mediante code reviews, CI en TeamCity y SonarQube.',
+              'Lógica de negocio compartida con Kotlin Multiplatform, con un límite claro entre código común y nativo (interfaces, inyección con Koin).',
+              'Conectividad dispositivo-vehículo sobre Bluetooth clásico: implementación de los protocolos de comunicación con el vehículo.',
+              'Control de calidad continuo: tests unitarios (JUnit, MockK, coroutines-test), code reviews, CI en TeamCity y SonarQube.',
             ],
           },
           {
             role: 'Senior Android Engineer · OMNI', date: 'Oct 2019 — Feb 2023',
             org: '<b>SIVSA</b> · Remoto',
             bullets: [
-              'Evolución y mantenimiento de la app Android de OMNI durante tres años y medio.',
+              'Evolución y mantenimiento de la app Android de OMNI durante tres años y medio, con comunicación con dispositivos por BLE.',
               'Refactorización de una arquitectura legacy compleja hacia patrones modernos y mantenibles en Kotlin y Java.',
               'Impulso de code reviews, buenas prácticas de equipo e integraciones de CI/CD.',
             ],
@@ -173,30 +174,30 @@
         location: 'Galicia, Spain · Remote',
         summary: 'Android developer since 2015, specialised in Kotlin and app architecture. For the last three years I have built Android software for Stellantis vehicle platforms, from device-to-vehicle Bluetooth connectivity to shared logic in Kotlin Multiplatform. Before that, I was the sole Android developer behind 12 client apps on Google Play, including LaLiga Fantasy MARCA. I work with AI tools (Claude, GitHub Copilot, Gemini) as part of my daily workflow for code reviews, refactoring and continuous improvement.',
         t: { contact: 'Contact', skills: 'Skills', edu: 'Education', langs: 'Languages', exp: 'Experience' },
-        skillLabels: { langs: 'Languages', arch: 'Architecture', tools: 'Tooling', ai: 'AI-assisted dev' },
+        skillLabels: { langs: 'Languages', arch: 'Architecture', quality: 'Quality & testing', tools: 'Tooling', ai: 'AI-assisted dev' },
         edu: [
           ['Higher Technician in Multiplatform App Development (DAM)', 'IES Número 1 · 2013 – 2015'],
           ['Higher Technician in Network Systems Administration (ASIR)', 'IES Pere Maria Orts i Bosch · 2011 – 2013'],
         ],
         certsT: 'Certifications',
         certs: 'Clean Code (Fundae, 2020) · CCNA Exploration (Cisco, 2012)',
-        langs: [['Spanish', 'Native'], ['Catalan', 'Native'], ['English', 'Basic professional']],
+        langs: [['Spanish', 'Native'], ['Catalan', 'Native'], ['English', 'Professional working']],
         jobs: [
           {
             role: 'Senior Android Engineer at Stellantis', date: 'Mar 2023 — Present',
             org: '<b>Coremain</b> (2024 – present) · <b>SIVSA</b> (2023 – 2024) · Remote',
             bullets: [
               'Native Android features for Stellantis vehicle platforms in Kotlin, Jetpack Compose, Coroutines and Flow.',
-              'Shared business logic across platforms with Kotlin Multiplatform.',
-              'Device-to-vehicle connectivity: implemented Bluetooth protocols for vehicle communication.',
-              'Continuous quality through code reviews, TeamCity CI and SonarQube.',
+              'Shared business logic with Kotlin Multiplatform, with a clear boundary between common and native code (interfaces, Koin injection).',
+              'Device-to-vehicle connectivity over Bluetooth Classic: implemented the protocols for vehicle communication.',
+              'Continuous quality: unit tests (JUnit, MockK, coroutines-test), code reviews, TeamCity CI and SonarQube.',
             ],
           },
           {
             role: 'Senior Android Engineer · OMNI', date: 'Oct 2019 — Feb 2023',
             org: '<b>SIVSA</b> · Remote',
             bullets: [
-              'Evolved and maintained the OMNI Android app over three and a half years.',
+              'Evolved and maintained the OMNI Android app over three and a half years, including communication with devices over BLE.',
               'Refactored a complex legacy architecture toward modern, maintainable patterns in Kotlin and Java.',
               'Drove code reviews, team best practices and CI/CD integrations.',
             ],
