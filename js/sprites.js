@@ -74,6 +74,23 @@ const PROJECT_ICONS = {
     '..DDDDDDDDDDDD..',
     '..DEEDDDDDDDDD..',
   ],
+  // Current open-source project
+  'p-azucarillo': [
+    '................',
+    '....KKKKKKKKKK..',
+    '...KWWWWWWWWWKK.',
+    '..KWWWWWWWWWKEK.',
+    '.KKKKKKKKKKKEEK.',
+    '.KMMMMMMMMMKEEK.',
+    '.KMMKMMMKMMKEEK.',
+    '.KMMKMMMKMMKEEK.',
+    '.KHMMMMMMMHKEEK.',
+    '.KMMKMMMKMMKEEK.',
+    '.KMMMKKKMMMKEK..',
+    '.KMMMMMMMMMKK...',
+    '.KKKKKKKKKKK....',
+    '................',
+  ],
   // Product era
   'p-mercurio': [
     '................',

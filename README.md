@@ -36,9 +36,10 @@ It has to be served over HTTP (not `file://`), because `js/main.js` is an ES mod
 
 ## Projects
 
-The `#projects` section of `index.html` has two parts:
+The `#projects` section of `index.html` has three parts:
 
 - **Case studies** (`<li class="cart case">`): recent work described at the level an NDA allows, as a challenge / approach `<dl>`. Icons are `c-<slug>` sprites and the copy uses the `cases.<slug>.*` keys.
+- **Featured project** (`<article class="cart featured">`): after the case studies, the current open-source project, Azucarillo, with a link to its repository. Its icon is the `p-azucarillo` sprite and the copy uses the `projects.featured.*` keys.
 - **Product era 2015–2019**: three highlighted cartridges (`p-<slug>` sprites, `projects.<slug>` keys) plus a plain list of the other client apps.
 
 English copy lives in `js/i18n.js` under the same keys.

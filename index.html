@@ -443,6 +443,30 @@
         </ul>
 
         <!-- Product era: client apps from 2015–2019, condensed -->
+        <!-- Featured: current open-source project, the one piece of recent work that can be read in full -->
+        <article class="cart featured reveal" data-context="personal" aria-labelledby="featured-title">
+          <div class="cart-art"><span class="cart-icon" data-sprite="p-azucarillo"></span><p class="cart-label"><span class="cart-ctx" data-i18n="projects.featured.ctx">Código abierto</span><span class="cart-date">2026 — <span data-i18n="exp.present">Actualidad</span></span></p></div>
+          <div class="featured-body">
+            <p class="featured-kicker" data-i18n="projects.featured.kicker">Ahora mismo</p>
+            <h3 id="featured-title">Azucarillo</h3>
+            <p class="featured-desc" data-i18n="projects.featured.desc">App Android que le dice a un niño con diabetes tipo 1 dónde va su próxima inyección de insulina, siguiendo las plantillas de rotación de su equipo médico. La hice para el hijo de un amigo.</p>
+            <ul class="featured-points">
+              <li data-i18n="projects.featured.p1">Multimódulo por funcionalidad (app → feature → core), con la configuración de Gradle compartida en convention plugins.</li>
+              <li data-i18n="projects.featured.p2">Sistema de diseño propio en Compose; el cuerpo, las plantillas y la mascota se dibujan en código.</li>
+              <li data-i18n="projects.featured.p3">Reglas de rotación en Kotlin puro, cubiertas con tests unitarios.</li>
+              <li data-i18n="projects.featured.p4">Modo padres cifrado de extremo a extremo: Firestore solo guarda texto cifrado.</li>
+            </ul>
+            <ul class="cart-tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Hilt</li><li>Room</li><li>DataStore</li><li>Firestore</li><li>ktlint</li></ul>
+            <div class="featured-foot">
+              <a class="btn btn-primary magnetic" href="https://github.com/enylrad/Azucarillo" target="_blank" rel="noopener">
+                <span data-i18n="projects.featured.cta">Ver el código en GitHub</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <p class="featured-note" data-i18n="projects.featured.note">Proyecto personal; no es un dispositivo médico.</p>
+            </div>
+          </div>
+        </article>
+
         <header class="section-head projects-sub">
           <h3 class="projects-sub-title reveal" data-i18n="projects.eraTitle">Etapa de producto · 2015 — 2019</h3>
           <p class="section-lead reveal" data-i18n="projects.eraLead">Antes de la automoción fui el único desarrollador Android de 12 apps de cliente, de la primera pantalla a Google Play.</p>

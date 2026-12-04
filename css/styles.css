@@ -682,6 +682,25 @@ main, .footer { position: relative; z-index: 1; }
 .cart-tags { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .cart-tags li { padding: 3px 8px; font: 500 .72rem var(--font-mono); color: var(--muted); background: var(--surface-2); }
 
+/* Featured open-source project: a wide cartridge with the art beside the content */
+.featured { display: grid; grid-template-columns: minmax(220px, 2fr) 3fr; margin-top: clamp(48px, 6vw, 72px); padding: 20px 0; }
+.featured .cart-art { height: auto; min-height: 260px; margin: 0 0 0 12px; }
+.featured .cart-icon { width: 112px; height: 98px; }
+.featured-body { display: flex; flex-direction: column; padding: 4px 28px; }
+.featured-kicker { font: 600 .78rem/1 var(--font-pixel); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
+.featured h3 { margin-top: 10px; font: 700 clamp(1.6rem, 3vw, 2.1rem)/1.1 var(--font-pixel); letter-spacing: .01em; }
+.featured-desc { margin-top: 12px; color: var(--muted); line-height: 1.55; }
+.featured-points { margin-top: 14px; display: grid; gap: 8px; }
+.featured-points li { position: relative; padding-left: 18px; font-size: .95rem; line-height: 1.5; color: var(--muted); }
+.featured-points li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; background: var(--accent); }
+.featured-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.featured-note { font-size: .82rem; color: var(--faint); }
+@media (max-width: 760px) {
+  .featured { grid-template-columns: 1fr; }
+  .featured .cart-art { min-height: 180px; margin: 0 12px 18px; }
+  .featured-body { padding: 0 20px; }
+}
+
 /* Case studies: wider cartridges with a challenge / approach breakdown */
 .case-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .cart[data-context="auto"] { --cc: var(--accent-2); }
