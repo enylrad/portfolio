@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es" data-theme="dark" data-page="luya">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivial: La Última y Apago (LuYa) · David Pérez Salort</title>
+  <meta name="description" content="Trivia de videojuegos 100 % offline construida con Kotlin Multiplatform y Compose Multiplatform para Android e iOS. Disponible en Google Play.">
+  <meta name="author" content="David Pérez Salort">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#07090d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trivial: La Última y Apago (LuYa)">
+  <meta property="og:description" content="Trivia de videojuegos offline-first en Kotlin Multiplatform y Compose Multiplatform. Modo Clásico, Reto 60s, 6 estilos visuales y Google Play Games v2.">
+  <meta property="og:url" content="https://dperez.dev/luya/">
+  <meta property="og:image" content="https://dperez.dev/luya/img/icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://dperez.dev/luya/">
+
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Applies the saved theme and language before first paint (no flash). -->
+  <script src="../js/boot.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="luya.css">
+
+  <link rel="modulepreload" href="i18n.js">
+  <script src="luya.js" type="module"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Trivial: La Última y Apago (LuYa)",
+    "operatingSystem": "Android, iOS",
+    "applicationCategory": "GameApplication",
+    "url": "https://dperez.dev/luya/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=es.enylrad.luya",
+    "softwareVersion": "3.1.0",
+    "inLanguage": ["es", "en"],
+    "author": {
+      "@type": "Person",
+      "name": "David Pérez Salort",
+      "url": "https://dperez.dev/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav-inner container">
+      <a class="nav-back" href="../" aria-label="Volver a dperez.dev" data-i18n-attr="aria-label:nav.backLabel">
+        <span aria-hidden="true">←</span>
+        <span class="nav-logo-mark">DP</span><span class="nav-logo-dot"></span>
+        <span class="nav-back-sep" aria-hidden="true">/</span>
+        <span class="nav-back-slug">luya</span>
+      </a>
+      <nav aria-label="Navegación de LuYa" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-links">
+          <li><a href="#features" data-i18n="nav.features">Características</a></li>
+          <li><a href="#screenshots" data-i18n="nav.screenshots">Capturas</a></li>
+          <li><a href="#architecture" data-i18n="nav.architecture">Arquitectura</a></li>
+          <li><a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn lang-toggle" type="button" aria-label="Switch to English" data-i18n-attr="aria-label:langLabel">
+          <span class="lang-current">ES</span><span class="lang-sep">/</span><span class="lang-other">EN</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Cambiar a tema claro">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ HERO ============ -->
+    <section class="luya-hero" aria-labelledby="luya-title">
+      <div class="container luya-hero-inner">
+        <div class="luya-hero-copy">
+          <div class="luya-brand">
+            <img class="luya-app-icon" src="img/icon.png" alt="Icono de Trivial: La Última y Apago" data-i18n-attr="alt:hero.iconAlt" width="64" height="64">
+            <p class="hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.badge">v3.1.0 · Disponible en Google Play · iOS próximamente</span>
+            </p>
+          </div>
+          <h1 class="luya-title" id="luya-title">
+            <span>Trivial: La Última</span>
+            <span class="luya-title-accent">y Apago</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero.desc">Trivia de videojuegos 100 % offline construida con Kotlin Multiplatform y Compose Multiplatform para Android e iOS. Una reescritura completa desde cero de mi app original de 2016.</p>
+          <ul class="hero-tags">
+            <li>Kotlin Multiplatform</li>
+            <li>Compose Multiplatform</li>
+            <li data-i18n="hero.tagOffline">100 % Offline-first</li>
+            <li>Google Play Games v2</li>
+          </ul>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=es.enylrad.luya" target="_blank" rel="noopener">
+              <span data-i18n="hero.ctaPlay">Descargar en Google Play</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#roadmap">
+              <span data-i18n="hero.ctaRoadmap">Ver en qué estoy trabajando</span>
+            </a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt data-i18n="stats.questions">Preguntas ES/EN</dt><dd>300+</dd></div>
+            <div><dt data-i18n="stats.styles">Estilos visuales</dt><dd>6</dd></div>
+            <div><dt data-i18n="stats.modes">Modos de juego</dt><dd>2</dd></div>
+          </dl>
+        </div>
+
+        <div class="luya-hero-visual">
+          <div class="phone-frame">
+            <div class="phone-bar" aria-hidden="true">
+              <span class="phone-dot"></span>
+              <span class="phone-speaker"></span>
+              <span class="phone-badge">LuYa v3.1</span>
+            </div>
+            <img class="phone-shot shot-dark" src="img/home_dark.png" alt="Pantalla de inicio de LuYa en modo oscuro estilo Neón" data-i18n-attr="alt:hero.shotDarkAlt" width="360" height="780">
+            <img class="phone-shot shot-light" src="img/home_light.png" alt="Pantalla de inicio de LuYa en modo claro estilo 8-Bit" data-i18n-attr="alt:hero.shotLightAlt" width="360" height="780">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">01 — <span data-i18n="features.kicker">Características</span></p>
+          <h2 class="section-title" id="features-title" data-i18n="features.title">Diseñado para jugar en cualquier parte, sin depender de internet.</h2>
+          <p class="section-lead" data-i18n="features.lead">Dos modos de juego distintos, estética retro personalizable y audio sintetizado original hecho a medida.</p>
+        </header>
+
+        <ul class="luya-grid">
+          <li class="luya-card">
+            <p class="luya-card-kicker">01 · Classic</p>
+            <h3 data-i18n="features.classic.title">Modo Trivial Clásico</h3>
+            <p data-i18n="features.classic.desc">Circuito hexagonal de 30 casillas con 6 cartuchos de género (RPG, Acción, Shooters, Estrategia, Deportes y Retro/Indie), dado animado 1–6 y pregunta Final Boss con 3 vidas.</p>
+          </li>
+          <li class="luya-card">
+            <p class="luya-card-kicker">02 · Arcade</p>
+            <h3 data-i18n="features.challenge.title">Reto Arcade 60s</h3>
+            <p data-i18n="features.challenge.desc">Contrarreloj de 60 segundos con +6s por acierto, -8s y -150 pts por fallo, multiplicadores de racha hasta 2000 pts, pulso de urgencia bajo 15s y respuesta táctil inmediata.</p>
+          </li>
+          <li class="luya-card">
+            <p class="luya-card-kicker">03 · UI</p>
+            <h3 data-i18n="features.styles.title">6 estilos visuales + Claro/Oscuro</h3>
+            <p data-i18n="features.styles.desc">Elige en cualquier momento entre 8-Bit, Arcade, Chaos, Game Boy, Neon y Modern, combinados con tema del sistema, claro u oscuro.</p>
+          </li>
+          <li class="luya-card">
+            <p class="luya-card-kicker">04 · Audio</p>
+            <h3 data-i18n="features.audio.title">Audio original y háptica</h3>
+            <p data-i18n="features.audio.desc">12 efectos retro y 10 pistas musicales sintetizadas sin copyright con crossfade de 500 ms entre tablero y categorías, más vibración HD en Android y Taptic Engine en iOS.</p>
+          </li>
+          <li class="luya-card">
+            <p class="luya-card-kicker">05 · Offline + OTA</p>
+            <h3 data-i18n="features.catalog.title">Banco bilingüe offline con sync OTA</h3>
+            <p data-i18n="features.catalog.desc">300 preguntas verificadas en español y 300 en inglés guardadas en Room KMP con historial de preguntas hechas, actualizables por Firestore REST API sin SDK extra.</p>
+          </li>
+          <li class="luya-card">
+            <p class="luya-card-kicker">06 · Play Games</p>
+            <h3 data-i18n="features.playGames.title">Google Play Games Services v2</h3>
+            <p data-i18n="features.playGames.desc">4 rankings globales, 10 logros sincronizados con backfill automático al iniciar sesión, 12 estadísticas de perfil y panel de dominio por categoría.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SCREENSHOTS ============ -->
+    <section class="section" id="screenshots" aria-labelledby="shots-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">02 — <span data-i18n="shots.kicker">Capturas</span></p>
+          <h2 class="section-title" id="shots-title" data-i18n="shots.title">Un mismo juego, múltiples identidades visuales.</h2>
+          <p class="section-lead" data-i18n="shots.lead">Pulsa cualquier captura para verla en detalle. Filtra entre el estilo 8-Bit claro y el estilo Neón oscuro.</p>
+        </header>
+
+        <div class="shot-filters" role="group" aria-label="Filtrar capturas por tema" data-i18n-attr="aria-label:shots.filterLabel">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="shots.filterAll">Todas (6)</button>
+          <button class="filter-btn" type="button" data-filter="light" aria-pressed="false" data-i18n="shots.filterLight">Modo Claro · 8-Bit</button>
+          <button class="filter-btn" type="button" data-filter="dark" aria-pressed="false" data-i18n="shots.filterDark">Modo Oscuro · Neón</button>
+        </div>
+
+        <ul class="shot-grid">
+          <li class="shot-item" data-theme-group="light">
+            <button class="shot-btn" type="button" data-shot-src="img/home_light.png" data-shot-caption="shots.homeLight">
+              <img src="img/home_light.png" alt="Inicio en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLight" width="360" height="780" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.homeLight">Inicio · 8-Bit Claro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="light">
+            <button class="shot-btn" type="button" data-shot-src="img/trivial_board_light.png" data-shot-caption="shots.boardLight">
+              <img src="img/trivial_board_light.png" alt="Tablero hexagonal del modo Trivial Clásico" data-i18n-attr="alt:shots.boardLight" width="360" height="780" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.boardLight">Tablero Clásico · 8-Bit Claro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="light">
+            <button class="shot-btn" type="button" data-shot-src="img/settings_light.png" data-shot-caption="shots.settingsLight">
+              <img src="img/settings_light.png" alt="Ajustes de tema, estilos visuales y audio" data-i18n-attr="alt:shots.settingsLight" width="360" height="780" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.settingsLight">Ajustes y Audio · 8-Bit Claro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="dark">
+            <button class="shot-btn" type="button" data-shot-src="img/home_dark.png" data-shot-caption="shots.homeDark">
+              <img src="img/home_dark.png" alt="Inicio en modo oscuro Neón" data-i18n-attr="alt:shots.homeDark" width="360" height="780" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.homeDark">Inicio · Neón Oscuro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="dark">
+            <button class="shot-btn" type="button" data-shot-src="img/challenge_dark.png" data-shot-caption="shots.challengeDark">
+              <img src="img/challenge_dark.png" alt="Modo Reto Arcade de 60 segundos" data-i18n-attr="alt:shots.challengeDark" width="360" height="780" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.challengeDark">Reto 60s · Neón Oscuro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="dark">
+            <button class="shot-btn" type="button" data-shot-src="img/stats_dark.png" data-shot-caption="shots.statsDark">
+              <img src="img/stats_dark.png" alt="Estadísticas, dominio por categoría y logros" data-i18n-attr="alt:shots.statsDark" width="360" height="780" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.statsDark">Estadísticas y Logros · Neón Oscuro</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section class="section" id="architecture" aria-labelledby="arch-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">03 — <span data-i18n="arch.kicker">Arquitectura e ingeniería</span></p>
+          <h2 class="section-title" id="arch-title" data-i18n="arch.title">Código privado, decisiones de ingeniería públicas.</h2>
+          <p class="section-lead" data-i18n="arch.lead">Aunque el repositorio de LuYa es privado, la arquitectura aplica las mismas bases que uso en producción: separación estricta de capas, código multiplataforma testeado y automatización.</p>
+        </header>
+
+        <div class="arch-layout">
+          <div class="arch-tree" aria-label="Estructura de módulos KMP" data-i18n-attr="aria-label:arch.treeLabel">
+            <div class="code-head"><i></i><i></i><i></i><span>settings.gradle.kts</span></div>
+<pre><code>androidApp/          # Android host, Play Games v2
+iosApp/              # SwiftUI host → MainViewController
+shared/              # TrivialApp, Navigation, Koin DI
+core/
+  ├── game/          # Pure KMP engines &amp; board rules
+  ├── designsystem/  # 6 VisualStyles (zero Material 3)
+  ├── audio/         # Synth SFX, crossfade music, haptics
+  ├── questions/     # Room KMP catalog + OTA REST sync
+  ├── stats/         # History, mastery &amp; achievements
+  └── preferences/   # DataStore KMP user settings
+feature/             # home, trivial, challenge, stats, settings
+hosting/             # Privacy policy + private /admin CMS</code></pre>
+          </div>
+
+          <div class="arch-details">
+            <ul class="featured-points">
+              <li data-i18n="arch.p1">Motor de reglas en Kotlin puro (core:game) sin dependencias de UI ni de plataforma, cubierto por tests unitarios deterministas.</li>
+              <li data-i18n="arch.p2">Sistema de diseño propio (core:designsystem) desacoplado del dominio y sin Material 3, permitiendo cambiar entre 6 estilos visuales en caliente.</li>
+              <li data-i18n="arch.p3">Paridad de recursos bilingües (EN/ES) validada automáticamente en tests (LocalizationTest) junto a ktlint y Android Lint.</li>
+              <li data-i18n="arch.p4">Panel privado /admin en Firebase Hosting con autenticación Google para redactar, validar e importar lotes de preguntas bilingües y publicarlas OTA.</li>
+            </ul>
+            <ul class="pill-list arch-pills">
+              <li>Kotlin Multiplatform</li>
+              <li>Compose Multiplatform</li>
+              <li>Room KMP</li>
+              <li>Koin</li>
+              <li>DataStore KMP</li>
+              <li>Coroutines &amp; Flow</li>
+              <li>Play Games Services v2</li>
+              <li>Firebase Hosting</li>
+              <li>ktlint</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROADMAP ============ -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-kicker">04 — <span data-i18n="roadmap.kicker">En qué estoy trabajando</span></p>
+          <h2 class="section-title" id="roadmap-title" data-i18n="roadmap.title">Hoja de ruta activa.</h2>
+          <p class="section-lead" data-i18n="roadmap.lead">LuYa sigue evolucionando de forma continua. Esto es lo próximo que está en desarrollo y en planificación.</p>
+        </header>
+
+        <ol class="roadmap-list">
+          <li class="roadmap-item">
+            <div class="roadmap-meta">
+              <span class="roadmap-badge is-active" data-i18n="roadmap.statusActive">En curso</span>
+              <span class="roadmap-ver">v3.2.0</span>
+            </div>
+            <h3 data-i18n="roadmap.v32.title">Moderación, restauración en la nube y pulido de HUD</h3>
+            <ul class="featured-points">
+              <li data-i18n="roadmap.v32.p1">Kill-switch remoto de preguntas (deletedIds) para desactivar o corregir cualquier pregunta al vuelo en todos los dispositivos.</li>
+              <li data-i18n="roadmap.v32.p2">Reporte de preguntas tras la partida y propuestas de la comunidad con protección antispam y bandeja de moderación en /admin.</li>
+              <li data-i18n="roadmap.v32.p3">Restauración de progreso y logros al reinstalar mediante Google Play Games Services.</li>
+              <li data-i18n="roadmap.v32.p4">Pulido del HUD de juego con corazones retro / barra de vidas en el modo Clásico.</li>
+            </ul>
+          </li>
+
+          <li class="roadmap-item">
+            <div class="roadmap-meta">
+              <span class="roadmap-badge is-next" data-i18n="roadmap.statusNext">Próximamente</span>
+              <span class="roadmap-ver">Phase 12</span>
+            </div>
+            <h3 data-i18n="roadmap.mp.title">Multijugador local en modo avión</h3>
+            <p data-i18n="roadmap.mp.desc">Modo Pass &amp; Play (2–4 jugadores en un mismo dispositivo) y partidas locales cercanas sin necesidad de conexión a internet.</p>
+          </li>
+
+          <li class="roadmap-item">
+            <div class="roadmap-meta">
+              <span class="roadmap-badge" data-i18n="roadmap.statusPlanned">Planificado</span>
+              <span class="roadmap-ver">Phase 13</span>
+            </div>
+            <h3 data-i18n="roadmap.monetization.title">Anuncios no intrusivos y pase sin anuncios</h3>
+            <p data-i18n="roadmap.monetization.desc">Monetización respetuosa acompañada de una compra única para eliminar los anuncios de forma permanente.</p>
+          </li>
+
+          <li class="roadmap-item">
+            <div class="roadmap-meta">
+              <span class="roadmap-badge" data-i18n="roadmap.statusPlanned">Planificado</span>
+              <span class="roadmap-ver">Phase 14</span>
+            </div>
+            <h3 data-i18n="roadmap.ios.title">Lanzamiento en iOS (App Store) y Game Center</h3>
+            <p data-i18n="roadmap.ios.desc">Publicación de iosApp en la App Store conectando Apple GameKit detrás de la interfaz KMP GameServicesClient ya existente.</p>
+          </li>
+        </ol>
+
+        <div class="roadmap-cta">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=es.enylrad.luya" target="_blank" rel="noopener">
+            <span data-i18n="hero.ctaPlay">Descargar en Google Play</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="../">
+            <span data-i18n="roadmap.backPortfolio">Volver a dperez.dev</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span class="year">2026</span> David Pérez Salort · Trivial: La Última y Apago</p>
+      <div class="luya-footer-links">
+        <a href="https://play.google.com/store/apps/details?id=es.enylrad.luya" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://la-ultima-y-apago-72191.web.app/privacy" target="_blank" rel="noopener" data-i18n="footer.privacy">Política de privacidad</a>
+        <a href="mailto:david.perez.salort@gmail.com" data-i18n="footer.contact">Contacto</a>
+        <a href="../" data-i18n="footer.portfolio">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot lightbox dialog -->
+  <dialog class="lightbox" aria-label="Vista ampliada de captura" data-i18n-attr="aria-label:shots.lightboxLabel">
+    <div class="lightbox-box">
+      <button class="lightbox-close" type="button" aria-label="Cerrar vista ampliada" data-i18n-attr="aria-label:shots.close">✕</button>
+      <img class="lightbox-img" src="img/home_dark.png" alt="">
+      <p class="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>
