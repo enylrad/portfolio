@@ -91,6 +91,23 @@ const PROJECT_ICONS = {
     '.KKKKKKKKKKK....',
     '................',
   ],
+  // Personal KMP game published on Google Play
+  'p-luya': [
+    '................',
+    '..KKKKKKKKKKKK..',
+    '.KRRRRRRRRRRRRK.',
+    '.KRYYYYYYYYYYRK.',
+    '.KRYKKKKKKKKYRK.',
+    '.KRYKDDWWDDKYRK.',
+    '.KRYKDWKKWDKYRK.',
+    '.KRYKDDDKWDKYRK.',
+    '.KRYKDDWWDDKYRK.',
+    '.KRYKDDDDDDKYRK.',
+    '.KRYKDDWWDDKYRK.',
+    '.KRYKKKKKKKKYRK.',
+    '.KRRRRRRRRRRRRK.',
+    '..KKKKKKKKKKKK..',
+  ],
   // Product era
   'p-mercurio': [
     '................',
