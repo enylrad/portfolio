@@ -84,7 +84,7 @@ Konami code (↑↑↓↓←→←→BA) or clicking the footer droid opens "Dro
 
 ## CV PDF
 
-The "Download CV" button serves `cv/David-Perez-Salort-CV-ES.pdf` or `-EN.pdf` depending on the active language. The PDFs are generated from `cv/cv.html`: a single A4 page in two columns (a sidebar with contact, skills, education and languages; the main column with the summary and experience), in ES/EN via `?lang=`. All the copy lives in the `DATA` object of that file. The CV deliberately has no phone number, since the PDF is public.
+The "Download CV" button serves `cv/David-Perez-Salort-CV-ES.pdf` or `-EN.pdf` depending on the active language. The PDFs are generated from `cv/cv.html`: a single A4 page in two columns (a sidebar with contact, skills, education and languages; the main column with the summary, experience and personal projects), in ES/EN via `?lang=`. All the copy lives in the `DATA` object of that file. The CV deliberately has no phone number, since the PDF is public.
 
 To regenerate them, run from the repo root (Git Bash) with the local server running. The output path must be absolute, because Edge does not resolve relative paths:
 
