@@ -111,13 +111,12 @@ function checkAssetsAndCsp() {
     const html = readFileSync(absPage, 'utf8');
     const pageDir = path.dirname(absPage);
 
-    // Check CSP: disallow executable inline <script> blocks (allow application/ld+json).
-    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    // Check CSP: every <script> opening tag must load an external src or declare JSON-LD.
+    for (const match of html.matchAll(/<script\b([^>]*)>/gi)) {
       const attrs = match[1];
-      const body = match[2].trim();
       const hasSrc = /\bsrc\s*=/.test(attrs);
       const isJsonLd = /type\s*=\s*["']application\/ld\+json["']/i.test(attrs);
-      if (!hasSrc && !isJsonLd && body.length > 0) {
+      if (!hasSrc && !isJsonLd) {
         fail(`${relPage} contains an executable inline <script> (violates CSP script-src 'self')`);
       }
     }
@@ -187,10 +186,25 @@ function checkConfigFiles() {
 
   const sitemapPath = path.join(ROOT, 'sitemap.xml');
   const sitemap = readFileSync(sitemapPath, 'utf8');
-  if (!sitemap.includes('<urlset') || !sitemap.includes('https://dperez.dev/')) {
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+  let hasRootUrl = false;
+  for (const loc of locs) {
+    try {
+      const parsed = new URL(loc);
+      if (parsed.origin !== 'https://dperez.dev') {
+        fail(`sitemap.xml contains unexpected origin "${parsed.origin}"`);
+      }
+      if (parsed.origin === 'https://dperez.dev' && parsed.pathname === '/') {
+        hasRootUrl = true;
+      }
+    } catch {
+      fail(`sitemap.xml contains invalid URL "${loc}"`);
+    }
+  }
+  if (!sitemap.includes('<urlset') || !hasRootUrl) {
     fail('sitemap.xml is missing expected <urlset> or root URL');
   } else {
-    ok('sitemap.xml is well-formed');
+    ok(`sitemap.xml is well-formed (${locs.length} URL(s))`);
   }
 
   if (!existsSync(path.join(ROOT, 'robots.txt'))) {
