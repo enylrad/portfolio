@@ -6,8 +6,11 @@
       "firebase.json",
       ".firebaserc",
       "README.md",
+      "AGENTS.md",
+      "CLAUDE.md",
       "firestore.rules",
       "cv/cv.html",
+      "scripts/**",
       "**/.*",
       "**/node_modules/**",
       ".claude/**"

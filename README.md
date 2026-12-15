@@ -26,8 +26,26 @@ It has to be served over HTTP (not `file://`), because `js/main.js` is an ES mod
 | `css/styles.css` | Styles and light/dark theme tokens |
 | `vendor/` | GSAP 3.13, ScrollTrigger and Lenis 1.3 (minified) |
 | `assets/` | Fonts (Inter, Space Grotesk, Pixelify Sans and VT323 for digits), favicons and photo |
+| `luya/` | Presentation landing page (`dperez.dev/luya`) for Trivial: La Última y Apago |
 | `cv/` | CV PDFs (ES/EN) and their source, `cv.html` |
+| `scripts/check.mjs` | Zero-dependency validation suite (JS syntax, ES/EN parity, local assets, CSP, config) |
 | `firestore.rules` | Firestore security rules for the leaderboard |
+
+## Verification & Git Hooks
+
+Activate the pre-push hook once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Run the same validation suite that executes in GitHub Actions (`.github/workflows/ci.yml`):
+
+```bash
+node scripts/check.mjs
+```
+
+Workflow rules for branches, commits, pull requests and AI assistants live in [CLAUDE.md](CLAUDE.md) (and [AGENTS.md](AGENTS.md)).
 
 ## Editing copy
 
@@ -88,3 +106,5 @@ Project `portfolio-8fa1d`. Public domain: **https://dperez.dev** (custom domain 
 firebase hosting:channel:deploy preview --expires 7d   # temporary URL for review
 firebase deploy --only hosting                         # publish to production
 ```
+
+Automatic deployments run in `.github/workflows/deploy.yml` (requiring the encrypted GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_PORTFOLIO_8FA1D`): pushes to `develop` deploy to the `beta` channel and pushes to `main` deploy to `live` (`dperez.dev`).

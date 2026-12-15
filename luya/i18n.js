@@ -1,0 +1,134 @@
+// English copy and language metadata for dperez.dev/luya.
+// Spanish copy lives directly in luya/index.html (primary source).
+
+export const meta = {
+  es: {
+    title: 'Trivial: La Última y Apago (LuYa) · David Pérez Salort',
+    description:
+      'Trivia de videojuegos 100 % offline construida con Kotlin Multiplatform y Compose Multiplatform para Android e iOS. Disponible en Google Play.',
+  },
+  en: {
+    title: 'Trivial: La Última y Apago (LuYa) · David Pérez Salort',
+    description:
+      '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. Available on Google Play.',
+  },
+};
+
+export const en = {
+  skip: 'Skip to content',
+  langLabel: 'Cambiar a español',
+  'nav.backLabel': 'Back to dperez.dev',
+  'nav.label': 'LuYa navigation',
+  'nav.features': 'Features',
+  'nav.screenshots': 'Screenshots',
+  'nav.architecture': 'Architecture',
+  'nav.roadmap': 'Roadmap',
+
+  'hero.iconAlt': 'Trivial: La Última y Apago app icon',
+  'hero.badge': 'v3.1.0 · Available on Google Play · iOS coming soon',
+  'hero.desc':
+    '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. A ground-up rewrite of my original 2016 Android app.',
+  'hero.tagOffline': '100% Offline-first',
+  'hero.ctaPlay': 'Get it on Google Play',
+  'hero.ctaRoadmap': 'See what I am working on',
+  'hero.shotDarkAlt': 'LuYa home screen in Neon Dark mode',
+  'hero.shotLightAlt': 'LuYa home screen in 8-Bit Light mode',
+
+  'stats.questions': 'ES/EN questions',
+  'stats.styles': 'Visual styles',
+  'stats.modes': 'Game modes',
+
+  'features.kicker': 'Features',
+  'features.title': 'Built to play anywhere, without relying on an internet connection.',
+  'features.lead':
+    'Two distinct game modes, customizable retro visuals, and original synthesized audio crafted for the game.',
+  'features.classic.title': 'Classic Trivial Mode',
+  'features.classic.desc':
+    '30-tile hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 3-life Solo mode.',
+  'features.challenge.title': '60s Arcade Challenge',
+  'features.challenge.desc':
+    '60-second countdown with +6s on right answers, -8s and -150 pts on misses, streak tiers up to 2000 pts, urgent <15s pulse, and crisp tactile feedback.',
+  'features.styles.title': '6 visual styles + Light/Dark',
+  'features.styles.desc':
+    'Switch anytime between 8-Bit, Arcade, Chaos, Game Boy, Neon, and Modern, paired with System, Light, or Dark themes.',
+  'features.audio.title': 'Original audio & haptics',
+  'features.audio.desc':
+    '12 retro SFX and 10 original looping synth tracks with 500ms crossfades between the board and categories, plus Android HD haptics and iOS Taptic Engine.',
+  'features.catalog.title': 'Bilingual offline bank + OTA sync',
+  'features.catalog.desc':
+    '300 verified Spanish and 300 verified English questions stored in Room KMP with ask-history tracking, updated over the air via Firestore REST API with zero extra SDKs.',
+  'features.playGames.title': 'Google Play Games Services v2',
+  'features.playGames.desc':
+    '4 global leaderboards, 10 synced achievements with automatic backfill on sign-in, 12 profile stats, and per-category mastery tracking.',
+
+  'shots.kicker': 'Screenshots',
+  'shots.title': 'One game, multiple visual identities.',
+  'shots.lead':
+    'Tap any screenshot to inspect it up close. Filter between 8-Bit Light and Neon Dark styles.',
+  'shots.filterLabel': 'Filter screenshots by theme',
+  'shots.filterAll': 'All (6)',
+  'shots.filterLight': 'Light · 8-Bit',
+  'shots.filterDark': 'Dark · Neon',
+  'shots.homeLight': 'Home · 8-Bit Light',
+  'shots.boardLight': 'Classic Board · 8-Bit Light',
+  'shots.settingsLight': 'Settings & Audio · 8-Bit Light',
+  'shots.homeDark': 'Home · Neon Dark',
+  'shots.challengeDark': '60s Challenge · Neon Dark',
+  'shots.statsDark': 'Stats & Achievements · Neon Dark',
+  'shots.lightboxLabel': 'Expanded screenshot view',
+  'shots.close': 'Close expanded view',
+
+  'arch.kicker': 'Architecture & engineering',
+  'arch.title': 'Private repository, public engineering decisions.',
+  'arch.lead':
+    'Even though LuYa’s repository is private, the architecture applies the same production standards: strict layer boundaries, tested cross-platform logic, and automation.',
+  'arch.treeLabel': 'KMP module structure',
+  'arch.p1':
+    'Pure Kotlin game engine (core:game) with zero UI or platform dependencies, covered by deterministic unit tests.',
+  'arch.p2':
+    'Custom domain-agnostic design system (core:designsystem) without Material 3, enabling hot switching across 6 visual styles.',
+  'arch.p3':
+    'Automated EN/ES localization key-parity tests (LocalizationTest) alongside ktlint and Android Lint.',
+  'arch.p4':
+    'Private /admin web console on Firebase Hosting with Google sign-in to author, validate, batch-import bilingual questions, and publish OTA updates.',
+
+  'roadmap.kicker': 'What I am working on',
+  'roadmap.title': 'Active roadmap.',
+  'roadmap.lead':
+    'LuYa is actively evolving. Here is what is currently in progress and planned next.',
+  'roadmap.statusActive': 'In progress',
+  'roadmap.statusNext': 'Up next',
+  'roadmap.statusPlanned': 'Planned',
+  'roadmap.v32.title': 'Moderation, cloud restore & HUD polish',
+  'roadmap.v32.p1':
+    'Remote question kill-switch (deletedIds) to disable or fix any question over the air across all devices.',
+  'roadmap.v32.p2':
+    'Post-match question reporting and community question submissions with anti-spam guardrails and an /admin moderation inbox.',
+  'roadmap.v32.p3':
+    'Cloud progress and achievement restore on reinstall via Google Play Games Services.',
+  'roadmap.v32.p4':
+    'Gameplay HUD polish with retro hearts / segmented health bar for Classic Trivial lives.',
+  'roadmap.mp.title': 'Airplane mode local multiplayer',
+  'roadmap.mp.desc':
+    'Pass & Play Classic Trivial on a single device (2–4 players) plus nearby local multiplayer without requiring internet access.',
+  'roadmap.monetization.title': 'Non-intrusive ads & one-time ad-free upgrade',
+  'roadmap.monetization.desc':
+    'Respectful monetization paired with a single one-time in-app purchase to remove ads permanently.',
+  'roadmap.ios.title': 'iOS App Store launch & Apple Game Center',
+  'roadmap.ios.desc':
+    'Ship iosApp to the App Store and wire Apple GameKit behind the existing KMP GameServicesClient interface.',
+  'roadmap.backPortfolio': 'Back to dperez.dev',
+
+  'footer.privacy': 'Privacy Policy',
+  'footer.contact': 'Contact',
+  'footer.portfolio': 'Portfolio',
+
+  'theme.toLight': 'Switch to light theme',
+  'theme.toDark': 'Switch to dark theme',
+};
+
+// Dynamic strings used only by JS (not present in HTML).
+export const esExtra = {
+  'theme.toLight': 'Cambiar a tema claro',
+  'theme.toDark': 'Cambiar a tema oscuro',
+};

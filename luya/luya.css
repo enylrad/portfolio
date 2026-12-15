@@ -1,0 +1,315 @@
+/* =========================================================
+   Trivial: La Ultima y Apago (LuYa) — Landing Page
+   Inherits base tokens, fonts, nav and buttons from ../css/styles.css.
+   ========================================================= */
+
+:root[data-page="luya"] {
+  --accent: #e5252b;
+  --accent-text: #ff6b70;
+  --on-accent: #ffffff;
+  --pixel-lit: 229, 37, 43;
+}
+
+:root[data-page="luya"][data-theme="light"] {
+  --accent: #c81b21;
+  --accent-text: #b31218;
+  --on-accent: #ffffff;
+  --pixel-lit: 200, 27, 33;
+}
+
+/* ---------- Navigation back link ---------- */
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 1rem/1 var(--font-display);
+  color: var(--text);
+  transition: color .15s;
+}
+.nav-back:hover { color: var(--accent-text); }
+.nav-back-sep { color: var(--faint); font-weight: 400; }
+.nav-back-slug { font: 600 .9rem/1 var(--font-pixel); color: var(--accent-text); letter-spacing: .04em; }
+
+/* ---------- Hero ---------- */
+.luya-hero {
+  position: relative;
+  padding: calc(var(--nav-h) + clamp(40px, 6vw, 72px)) 0 clamp(56px, 7vw, 88px);
+}
+.luya-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(240px, .8fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+}
+.luya-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.luya-app-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 10px 24px -10px rgba(229, 37, 43, .45);
+}
+.luya-brand .hero-eyebrow { margin: 0; }
+.luya-title {
+  font: 700 clamp(2.2rem, 5.2vw, 3.8rem)/1.04 var(--font-pixel);
+  letter-spacing: .01em;
+}
+.luya-title span { display: block; }
+.luya-title-accent { color: var(--accent-text); }
+
+/* Hero phone preview adapts automatically to active Light/Dark theme */
+.luya-hero-visual { display: flex; justify-content: center; }
+.phone-frame {
+  width: min(100%, 300px);
+  padding: 12px;
+  background: var(--bg-2);
+  border: 2px solid var(--px-line);
+  box-shadow: 6px 6px 0 var(--px-shadow), var(--shadow);
+}
+.phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+.phone-dot { width: 8px; height: 8px; background: var(--accent); }
+.phone-speaker { width: 44px; height: 4px; background: var(--border-strong); }
+.phone-badge { font: 600 .7rem/1 var(--font-pixel); color: var(--faint); letter-spacing: .05em; }
+.phone-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+.shot-light { display: none; }
+:root[data-theme="light"] .shot-dark { display: none; }
+:root[data-theme="light"] .shot-light { display: block; }
+
+/* ---------- Feature cards ---------- */
+.luya-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+}
+.luya-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+}
+.luya-card-kicker {
+  font: 600 .76rem/1 var(--font-pixel);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.luya-card h3 {
+  margin-top: 10px;
+  font: 600 1.15rem/1.25 var(--font-display);
+  letter-spacing: -.01em;
+}
+.luya-card p {
+  margin-top: 10px;
+  font-size: .94rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Screenshots gallery ---------- */
+.shot-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.filter-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 .84rem/1 var(--font-pixel);
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.filter-btn:hover { color: var(--text); border-color: var(--accent); }
+.filter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.shot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+.shot-item[hidden] { display: none; }
+.shot-btn {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: transform .15s var(--ease), border-color .15s;
+}
+.shot-btn:hover { transform: translateY(-3px); border-color: var(--accent); }
+.shot-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+}
+.shot-caption {
+  margin-top: 10px;
+  font: 600 .82rem/1.3 var(--font-pixel);
+  color: var(--muted);
+}
+
+/* ---------- Architecture ---------- */
+.arch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+.arch-tree {
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+.arch-tree pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font: 400 .82rem/1.6 var(--font-mono);
+  color: var(--text);
+}
+.arch-details .featured-points { margin-top: 0; }
+.arch-pills { margin-top: 22px; }
+
+/* ---------- Roadmap ---------- */
+.roadmap-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.roadmap-item {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.roadmap-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.roadmap-badge {
+  padding: 4px 10px;
+  font: 600 .74rem/1 var(--font-pixel);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.roadmap-badge.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.roadmap-badge.is-next {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.roadmap-ver {
+  font: 500 .78rem/1 var(--font-mono);
+  color: var(--faint);
+}
+.roadmap-item h3 {
+  font: 600 1.12rem/1.25 var(--font-display);
+}
+.roadmap-item > p {
+  margin-top: 10px;
+  font-size: .94rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.roadmap-cta {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---------- Footer ---------- */
+.luya-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.luya-footer-links a {
+  font-size: .88rem;
+  color: var(--muted);
+  transition: color .15s;
+}
+.luya-footer-links a:hover { color: var(--accent-text); }
+
+/* ---------- Lightbox dialog ---------- */
+.lightbox {
+  padding: 0;
+  border: 2px solid var(--px-line);
+  background: var(--bg-2);
+  color: var(--text);
+  max-width: min(92vw, 440px);
+  box-shadow: var(--shadow);
+}
+.lightbox::backdrop { background: rgba(4, 6, 10, .82); }
+.lightbox-box { position: relative; padding: 14px; }
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent-text); }
+.lightbox-img {
+  display: block;
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+.lightbox-caption {
+  margin-top: 10px;
+  text-align: center;
+  font: 600 .86rem/1.3 var(--font-pixel);
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .luya-hero-inner,
+  .arch-layout {
+    grid-template-columns: 1fr;
+  }
+  .luya-hero-visual { order: -1; }
+  .phone-frame { width: min(100%, 240px); }
+}
