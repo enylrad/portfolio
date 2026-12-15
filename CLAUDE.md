@@ -67,6 +67,9 @@ Every pull request is read line by line, so it must be reviewable in one sitting
 
 - **About 400 hand-written changed lines at most.** Binary assets (images, fonts, generated PDFs)
   do not count. Split larger work into stacked pull requests before writing code.
+- **Keeping a stack up to date:** after a squash merge the merged branch's commits are not in
+  `develop`'s history, so the next pull request of the stack shows them again. When one is merged,
+  AI assistants merge `develop` into the next branch, up the stack, and push; no branch is rebased.
 - **One topic per pull request.** Mechanical changes (formatting, renames, tooling) go in their own
   pull request.
 - **Every commit is self-contained** and leaves the site working and passing `node scripts/check.mjs`.
