@@ -640,6 +640,8 @@ main, .footer { position: relative; z-index: 1; }
   transition: translate .15s steps(2);
 }
 .cart[data-context="personal"] { --cc: var(--accent); }
+.cart[data-context="luya"] { --cc: #e5252b; }
+:root[data-theme="light"] .cart[data-context="luya"] { --cc: #c81b21; }
 .cart[data-context="edu"] { --cc: var(--accent-2); }
 .cart::before {
   /* Grooves along the top of the cartridge */
@@ -684,6 +686,8 @@ main, .footer { position: relative; z-index: 1; }
 
 /* Featured open-source project: a wide cartridge with the art beside the content */
 .featured { display: grid; grid-template-columns: minmax(220px, 2fr) 3fr; margin-top: clamp(48px, 6vw, 72px); padding: 20px 0; }
+.featured + .featured { margin-top: 28px; }
+.featured-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .featured .cart-art { height: auto; min-height: 260px; margin: 0 0 0 12px; }
 .featured .cart-icon { width: 112px; height: 98px; }
 .featured-body { display: flex; flex-direction: column; padding: 4px 28px; }
