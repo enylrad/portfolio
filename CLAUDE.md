@@ -66,7 +66,10 @@ Constraints that shape every change:
 Every pull request is read line by line, so it must be reviewable in one sitting:
 
 - **About 400 hand-written changed lines at most.** Binary assets (images, fonts, generated PDFs)
-  do not count. Split larger work into stacked pull requests before writing code.
+  do not count. Plan how to split larger work before writing code.
+- **Stack only when needed:** a pull request is based on another one's branch only when it can't work
+  without it; anything else goes against `develop`, and what fits in one pull request isn't split
+  into a chain.
 - **Keeping a stack up to date:** after a squash merge the merged branch's commits are not in
   `develop`'s history, so the next pull request of the stack shows them again. When one is merged,
   AI assistants merge `develop` into the next branch, up the stack, and push; no branch is rebased.
@@ -74,8 +77,9 @@ Every pull request is read line by line, so it must be reviewable in one sitting
   pull request.
 - **Every commit is self-contained** and leaves the site working and passing `node scripts/check.mjs`.
 - **Always fill in `.github/pull_request_template.md`** (never `gh pr create --fill`): explain what
-  and why, how to review, what was tested, and include Light/Dark before-and-after screenshots for
-  any visual change.
+  and why, how to review, what was tested, and include screenshots when the change shows.
+- **Screenshots only when a change shows:** a pull request that changes how the site looks carries the
+  part that changed in light and in dark, with a *before* only if it already existed.
 
 ## Commits
 
