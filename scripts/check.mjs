@@ -1,0 +1,215 @@
+#!/usr/bin/env node
+// Repository validation suite for dperez.dev.
+// Zero external dependencies; runs identically in .githooks/pre-push and GitHub Actions CI.
+
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const errors = [];
+
+function fail(msg) {
+  errors.push(msg);
+  console.error(`  [FAIL] ${msg}`);
+}
+
+function ok(msg) {
+  console.log(`  [OK]   ${msg}`);
+}
+
+// 1. Validate JavaScript syntax across all first-party .js and .mjs files.
+function checkJsSyntax() {
+  console.log('\n1. JavaScript syntax');
+  const dirs = ['js', 'luya', 'scripts'];
+  let count = 0;
+
+  for (const dir of dirs) {
+    const absDir = path.join(ROOT, dir);
+    if (!existsSync(absDir)) continue;
+    for (const entry of readdirSync(absDir)) {
+      if (!entry.endsWith('.js') && !entry.endsWith('.mjs')) continue;
+      const absPath = path.join(absDir, entry);
+      try {
+        execFileSync(process.execPath, ['--check', absPath], { stdio: 'pipe' });
+        count++;
+      } catch (err) {
+        fail(`${path.relative(ROOT, absPath)}: ${err.stderr?.toString().trim() || err.message}`);
+      }
+    }
+  }
+  ok(`Checked ${count} JavaScript files`);
+}
+
+// Extract all data-i18n and data-i18n-attr keys referenced in an HTML file.
+function extractHtmlI18nKeys(html) {
+  const keys = new Set();
+  for (const match of html.matchAll(/data-i18n="([^"]+)"/g)) {
+    keys.add(match[1]);
+  }
+  for (const match of html.matchAll(/data-i18n-attr="([^"]+)"/g)) {
+    for (const pair of match[1].split(';')) {
+      const [, key] = pair.split(':');
+      if (key) keys.add(key.trim());
+    }
+  }
+  return keys;
+}
+
+// 2. Validate ES/EN translation parity for every HTML page with an i18n module.
+async function checkI18nParity() {
+  console.log('\n2. ES/EN translation parity');
+  const pairs = [
+    { html: 'index.html', i18n: 'js/i18n.js' },
+    { html: 'luya/index.html', i18n: 'luya/i18n.js' },
+  ];
+
+  for (const pair of pairs) {
+    const htmlPath = path.join(ROOT, pair.html);
+    const i18nPath = path.join(ROOT, pair.i18n);
+    if (!existsSync(htmlPath)) continue;
+    if (!existsSync(i18nPath)) {
+      fail(`${pair.html} is missing its translation module ${pair.i18n}`);
+      continue;
+    }
+
+    const html = readFileSync(htmlPath, 'utf8');
+    const htmlKeys = extractHtmlI18nKeys(html);
+    const mod = await import(pathToFileURL(i18nPath).href);
+    const enKeys = new Set(Object.keys(mod.en || {}));
+    const esExtraKeys = new Set(Object.keys(mod.esExtra || {}));
+
+    let missing = 0;
+    for (const key of htmlKeys) {
+      if (!enKeys.has(key)) {
+        fail(`${pair.i18n} is missing English key "${key}" used in ${pair.html}`);
+        missing++;
+      }
+    }
+    for (const key of esExtraKeys) {
+      if (!enKeys.has(key) && !key.startsWith('theme.')) {
+        fail(`${pair.i18n} has esExtra key "${key}" missing from en`);
+        missing++;
+      }
+    }
+    if (missing === 0) {
+      ok(`${pair.html} ↔ ${pair.i18n} (${htmlKeys.size} HTML keys verified)`);
+    }
+  }
+}
+
+// 3. Validate local asset references and internal links in published HTML pages.
+function checkAssetsAndCsp() {
+  console.log('\n3. Local assets & CSP compliance');
+  const pages = ['index.html', 'luya/index.html'];
+
+  for (const relPage of pages) {
+    const absPage = path.join(ROOT, relPage);
+    if (!existsSync(absPage)) continue;
+
+    const html = readFileSync(absPage, 'utf8');
+    const pageDir = path.dirname(absPage);
+
+    // Check CSP: disallow executable inline <script> blocks (allow application/ld+json).
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+      const attrs = match[1];
+      const body = match[2].trim();
+      const hasSrc = /\bsrc\s*=/.test(attrs);
+      const isJsonLd = /type\s*=\s*["']application\/ld\+json["']/i.test(attrs);
+      if (!hasSrc && !isJsonLd && body.length > 0) {
+        fail(`${relPage} contains an executable inline <script> (violates CSP script-src 'self')`);
+      }
+    }
+
+    // Collect local href, src, and srcset targets.
+    const refs = [];
+    for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      refs.push(m[1]);
+    }
+    for (const m of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+      for (const candidate of m[1].split(',')) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (url) refs.push(url);
+      }
+    }
+
+    let broken = 0;
+    for (const rawRef of refs) {
+      if (
+        rawRef.startsWith('#') ||
+        rawRef.startsWith('http://') ||
+        rawRef.startsWith('https://') ||
+        rawRef.startsWith('mailto:') ||
+        rawRef.startsWith('data:')
+      ) {
+        continue;
+      }
+
+      const cleanRef = rawRef.split(/[?#]/)[0];
+      if (!cleanRef) continue;
+
+      const resolved = cleanRef.startsWith('/')
+        ? path.join(ROOT, cleanRef)
+        : path.resolve(pageDir, cleanRef);
+
+      let found = existsSync(resolved);
+      if (found && statSync(resolved).isDirectory()) {
+        found = existsSync(path.join(resolved, 'index.html'));
+      } else if (!found && !path.extname(resolved)) {
+        found = existsSync(`${resolved}.html`) || existsSync(path.join(resolved, 'index.html'));
+      }
+
+      if (!found) {
+        fail(`${relPage} references missing local path "${rawRef}"`);
+        broken++;
+      }
+    }
+
+    if (broken === 0) {
+      ok(`${relPage}: all local assets resolve and CSP rules pass`);
+    }
+  }
+}
+
+// 4. Validate Firebase configuration, sitemap.xml, and robots.txt.
+function checkConfigFiles() {
+  console.log('\n4. Configuration files');
+  for (const jsonFile of ['firebase.json', '.firebaserc']) {
+    const absPath = path.join(ROOT, jsonFile);
+    try {
+      JSON.parse(readFileSync(absPath, 'utf8'));
+      ok(`${jsonFile} is valid JSON`);
+    } catch (err) {
+      fail(`${jsonFile} is invalid JSON: ${err.message}`);
+    }
+  }
+
+  const sitemapPath = path.join(ROOT, 'sitemap.xml');
+  const sitemap = readFileSync(sitemapPath, 'utf8');
+  if (!sitemap.includes('<urlset') || !sitemap.includes('https://dperez.dev/')) {
+    fail('sitemap.xml is missing expected <urlset> or root URL');
+  } else {
+    ok('sitemap.xml is well-formed');
+  }
+
+  if (!existsSync(path.join(ROOT, 'robots.txt'))) {
+    fail('robots.txt is missing');
+  } else {
+    ok('robots.txt is present');
+  }
+}
+
+await (async () => {
+  console.log('Running dperez.dev validation suite...');
+  checkJsSyntax();
+  await checkI18nParity();
+  checkAssetsAndCsp();
+  checkConfigFiles();
+
+  if (errors.length > 0) {
+    console.error(`\nFailed with ${errors.length} error(s).`);
+    process.exit(1);
+  }
+  console.log('\nAll checks passed.');
+})();
