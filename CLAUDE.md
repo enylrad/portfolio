@@ -111,11 +111,21 @@ python -m http.server 8000
 
 ## Deploying to Firebase Hosting
 
-- **`develop` → Beta / Staging channel** (`https://portfolio-8fa1d--beta-3jhjvt48.web.app`):
+Deployments are automated via `.github/workflows/deploy.yml` (using the encrypted GitHub Actions
+secret `FIREBASE_SERVICE_ACCOUNT_PORTFOLIO_8FA1D`):
+
+- **Push / merge to `develop`** → automatically validates (`node scripts/check.mjs`) and deploys to
+  the Firebase `beta` channel (`https://portfolio-8fa1d--beta-3jhjvt48.web.app`).
+- **Push / merge to `main`** → automatically validates and deploys to production
+  (`https://dperez.dev`, `live` channel).
+
+Manual CLI equivalents (ask the owner explicitly before deploying to production manually):
+
+- **`develop` → Beta / Staging channel**:
   ```bash
   firebase hosting:channel:deploy beta --expires 30d
   ```
-- **`main` → Production (`https://dperez.dev`)**: ask the owner explicitly before running:
+- **`main` → Production (`https://dperez.dev`)**:
   ```bash
   firebase deploy --only hosting
   ```

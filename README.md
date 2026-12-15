@@ -105,3 +105,5 @@ Project `portfolio-8fa1d`. Public domain: **https://dperez.dev** (custom domain 
 firebase hosting:channel:deploy preview --expires 7d   # temporary URL for review
 firebase deploy --only hosting                         # publish to production
 ```
+
+Automatic deployments run in `.github/workflows/deploy.yml` (requiring the encrypted GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT_PORTFOLIO_8FA1D`): pushes to `develop` deploy to the `beta` channel and pushes to `main` deploy to `live` (`dperez.dev`).
