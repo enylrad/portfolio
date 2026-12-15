@@ -1,0 +1,9 @@
+#!/bin/sh
+# Refuses a push unless the repository validation suite passes.
+# Activate once per clone with: git config core.hooksPath .githooks
+# Skip once with: git push --no-verify
+echo "pre-push: node scripts/check.mjs"
+if ! node scripts/check.mjs; then
+    echo "pre-push: checks failed; nothing was pushed." >&2
+    exit 1
+fi
