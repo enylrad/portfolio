@@ -104,6 +104,8 @@
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
 }
+/* Fills its own row, so an odd number of cards leaves no gap. */
+.luya-card-wide { grid-column: 1 / -1; }
 .luya-card-kicker {
   font: 600 .76rem/1 var(--font-pixel);
   letter-spacing: .06em;
