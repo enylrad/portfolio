@@ -25,7 +25,7 @@ export const en = {
   'nav.roadmap': 'Roadmap',
 
   'hero.iconAlt': 'Trivial: La Última y Apago app icon',
-  'hero.badge': 'v3.1.0 · Available on Google Play · iOS coming soon',
+  'hero.badge': 'v3.3.0 · Available on Google Play · iOS coming soon',
   'hero.desc':
     '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. A ground-up rewrite of my original 2016 Android app.',
   'hero.tagOffline': '100% Offline-first',
@@ -36,7 +36,7 @@ export const en = {
 
   'stats.questions': 'ES/EN questions',
   'stats.styles': 'Visual styles',
-  'stats.modes': 'Game modes',
+  'stats.players': 'Players',
 
   'features.kicker': 'Features',
   'features.title': 'Built to play anywhere, without relying on an internet connection.',
@@ -44,7 +44,7 @@ export const en = {
     'Two distinct game modes, customizable retro visuals, and original synthesized audio crafted for the game.',
   'features.classic.title': 'Classic Trivial Mode',
   'features.classic.desc':
-    '30-tile hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 3-life Solo mode.',
+    '30-tile pixel art hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 5-life Solo mode.',
   'features.challenge.title': '60s Arcade Challenge',
   'features.challenge.desc':
     '60-second countdown with +6s on right answers, -8s and -150 pts on misses, streak tiers up to 2000 pts, urgent <15s pulse, and crisp tactile feedback.',
@@ -60,6 +60,9 @@ export const en = {
   'features.playGames.title': 'Google Play Games Services v2',
   'features.playGames.desc':
     '4 global leaderboards, 10 synced achievements with automatic backfill on sign-in, 12 profile stats, and per-category mastery tracking.',
+  'features.multiplayer.title': 'Local multiplayer, no internet',
+  'features.multiplayer.desc':
+    'Matches for 2–4 players sharing one phone or, on Android, with a phone each over Bluetooth and Wi-Fi, fully offline and with automatic reconnection.',
 
   'shots.kicker': 'Screenshots',
   'shots.title': 'One game, multiple visual identities.',
@@ -101,18 +104,13 @@ export const en = {
   'roadmap.statusActive': 'In progress',
   'roadmap.statusNext': 'Up next',
   'roadmap.statusPlanned': 'Planned',
-  'roadmap.v32.title': 'Moderation, cloud restore & HUD polish',
-  'roadmap.v32.p1':
-    'Remote question kill-switch (deletedIds) to disable or fix any question over the air across all devices.',
-  'roadmap.v32.p2':
-    'Post-match question reporting and community question submissions with anti-spam guardrails and an /admin moderation inbox.',
-  'roadmap.v32.p3':
-    'Cloud progress and achievement restore on reinstall via Google Play Games Services.',
-  'roadmap.v32.p4':
-    'Gameplay HUD polish with retro hearts / segmented health bar for Classic Trivial lives.',
-  'roadmap.mp.title': 'Airplane mode local multiplayer',
-  'roadmap.mp.desc':
-    'Pass & Play Classic Trivial on a single device (2–4 players) plus nearby local multiplayer without requiring internet access.',
+  'roadmap.v34.title': 'Question quality',
+  'roadmap.v34.p1':
+    'Per-question success rate in /admin to spot the ones that do not match their difficulty.',
+  'roadmap.v34.p2': 'Reporting badly made questions without interrupting the match.',
+  'roadmap.v35.title': 'Community submissions & cloud restore',
+  'roadmap.v35.desc':
+    'Moderated question submissions from players, plus progress and achievement restore on reinstall via Google Play Games Services.',
   'roadmap.monetization.title': 'Non-intrusive ads & one-time ad-free upgrade',
   'roadmap.monetization.desc':
     'Respectful monetization paired with a single one-time in-app purchase to remove ads permanently.',
