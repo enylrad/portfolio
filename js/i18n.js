@@ -123,7 +123,7 @@ export const en = {
   'projects.featured.note': 'Personal project; not a medical device.',
   'projects.luya.ctx': 'Google Play',
   'projects.luya.kicker': 'Personal project · Kotlin Multiplatform',
-  'projects.luya.desc': '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS: a ground-up modernization of my original 2016 app (v3.1.0).',
+  'projects.luya.desc': '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS: a ground-up modernization of my original 2016 app (v3.3.0).',
   'projects.luya.p1': 'Multi-module KMP architecture (shared → feature → core) with a deterministic pure Kotlin game engine covered by unit tests.',
   'projects.luya.p2': 'Custom Compose Multiplatform design system (zero Material 3) with 6 visual styles and light/dark themes.',
   'projects.luya.p3': 'Offline bilingual bank of 300 ES/EN questions in Room KMP, original synthesized audio with crossfade, and OTA sync over REST.',

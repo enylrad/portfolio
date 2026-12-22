@@ -11,7 +11,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Trivial: La Última y Apago (LuYa)">
-  <meta property="og:description" content="Trivia de videojuegos offline-first en Kotlin Multiplatform y Compose Multiplatform. Modo Clásico, Reto 60s, 6 estilos visuales y Google Play Games v2.">
+  <meta property="og:description" content="Trivia de videojuegos offline-first en Kotlin Multiplatform y Compose Multiplatform. Modo Clásico, Reto 60s, multijugador local, 6 estilos visuales y Google Play Games v2.">
   <meta property="og:url" content="https://dperez.dev/luya/">
   <meta property="og:image" content="https://dperez.dev/luya/img/icon.png">
   <meta name="twitter:card" content="summary">
@@ -43,7 +43,7 @@
     "applicationCategory": "GameApplication",
     "url": "https://dperez.dev/luya/",
     "downloadUrl": "https://play.google.com/store/apps/details?id=es.enylrad.luya",
-    "softwareVersion": "3.1.0",
+    "softwareVersion": "3.3.0",
     "inLanguage": ["es", "en"],
     "author": {
       "@type": "Person",
@@ -94,7 +94,7 @@
             <img class="luya-app-icon" src="img/icon.png" alt="Icono de Trivial: La Última y Apago" data-i18n-attr="alt:hero.iconAlt" width="64" height="64">
             <p class="hero-eyebrow">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.badge">v3.1.0 · Disponible en Google Play · iOS próximamente</span>
+              <span data-i18n="hero.badge">v3.3.0 · Disponible en Google Play · iOS próximamente</span>
             </p>
           </div>
           <h1 class="luya-title" id="luya-title">
@@ -120,7 +120,7 @@
           <dl class="hero-stats">
             <div><dt data-i18n="stats.questions">Preguntas ES/EN</dt><dd>300+</dd></div>
             <div><dt data-i18n="stats.styles">Estilos visuales</dt><dd>6</dd></div>
-            <div><dt data-i18n="stats.modes">Modos de juego</dt><dd>2</dd></div>
+            <div><dt data-i18n="stats.players">Jugadores</dt><dd>1–4</dd></div>
           </dl>
         </div>
 
@@ -129,10 +129,10 @@
             <div class="phone-bar" aria-hidden="true">
               <span class="phone-dot"></span>
               <span class="phone-speaker"></span>
-              <span class="phone-badge">LuYa v3.1</span>
+              <span class="phone-badge">LuYa v3.3</span>
             </div>
-            <img class="phone-shot shot-dark" src="img/home_dark.png" alt="Pantalla de inicio de LuYa en modo oscuro estilo Neón" data-i18n-attr="alt:hero.shotDarkAlt" width="360" height="780">
-            <img class="phone-shot shot-light" src="img/home_light.png" alt="Pantalla de inicio de LuYa en modo claro estilo 8-Bit" data-i18n-attr="alt:hero.shotLightAlt" width="360" height="780">
+            <img class="phone-shot shot-dark" src="img/home_dark.png" alt="Pantalla de inicio de LuYa en modo oscuro estilo Neón" data-i18n-attr="alt:hero.shotDarkAlt" width="360" height="800">
+            <img class="phone-shot shot-light" src="img/home_light.png" alt="Pantalla de inicio de LuYa en modo claro estilo 8-Bit" data-i18n-attr="alt:hero.shotLightAlt" width="360" height="800">
           </div>
         </div>
       </div>
@@ -151,7 +151,7 @@
           <li class="luya-card">
             <p class="luya-card-kicker">01 · Classic</p>
             <h3 data-i18n="features.classic.title">Modo Trivial Clásico</h3>
-            <p data-i18n="features.classic.desc">Circuito hexagonal de 30 casillas con 6 cartuchos de género (RPG, Acción, Shooters, Estrategia, Deportes y Retro/Indie), dado animado 1–6 y pregunta Final Boss con 3 vidas.</p>
+            <p data-i18n="features.classic.desc">Circuito hexagonal en pixel art de 30 casillas con 6 cartuchos de género (RPG, Acción, Shooters, Estrategia, Deportes y Retro/Indie), dado animado 1–6 y pregunta Final Boss con 5 vidas.</p>
           </li>
           <li class="luya-card">
             <p class="luya-card-kicker">02 · Arcade</p>
@@ -178,6 +178,11 @@
             <h3 data-i18n="features.playGames.title">Google Play Games Services v2</h3>
             <p data-i18n="features.playGames.desc">4 rankings globales, 10 logros sincronizados con backfill automático al iniciar sesión, 12 estadísticas de perfil y panel de dominio por categoría.</p>
           </li>
+          <li class="luya-card luya-card-wide">
+            <p class="luya-card-kicker">07 · Multiplayer</p>
+            <h3 data-i18n="features.multiplayer.title">Multijugador local sin internet</h3>
+            <p data-i18n="features.multiplayer.desc">Partidas de 2 a 4 jugadores pasándose un mismo móvil o, en Android, con un móvil cada uno por Bluetooth y Wi-Fi, sin conexión y con reconexión automática.</p>
+          </li>
         </ul>
       </div>
     </section>
@@ -192,7 +197,7 @@
         </header>
 
         <div class="shot-filters" role="group" aria-label="Filtrar capturas por tema" data-i18n-attr="aria-label:shots.filterLabel">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="shots.filterAll">Todas (6)</button>
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="shots.filterAll">Todas (8)</button>
           <button class="filter-btn" type="button" data-filter="light" aria-pressed="false" data-i18n="shots.filterLight">Modo Claro · 8-Bit</button>
           <button class="filter-btn" type="button" data-filter="dark" aria-pressed="false" data-i18n="shots.filterDark">Modo Oscuro · Neón</button>
         </div>
@@ -200,37 +205,49 @@
         <ul class="shot-grid">
           <li class="shot-item" data-theme-group="light">
             <button class="shot-btn" type="button" data-shot-src="img/home_light.png" data-shot-caption="shots.homeLight">
-              <img src="img/home_light.png" alt="Inicio en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLight" width="360" height="780" loading="lazy" decoding="async">
+              <img src="img/home_light.png" alt="Inicio en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLight" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.homeLight">Inicio · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="light">
             <button class="shot-btn" type="button" data-shot-src="img/trivial_board_light.png" data-shot-caption="shots.boardLight">
-              <img src="img/trivial_board_light.png" alt="Tablero hexagonal del modo Trivial Clásico" data-i18n-attr="alt:shots.boardLight" width="360" height="780" loading="lazy" decoding="async">
+              <img src="img/trivial_board_light.png" alt="Tablero hexagonal del modo Trivial Clásico" data-i18n-attr="alt:shots.boardLight" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.boardLight">Tablero Clásico · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="light">
+            <button class="shot-btn" type="button" data-shot-src="img/multiplayer_light.png" data-shot-caption="shots.multiplayerLight">
+              <img src="img/multiplayer_light.png" alt="Partida multijugador en un mismo móvil" data-i18n-attr="alt:shots.multiplayerLight" width="360" height="800" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.multiplayerLight">Multijugador · 8-Bit Claro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="light">
             <button class="shot-btn" type="button" data-shot-src="img/settings_light.png" data-shot-caption="shots.settingsLight">
-              <img src="img/settings_light.png" alt="Ajustes de tema, estilos visuales y audio" data-i18n-attr="alt:shots.settingsLight" width="360" height="780" loading="lazy" decoding="async">
+              <img src="img/settings_light.png" alt="Ajustes de tema, estilos visuales y audio" data-i18n-attr="alt:shots.settingsLight" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.settingsLight">Ajustes y Audio · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
             <button class="shot-btn" type="button" data-shot-src="img/home_dark.png" data-shot-caption="shots.homeDark">
-              <img src="img/home_dark.png" alt="Inicio en modo oscuro Neón" data-i18n-attr="alt:shots.homeDark" width="360" height="780" loading="lazy" decoding="async">
+              <img src="img/home_dark.png" alt="Inicio en modo oscuro Neón" data-i18n-attr="alt:shots.homeDark" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.homeDark">Inicio · Neón Oscuro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
             <button class="shot-btn" type="button" data-shot-src="img/challenge_dark.png" data-shot-caption="shots.challengeDark">
-              <img src="img/challenge_dark.png" alt="Modo Reto Arcade de 60 segundos" data-i18n-attr="alt:shots.challengeDark" width="360" height="780" loading="lazy" decoding="async">
+              <img src="img/challenge_dark.png" alt="Modo Reto Arcade de 60 segundos" data-i18n-attr="alt:shots.challengeDark" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.challengeDark">Reto 60s · Neón Oscuro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
+            <button class="shot-btn" type="button" data-shot-src="img/room_dark.png" data-shot-caption="shots.roomDark">
+              <img src="img/room_dark.png" alt="Sala para jugar con un móvil cada uno" data-i18n-attr="alt:shots.roomDark" width="360" height="800" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.roomDark">Sala local · Neón Oscuro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="dark">
             <button class="shot-btn" type="button" data-shot-src="img/stats_dark.png" data-shot-caption="shots.statsDark">
-              <img src="img/stats_dark.png" alt="Estadísticas, dominio por categoría y logros" data-i18n-attr="alt:shots.statsDark" width="360" height="780" loading="lazy" decoding="async">
+              <img src="img/stats_dark.png" alt="Estadísticas, dominio por categoría y logros" data-i18n-attr="alt:shots.statsDark" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.statsDark">Estadísticas y Logros · Neón Oscuro</span>
             </button>
           </li>
@@ -254,6 +271,7 @@
 iosApp/              # SwiftUI host → MainViewController
 shared/              # TrivialApp, Navigation, Koin DI
 core/
+  ├── analytics/     # Opt-in usage statistics
   ├── game/          # Pure KMP engines &amp; board rules
   ├── designsystem/  # 6 VisualStyles (zero Material 3)
   ├── audio/         # Synth SFX, crossfade music, haptics
@@ -261,6 +279,7 @@ core/
   ├── stats/         # History, mastery &amp; achievements
   └── preferences/   # DataStore KMP user settings
 feature/             # home, trivial, challenge, stats, settings
+localrooms/          # Nearby rooms library, no internet
 hosting/             # Privacy policy + private /admin CMS</code></pre>
           </div>
 
@@ -300,24 +319,22 @@ hosting/             # Privacy policy + private /admin CMS</code></pre>
           <li class="roadmap-item">
             <div class="roadmap-meta">
               <span class="roadmap-badge is-active" data-i18n="roadmap.statusActive">En curso</span>
-              <span class="roadmap-ver">v3.2.0</span>
+              <span class="roadmap-ver">v3.4.0</span>
             </div>
-            <h3 data-i18n="roadmap.v32.title">Moderación, restauración en la nube y pulido de HUD</h3>
+            <h3 data-i18n="roadmap.v34.title">Calidad de las preguntas</h3>
             <ul class="featured-points">
-              <li data-i18n="roadmap.v32.p1">Kill-switch remoto de preguntas (deletedIds) para desactivar o corregir cualquier pregunta al vuelo en todos los dispositivos.</li>
-              <li data-i18n="roadmap.v32.p2">Reporte de preguntas tras la partida y propuestas de la comunidad con protección antispam y bandeja de moderación en /admin.</li>
-              <li data-i18n="roadmap.v32.p3">Restauración de progreso y logros al reinstalar mediante Google Play Games Services.</li>
-              <li data-i18n="roadmap.v32.p4">Pulido del HUD de juego con corazones retro / barra de vidas en el modo Clásico.</li>
+              <li data-i18n="roadmap.v34.p1">Tasa de acierto de cada pregunta en /admin para detectar las que no encajan con su dificultad.</li>
+              <li data-i18n="roadmap.v34.p2">Reporte de preguntas mal planteadas sin interrumpir la partida.</li>
             </ul>
           </li>
 
           <li class="roadmap-item">
             <div class="roadmap-meta">
               <span class="roadmap-badge is-next" data-i18n="roadmap.statusNext">Próximamente</span>
-              <span class="roadmap-ver">Phase 12</span>
+              <span class="roadmap-ver">v3.5.0</span>
             </div>
-            <h3 data-i18n="roadmap.mp.title">Multijugador local en modo avión</h3>
-            <p data-i18n="roadmap.mp.desc">Modo Pass &amp; Play (2–4 jugadores en un mismo dispositivo) y partidas locales cercanas sin necesidad de conexión a internet.</p>
+            <h3 data-i18n="roadmap.v35.title">Propuestas de la comunidad y restauración en la nube</h3>
+            <p data-i18n="roadmap.v35.desc">Preguntas propuestas por los jugadores con moderación previa, y progreso y logros recuperados al reinstalar mediante Google Play Games Services.</p>
           </li>
 
           <li class="roadmap-item">

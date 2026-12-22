@@ -21,7 +21,7 @@ Delete sections that do not apply.
 
 ## Screenshots
 
-<!-- Any visible change: before and after, in light and dark. -->
+<!-- Only if the change shows: what changed in light and dark, with a before if it already existed. Otherwise delete this section. -->
 
 | | Before | After |
 | --- | --- | --- |
