@@ -31,8 +31,8 @@ export const en = {
   'hero.tagOffline': '100% Offline-first',
   'hero.ctaPlay': 'Get it on Google Play',
   'hero.ctaRoadmap': 'See what I am working on',
-  'hero.shotDarkAlt': 'LuYa home screen in Neon Dark mode',
-  'hero.shotLightAlt': 'LuYa home screen in 8-Bit Light mode',
+  'hero.trailerCta': 'Watch the trailer',
+  'hero.trailerTitle': 'Trivial: La Última y Apago trailer',
 
   'stats.questions': 'ES/EN questions',
   'stats.styles': 'Visual styles',
@@ -136,6 +136,7 @@ export const en = {
 
 // Dynamic strings used only by JS (not present in HTML).
 export const esExtra = {
+  'hero.trailerTitle': 'Tráiler de Trivial: La Última y Apago',
   'theme.toLight': 'Cambiar a tema claro',
   'theme.toDark': 'Cambiar a tema oscuro',
 };
