@@ -1,0 +1,5 @@
+Contact: https://github.com/enylrad/portfolio/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://dperez.dev/.well-known/security.txt
+Policy: https://github.com/enylrad/portfolio/blob/develop/SECURITY.md

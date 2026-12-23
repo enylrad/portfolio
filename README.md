@@ -30,6 +30,7 @@ It has to be served over HTTP (not `file://`), because `js/main.js` is an ES mod
 | `cv/` | CV PDFs (ES/EN) and their source, `cv.html` |
 | `scripts/check.mjs` | Zero-dependency validation suite (JS syntax, ES/EN parity, local assets, CSP, config, published files) |
 | `firestore.rules` | Firestore security rules for the leaderboard |
+| `.well-known/security.txt` | Where to report a security problem ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116)); the policy is in [SECURITY.md](SECURITY.md) |
 
 ## Verification & Git Hooks
 
