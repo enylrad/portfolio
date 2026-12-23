@@ -35,12 +35,16 @@ const t = (key) => dicts[root.lang]?.[key] ?? es[key] ?? key;
 const trailer = $('.trailer');
 const trailerPlay = $('.trailer-play');
 const trailerPoster = $('.trailer-poster');
+// Widths of the poster files in img/, narrowest first, as in the poster's srcset in index.html.
+const POSTER_WIDTHS = [360, 720];
+const posterFile = (lang, width) => `img/trailer_${lang}-${width}.webp`;
 
 // Back to the poster of the given language, dropping a player left in the other one.
 function resetTrailer(lang) {
   if (!trailer || !trailerPlay || !trailerPoster) return;
   $('.trailer-frame', trailer)?.remove();
-  trailerPoster.src = `img/trailer_${lang}.jpg`;
+  trailerPoster.srcset = POSTER_WIDTHS.map((width) => `${posterFile(lang, width)} ${width}w`).join(', ');
+  trailerPoster.src = posterFile(lang, POSTER_WIDTHS[0]);
   trailerPlay.hidden = false;
 }
 
