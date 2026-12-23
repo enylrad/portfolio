@@ -209,13 +209,16 @@ function checkConfigFiles() {
   const sitemap = readFileSync(sitemapPath, 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
   let hasRootUrl = false;
+  const pagePaths = [];
   for (const loc of locs) {
     try {
       const parsed = new URL(loc);
       if (parsed.origin !== 'https://dperez.dev') {
         fail(`sitemap.xml contains unexpected origin "${parsed.origin}"`);
+        continue;
       }
-      if (parsed.origin === 'https://dperez.dev' && parsed.pathname === '/') {
+      pagePaths.push(parsed.pathname);
+      if (parsed.pathname === '/') {
         hasRootUrl = true;
       }
     } catch {
@@ -227,6 +230,7 @@ function checkConfigFiles() {
   } else {
     ok(`sitemap.xml is well-formed (${locs.length} URL(s))`);
   }
+  checkPagesRevalidate(pagePaths);
 
   if (!existsSync(path.join(ROOT, 'robots.txt'))) {
     fail('robots.txt is missing');
@@ -243,6 +247,38 @@ function checkConfigFiles() {
     fail(`${SECURITY_TXT} has expired or has no valid Expires date: set a new one, at most a year ahead`);
   } else {
     ok(`${SECURITY_TXT} is valid until ${expires.toISOString().slice(0, 10)}`);
+  }
+}
+
+// Pages are served at clean URLs, which the `**/*.html` rule of firebase.json does not match. A page
+// that no other rule covers is cached for an hour, Hosting's default, so after a deploy a visitor can
+// get its old HTML together with the new CSS and JavaScript, which are revalidated on every visit.
+function checkPagesRevalidate(pagePaths) {
+  let rules;
+  try {
+    rules = JSON.parse(readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')).hosting.headers;
+  } catch {
+    return; // Already reported above.
+  }
+
+  const revalidates = (rule) =>
+    rule.headers.some((header) => header.key === 'Cache-Control' && header.value === 'no-cache');
+  // A glob is only recognised when it is the URL itself; anything wider has to be a `regex` rule.
+  const matches = (rule, url) => (rule.regex ? new RegExp(rule.regex).test(url) : rule.source === url);
+  // Hosting serves a page both with and without its trailing slash.
+  const urlsOf = (pagePath) => {
+    const withoutSlash = pagePath.replace(/\/$/, '');
+    return withoutSlash === '' ? ['/'] : [withoutSlash, `${withoutSlash}/`];
+  };
+
+  const cachedUrls = pagePaths
+    .flatMap(urlsOf)
+    .filter((url) => !rules.some((rule) => revalidates(rule) && matches(rule, url)));
+  for (const url of cachedUrls) {
+    fail(`firebase.json has no "Cache-Control: no-cache" header rule for the page ${url}`);
+  }
+  if (cachedUrls.length === 0) {
+    ok(`All ${pagePaths.length} page(s) of sitemap.xml are revalidated on every visit`);
   }
 }
 
