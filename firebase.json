@@ -8,12 +8,18 @@
       "README.md",
       "AGENTS.md",
       "CLAUDE.md",
+      "SECURITY.md",
       "firestore.rules",
       "cv/cv.html",
       "scripts/**",
       "**/.*",
       "**/node_modules/**",
-      ".claude/**"
+      ".claude/**",
+      ".git/**",
+      ".github/**",
+      ".githooks/**",
+      ".idea/**",
+      ".vscode/**"
     ],
     "headers": [
       {
@@ -78,10 +84,14 @@
           },
           {
             "key": "X-Frame-Options",
-            "value": "SAMEORIGIN"
+            "value": "DENY"
           },
           {
             "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin"
+          },
+          {
+            "key": "Cross-Origin-Resource-Policy",
             "value": "same-origin"
           },
           {
@@ -90,7 +100,7 @@
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://open.spotify.com https://www.youtube-nocookie.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+            "value": "default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://open.spotify.com https://www.youtube-nocookie.com; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
           }
         ]
       }
