@@ -25,14 +25,14 @@ export const en = {
   'nav.roadmap': 'Roadmap',
 
   'hero.iconAlt': 'Trivial: La Última y Apago app icon',
-  'hero.badge': 'v3.3.0 · Available on Google Play · iOS coming soon',
+  'hero.badge': 'v3.4.0 · Available on Google Play · iOS coming soon',
   'hero.desc':
     '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. A ground-up rewrite of my original 2016 Android app.',
   'hero.tagOffline': '100% Offline-first',
   'hero.ctaPlay': 'Get it on Google Play',
   'hero.ctaRoadmap': 'See what I am working on',
-  'hero.shotDarkAlt': 'LuYa home screen in Neon Dark mode',
-  'hero.shotLightAlt': 'LuYa home screen in 8-Bit Light mode',
+  'hero.trailerCta': 'Watch the trailer',
+  'hero.trailerTitle': 'Trivial: La Última y Apago trailer',
 
   'stats.questions': 'ES/EN questions',
   'stats.styles': 'Visual styles',
@@ -63,13 +63,16 @@ export const en = {
   'features.multiplayer.title': 'Local multiplayer, no internet',
   'features.multiplayer.desc':
     'Matches for 2–4 players sharing one phone or, on Android, with a phone each over Bluetooth and Wi-Fi, fully offline and with automatic reconnection.',
+  'features.adaptive.title': 'Landscape, tablets and foldables',
+  'features.adaptive.desc':
+    'Every screen lays itself out for the space it has, around a foldable’s hinge too: the pieces travel to their new place without losing the match, and the buttons sit on the side of your dominant hand.',
 
   'shots.kicker': 'Screenshots',
   'shots.title': 'One game, multiple visual identities.',
   'shots.lead':
-    'Tap any screenshot to inspect it up close. Filter between 8-Bit Light and Neon Dark styles.',
+    'Tap any screenshot, portrait or landscape, to inspect it up close. Filter between 8-Bit Light and Neon Dark styles.',
   'shots.filterLabel': 'Filter screenshots by theme',
-  'shots.filterAll': 'All (8)',
+  'shots.filterAll': 'All (12)',
   'shots.filterLight': 'Light · 8-Bit',
   'shots.filterDark': 'Dark · Neon',
   'shots.homeLight': 'Home · 8-Bit Light',
@@ -80,6 +83,10 @@ export const en = {
   'shots.challengeDark': '60s Challenge · Neon Dark',
   'shots.roomDark': 'Local room · Neon Dark',
   'shots.statsDark': 'Stats & Achievements · Neon Dark',
+  'shots.homeLandscapeLight': 'Home in landscape · 8-Bit Light',
+  'shots.multiplayerLandscapeLight': 'Multiplayer in landscape · 8-Bit Light',
+  'shots.questionLandscapeDark': 'Question in landscape · Neon Dark',
+  'shots.challengeLandscapeDark': '60s Challenge in landscape · Neon Dark',
   'shots.lightboxLabel': 'Expanded screenshot view',
   'shots.close': 'Close expanded view',
 
@@ -104,12 +111,12 @@ export const en = {
   'roadmap.statusActive': 'In progress',
   'roadmap.statusNext': 'Up next',
   'roadmap.statusPlanned': 'Planned',
-  'roadmap.v34.title': 'Question quality',
-  'roadmap.v34.p1':
+  'roadmap.v35.title': 'Question quality',
+  'roadmap.v35.p1':
     'Per-question success rate in /admin to spot the ones that do not match their difficulty.',
-  'roadmap.v34.p2': 'Reporting badly made questions without interrupting the match.',
-  'roadmap.v35.title': 'Community submissions & cloud restore',
-  'roadmap.v35.desc':
+  'roadmap.v35.p2': 'Reporting badly made questions without interrupting the match.',
+  'roadmap.v36.title': 'Community submissions & cloud restore',
+  'roadmap.v36.desc':
     'Moderated question submissions from players, plus progress and achievement restore on reinstall via Google Play Games Services.',
   'roadmap.monetization.title': 'Non-intrusive ads & one-time ad-free upgrade',
   'roadmap.monetization.desc':
@@ -129,6 +136,7 @@ export const en = {
 
 // Dynamic strings used only by JS (not present in HTML).
 export const esExtra = {
+  'hero.trailerTitle': 'Tráiler de Trivial: La Última y Apago',
   'theme.toLight': 'Cambiar a tema claro',
   'theme.toDark': 'Cambiar a tema oscuro',
 };

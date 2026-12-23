@@ -82,30 +82,77 @@
 .phone-dot { width: 8px; height: 8px; background: var(--accent); }
 .phone-speaker { width: 44px; height: 4px; background: var(--border-strong); }
 .phone-badge { font: 600 .7rem/1 var(--font-pixel); color: var(--faint); letter-spacing: .05em; }
-.phone-shot {
+.trailer {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.trailer-play {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
-.shot-light { display: none; }
-:root[data-theme="light"] .shot-dark { display: none; }
-:root[data-theme="light"] .shot-light { display: block; }
+.trailer-play[hidden] { display: none; }
+.trailer-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* At the foot of the poster, clear of its title and logo. */
+.trailer-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  white-space: nowrap;
+  font: 600 .9rem/1 var(--font-pixel);
+  background: var(--text);
+  color: var(--bg);
+  border: 2px solid var(--px-line);
+  box-shadow: 4px 4px 0 var(--px-shadow);
+  transition: background .15s, color .15s, scale .15s var(--ease);
+}
+.trailer-cta svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+.trailer-play:hover .trailer-cta,
+.trailer-play:focus-visible .trailer-cta {
+  background: var(--accent);
+  color: var(--on-accent);
+  scale: 1.06;
+}
+.trailer-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 
 /* ---------- Feature cards ---------- */
+/* Six tracks, so a row takes three cards or two half-row ones. */
 .luya-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
 }
 .luya-card {
+  grid-column: span 2;
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
 }
-/* Fills its own row, so an odd number of cards leaves no gap. */
-.luya-card-wide { grid-column: 1 / -1; }
+.luya-card-half { grid-column: span 3; }
 .luya-card-kicker {
   font: 600 .76rem/1 var(--font-pixel);
   letter-spacing: .06em;
@@ -151,6 +198,11 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
+}
+/* Landscape screenshots, two to a row. */
+.shot-grid-wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 24px;
 }
 .shot-item[hidden] { display: none; }
 .shot-btn {
@@ -278,6 +330,7 @@
   max-width: min(92vw, 440px);
   box-shadow: var(--shadow);
 }
+.lightbox.is-wide { max-width: min(92vw, 1000px); }
 .lightbox::backdrop { background: rgba(4, 6, 10, .82); }
 .lightbox-box { position: relative; padding: 14px; }
 .lightbox-close {
@@ -313,5 +366,12 @@
     grid-template-columns: 1fr;
   }
   .luya-hero-visual { order: -1; }
+  .shot-grid-wide { grid-template-columns: 1fr; }
+  .luya-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .luya-card,
+  .luya-card-half { grid-column: auto; }
   .phone-frame { width: min(100%, 240px); }
+}
+@media (max-width: 600px) {
+  .luya-grid { grid-template-columns: 1fr; }
 }

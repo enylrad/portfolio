@@ -1,4 +1,4 @@
-// Client logic for dperez.dev/luya: shared ES/EN & Light/Dark sync, gallery filters, and lightbox.
+// Client logic for dperez.dev/luya: shared ES/EN & Light/Dark sync, trailer, gallery filters, and lightbox.
 
 import { en, esExtra, meta } from './i18n.js';
 
@@ -31,6 +31,31 @@ $$('[data-i18n-attr]').forEach((el) => {
 const dicts = { es, en };
 const t = (key) => dicts[root.lang]?.[key] ?? es[key] ?? key;
 
+// Store trailer. Nothing is requested from YouTube until play is pressed.
+const trailer = $('.trailer');
+const trailerPlay = $('.trailer-play');
+const trailerPoster = $('.trailer-poster');
+
+// Back to the poster of the given language, dropping a player left in the other one.
+function resetTrailer(lang) {
+  if (!trailer || !trailerPlay || !trailerPoster) return;
+  $('.trailer-frame', trailer)?.remove();
+  trailerPoster.src = `img/trailer_${lang}.jpg`;
+  trailerPlay.hidden = false;
+}
+
+trailerPlay?.addEventListener('click', () => {
+  const videoId = root.lang === 'en' ? trailer.dataset.videoEn : trailer.dataset.videoEs;
+  const frame = document.createElement('iframe');
+  frame.className = 'trailer-frame';
+  frame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+  frame.title = t('hero.trailerTitle');
+  frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+  frame.allowFullscreen = true;
+  trailer.append(frame);
+  trailerPlay.hidden = true;
+});
+
 // Language switching (persisted under the same localStorage key as dperez.dev).
 const themeMeta = $('meta[name="theme-color"]');
 
@@ -62,6 +87,7 @@ function applyLang(lang) {
   if (current) current.textContent = lang.toUpperCase();
   if (other) other.textContent = lang === 'es' ? 'EN' : 'ES';
   updateThemeLabel();
+  resetTrailer(lang);
 }
 
 $('.lang-toggle')?.addEventListener('click', () => {
@@ -125,6 +151,7 @@ $$('.shot-btn').forEach((btn) => {
     lightboxImg.src = btn.dataset.shotSrc;
     lightboxImg.alt = caption;
     lightboxCaption.textContent = caption;
+    lightbox.classList.toggle('is-wide', btn.closest('.shot-grid-wide') !== null);
     lightbox.showModal();
   });
 });
