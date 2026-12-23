@@ -82,15 +82,61 @@
 .phone-dot { width: 8px; height: 8px; background: var(--accent); }
 .phone-speaker { width: 44px; height: 4px; background: var(--border-strong); }
 .phone-badge { font: 600 .7rem/1 var(--font-pixel); color: var(--faint); letter-spacing: .05em; }
-.phone-shot {
+.trailer {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.trailer-play {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
-.shot-light { display: none; }
-:root[data-theme="light"] .shot-dark { display: none; }
-:root[data-theme="light"] .shot-light { display: block; }
+.trailer-play[hidden] { display: none; }
+.trailer-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* At the foot of the poster, clear of its title and logo. */
+.trailer-cta {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  white-space: nowrap;
+  font: 600 .9rem/1 var(--font-pixel);
+  background: var(--text);
+  color: var(--bg);
+  border: 2px solid var(--px-line);
+  box-shadow: 4px 4px 0 var(--px-shadow);
+  transition: background .15s, color .15s, scale .15s var(--ease);
+}
+.trailer-cta svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+.trailer-play:hover .trailer-cta,
+.trailer-play:focus-visible .trailer-cta {
+  background: var(--accent);
+  color: var(--on-accent);
+  scale: 1.06;
+}
+.trailer-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 
 /* ---------- Feature cards ---------- */
 .luya-grid {
