@@ -161,6 +161,16 @@ themeMeta.setAttribute('content', root.dataset.theme === 'light' ? '#f6f7f9' : '
 
 applyLang(root.dataset.lang === 'en' ? 'en' : 'es');
 
+// A page the browser restores from its back/forward cache comes back as the visitor left it, so
+// it would miss a theme or language they changed on another page in the meantime.
+addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  const theme = store.get('theme');
+  const lang = store.get('lang');
+  if ((theme === 'light' || theme === 'dark') && theme !== root.dataset.theme) setTheme(theme);
+  if ((lang === 'es' || lang === 'en') && lang !== root.lang) applyLang(lang);
+});
+
 /* =========================================================
    Copy email
    ========================================================= */
@@ -554,14 +564,25 @@ function animate() {
   });
 
   // ---------- Scroll reveal ----------
+  // A page loaded at a restored scroll position (a reload, a return from history) gets every
+  // element down to the viewport in one batch. The ones already scrolled past are shown at once:
+  // with a slot in the stagger they would keep the ones in view hidden until their turn came.
+  const isAboveViewport = (element) => element.getBoundingClientRect().bottom <= 0;
   gsap.set('.reveal', { y: 24 });
   ScrollTrigger.batch('.reveal', {
     start: 'top 90%',
     once: true,
-    onEnter: (batch) => gsap.to(batch, {
-      opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'steps(6)', overwrite: true,
-      onComplete() { gsap.set(this.targets(), { clearProps: 'transform' }); },
-    }),
+    onEnter: (batch) => {
+      const scrolledPast = batch.filter(isAboveViewport);
+      const inView = batch.filter((element) => !scrolledPast.includes(element));
+      if (scrolledPast.length) gsap.set(scrolledPast, { opacity: 1, clearProps: 'transform' });
+      if (inView.length) {
+        gsap.to(inView, {
+          opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'steps(6)', overwrite: true,
+          onComplete() { gsap.set(this.targets(), { clearProps: 'transform' }); },
+        });
+      }
+    },
   });
 
   // ---------- Experience timeline ----------

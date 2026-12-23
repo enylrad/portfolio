@@ -22,13 +22,21 @@ Constraints that shape every change:
 - **Shared design system across subpages.** Root tokens, typography, and theme/language boot logic
   live in `css/styles.css` and `js/boot.js`. Subpages (such as `luya/`) reuse them instead of
   duplicating base styles or theme/language storage keys (`localStorage` keys `theme` and `lang`).
+- **Page-to-page transitions.** Navigation between pages is a cross-document view transition set up
+  in the same two files: a page with `data-page` on `<html>` slides in over the home page and back
+  out. An element marked `data-vt-shared="<name>"` on both pages travels between them, once
+  `css/styles.css` gives that name a `view-transition-name` rule. In every page's `<head>`,
+  `js/boot.js` comes after the stylesheets: Chrome decides whether to run the transition when it
+  reaches `<body>`, and only a script placed after a stylesheet makes the parser wait for it.
 - **Bilingual ES / EN parity.** Spanish user-visible text lives directly in the HTML; English
   translations live in the page's `i18n.js` under matching `data-i18n` and `data-i18n-attr` keys.
   Every new visible string must exist in both languages.
 - **Light & dark themes.** Every visual change must look intentional and pass contrast checks in
   both `data-theme="dark"` and `data-theme="light"`.
 - **Clean URLs.** `firebase.json` enables `"cleanUrls": true`. Subpages live in `<slug>/index.html`
-  so they resolve at `https://dperez.dev/<slug>/`.
+  so they resolve at `https://dperez.dev/<slug>/`. `"trailingSlash": true` redirects `/<slug>` there:
+  a subpage loads its own files through relative URLs, which only resolve inside its folder when
+  the URL ends in a slash.
 
 ## Language
 
@@ -110,7 +118,8 @@ node scripts/check.mjs
 2. 100% ES/EN translation parity between HTML `data-i18n` / `data-i18n-attr` keys and `i18n.js`.
 3. Local asset and internal link integrity (`src`, `href`, `srcset`).
 4. CSP compliance (no executable inline `<script>` tags).
-5. Valid JSON/XML configuration (`firebase.json`, `.firebaserc`, `sitemap.xml`, `robots.txt`) and a
+5. Valid JSON/XML configuration (`firebase.json`, `.firebaserc`, `sitemap.xml`, `robots.txt`), a
+   `Cache-Control: no-cache` header rule for every page of `sitemap.xml`, and a
    `.well-known/security.txt` that has not expired.
 6. Published files: every entry at the repository root is either served on purpose or listed in
    `hosting.ignore`, so nothing goes live by accident.

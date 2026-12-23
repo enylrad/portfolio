@@ -25,11 +25,13 @@
   <link rel="preload" href="../assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Applies the saved theme and language before first paint (no flash). -->
-  <script src="../js/boot.js"></script>
-
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="luya.css">
+
+  <!-- Applies the saved theme and language before first paint (no flash). After the stylesheets on
+       purpose: a script waits for them, so the page-to-page transition they opt into is known
+       before the body is parsed. With the script first, the transition was lost on some loads. -->
+  <script src="../js/boot.js"></script>
 
   <link rel="modulepreload" href="i18n.js">
   <script src="luya.js" type="module"></script>
@@ -91,13 +93,13 @@
       <div class="container luya-hero-inner">
         <div class="luya-hero-copy">
           <div class="luya-brand">
-            <img class="luya-app-icon" src="img/icon.png" alt="Icono de Trivial: La Última y Apago" data-i18n-attr="alt:hero.iconAlt" width="64" height="64">
+            <img class="luya-app-icon" data-vt-shared="luya-icon" src="img/icon.png" alt="Icono de Trivial: La Última y Apago" data-i18n-attr="alt:hero.iconAlt" width="64" height="64">
             <p class="hero-eyebrow">
               <span class="pulse-dot" aria-hidden="true"></span>
               <span data-i18n="hero.badge">v3.4.0 · Disponible en Google Play · iOS próximamente</span>
             </p>
           </div>
-          <h1 class="luya-title" id="luya-title">
+          <h1 class="luya-title" id="luya-title" data-vt-shared="luya-title">
             <span>Trivial: La Última</span>
             <span class="luya-title-accent">y Apago</span>
           </h1>
@@ -131,10 +133,12 @@
               <span class="phone-speaker"></span>
               <span class="phone-badge">LuYa v3.4</span>
             </div>
-            <!-- The poster stays until play is pressed: luya.js then swaps it for the YouTube player. -->
+            <!-- The poster stays until play is pressed: luya.js then swaps it for the YouTube player.
+                 It is the largest element of the first screen, hence its fetch priority; its sizes
+                 are the widths .phone-frame leaves it in luya.css. -->
             <div class="trailer" data-video-es="g2zdQQ_O0hk" data-video-en="uy9ZKvonGbQ">
               <button class="trailer-play" type="button">
-                <img class="trailer-poster" src="img/trailer_es.jpg" alt="" width="360" height="640">
+                <img class="trailer-poster" src="img/trailer_es-360.webp" srcset="img/trailer_es-360.webp 360w, img/trailer_es-720.webp 720w" sizes="(max-width: 860px) 210px, 270px" alt="" width="360" height="640" fetchpriority="high">
                 <span class="trailer-cta">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                   <span data-i18n="hero.trailerCta">Ver tráiler</span>
@@ -215,79 +219,85 @@
           <button class="filter-btn" type="button" data-filter="dark" aria-pressed="false" data-i18n="shots.filterDark">Modo Oscuro · Neón</button>
         </div>
 
+        <!-- Each screenshot is a thumbnail for the grid and the full-size capture, which the lightbox
+             also opens. The sizes follow .shot-grid in luya.css: a single column is the viewport
+             less the 4vw gutter on each side (92vw) and the button's padding and border (22px);
+             from two columns up no image is wider than 320px. -->
         <ul class="shot-grid">
           <li class="shot-item" data-theme-group="light">
-            <button class="shot-btn" type="button" data-shot-src="img/home_light.png" data-shot-caption="shots.homeLight">
-              <img src="img/home_light.png" alt="Inicio en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLight" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/home_light.webp" data-shot-caption="shots.homeLight">
+              <img src="img/home_light-480.webp" srcset="img/home_light-480.webp 480w, img/home_light.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Inicio en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLight" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.homeLight">Inicio · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="light">
-            <button class="shot-btn" type="button" data-shot-src="img/trivial_board_light.png" data-shot-caption="shots.boardLight">
-              <img src="img/trivial_board_light.png" alt="Tablero hexagonal del modo Trivial Clásico" data-i18n-attr="alt:shots.boardLight" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/trivial_board_light.webp" data-shot-caption="shots.boardLight">
+              <img src="img/trivial_board_light-480.webp" srcset="img/trivial_board_light-480.webp 480w, img/trivial_board_light.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Tablero hexagonal del modo Trivial Clásico" data-i18n-attr="alt:shots.boardLight" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.boardLight">Tablero Clásico · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="light">
-            <button class="shot-btn" type="button" data-shot-src="img/multiplayer_light.png" data-shot-caption="shots.multiplayerLight">
-              <img src="img/multiplayer_light.png" alt="Partida multijugador en un mismo móvil" data-i18n-attr="alt:shots.multiplayerLight" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/multiplayer_light.webp" data-shot-caption="shots.multiplayerLight">
+              <img src="img/multiplayer_light-480.webp" srcset="img/multiplayer_light-480.webp 480w, img/multiplayer_light.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Partida multijugador en un mismo móvil" data-i18n-attr="alt:shots.multiplayerLight" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.multiplayerLight">Multijugador · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="light">
-            <button class="shot-btn" type="button" data-shot-src="img/settings_light.png" data-shot-caption="shots.settingsLight">
-              <img src="img/settings_light.png" alt="Ajustes de tema, estilos visuales y audio" data-i18n-attr="alt:shots.settingsLight" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/settings_light.webp" data-shot-caption="shots.settingsLight">
+              <img src="img/settings_light-480.webp" srcset="img/settings_light-480.webp 480w, img/settings_light.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Ajustes de tema, estilos visuales y audio" data-i18n-attr="alt:shots.settingsLight" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.settingsLight">Ajustes y Audio · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
-            <button class="shot-btn" type="button" data-shot-src="img/home_dark.png" data-shot-caption="shots.homeDark">
-              <img src="img/home_dark.png" alt="Inicio en modo oscuro Neón" data-i18n-attr="alt:shots.homeDark" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/home_dark.webp" data-shot-caption="shots.homeDark">
+              <img src="img/home_dark-480.webp" srcset="img/home_dark-480.webp 480w, img/home_dark.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Inicio en modo oscuro Neón" data-i18n-attr="alt:shots.homeDark" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.homeDark">Inicio · Neón Oscuro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
-            <button class="shot-btn" type="button" data-shot-src="img/challenge_dark.png" data-shot-caption="shots.challengeDark">
-              <img src="img/challenge_dark.png" alt="Modo Reto Arcade de 60 segundos" data-i18n-attr="alt:shots.challengeDark" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/challenge_dark.webp" data-shot-caption="shots.challengeDark">
+              <img src="img/challenge_dark-480.webp" srcset="img/challenge_dark-480.webp 480w, img/challenge_dark.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Modo Reto Arcade de 60 segundos" data-i18n-attr="alt:shots.challengeDark" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.challengeDark">Reto 60s · Neón Oscuro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
-            <button class="shot-btn" type="button" data-shot-src="img/room_dark.png" data-shot-caption="shots.roomDark">
-              <img src="img/room_dark.png" alt="Sala para jugar con un móvil cada uno" data-i18n-attr="alt:shots.roomDark" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/room_dark.webp" data-shot-caption="shots.roomDark">
+              <img src="img/room_dark-480.webp" srcset="img/room_dark-480.webp 480w, img/room_dark.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Sala para jugar con un móvil cada uno" data-i18n-attr="alt:shots.roomDark" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.roomDark">Sala local · Neón Oscuro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
-            <button class="shot-btn" type="button" data-shot-src="img/stats_dark.png" data-shot-caption="shots.statsDark">
-              <img src="img/stats_dark.png" alt="Estadísticas, dominio por categoría y logros" data-i18n-attr="alt:shots.statsDark" width="360" height="780" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/stats_dark.webp" data-shot-caption="shots.statsDark">
+              <img src="img/stats_dark-480.webp" srcset="img/stats_dark-480.webp 480w, img/stats_dark.webp 1080w" sizes="(max-width: 500px) calc(92vw - 22px), 320px" alt="Estadísticas, dominio por categoría y logros" data-i18n-attr="alt:shots.statsDark" width="360" height="780" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.statsDark">Estadísticas y Logros · Neón Oscuro</span>
             </button>
           </li>
         </ul>
 
+        <!-- Same sizes as above, except that the two columns of .shot-grid-wide start at 861px and
+             their images are at most 516px wide. -->
         <ul class="shot-grid shot-grid-wide">
           <li class="shot-item" data-theme-group="light">
-            <button class="shot-btn" type="button" data-shot-src="img/home_landscape_light.png" data-shot-caption="shots.homeLandscapeLight">
-              <img src="img/home_landscape_light.png" alt="Inicio en horizontal en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLandscapeLight" width="800" height="340" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/home_landscape_light.webp" data-shot-caption="shots.homeLandscapeLight">
+              <img src="img/home_landscape_light-1200.webp" srcset="img/home_landscape_light-1200.webp 1200w, img/home_landscape_light.webp 2400w" sizes="(max-width: 860px) calc(92vw - 22px), 516px" alt="Inicio en horizontal en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLandscapeLight" width="800" height="340" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.homeLandscapeLight">Inicio en horizontal · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="light">
-            <button class="shot-btn" type="button" data-shot-src="img/multiplayer_landscape_light.png" data-shot-caption="shots.multiplayerLandscapeLight">
-              <img src="img/multiplayer_landscape_light.png" alt="Partida multijugador en horizontal" data-i18n-attr="alt:shots.multiplayerLandscapeLight" width="800" height="340" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/multiplayer_landscape_light.webp" data-shot-caption="shots.multiplayerLandscapeLight">
+              <img src="img/multiplayer_landscape_light-1200.webp" srcset="img/multiplayer_landscape_light-1200.webp 1200w, img/multiplayer_landscape_light.webp 2400w" sizes="(max-width: 860px) calc(92vw - 22px), 516px" alt="Partida multijugador en horizontal" data-i18n-attr="alt:shots.multiplayerLandscapeLight" width="800" height="340" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.multiplayerLandscapeLight">Multijugador en horizontal · 8-Bit Claro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
-            <button class="shot-btn" type="button" data-shot-src="img/question_landscape_dark.png" data-shot-caption="shots.questionLandscapeDark">
-              <img src="img/question_landscape_dark.png" alt="Pregunta en horizontal, con el enunciado a un lado y las respuestas al otro" data-i18n-attr="alt:shots.questionLandscapeDark" width="800" height="340" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/question_landscape_dark.webp" data-shot-caption="shots.questionLandscapeDark">
+              <img src="img/question_landscape_dark-1200.webp" srcset="img/question_landscape_dark-1200.webp 1200w, img/question_landscape_dark.webp 2400w" sizes="(max-width: 860px) calc(92vw - 22px), 516px" alt="Pregunta en horizontal, con el enunciado a un lado y las respuestas al otro" data-i18n-attr="alt:shots.questionLandscapeDark" width="800" height="340" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.questionLandscapeDark">Pregunta en horizontal · Neón Oscuro</span>
             </button>
           </li>
           <li class="shot-item" data-theme-group="dark">
-            <button class="shot-btn" type="button" data-shot-src="img/challenge_landscape_dark.png" data-shot-caption="shots.challengeLandscapeDark">
-              <img src="img/challenge_landscape_dark.png" alt="Reto Arcade de 60 segundos en horizontal" data-i18n-attr="alt:shots.challengeLandscapeDark" width="800" height="340" loading="lazy" decoding="async">
+            <button class="shot-btn" type="button" data-shot-src="img/challenge_landscape_dark.webp" data-shot-caption="shots.challengeLandscapeDark">
+              <img src="img/challenge_landscape_dark-1200.webp" srcset="img/challenge_landscape_dark-1200.webp 1200w, img/challenge_landscape_dark.webp 2400w" sizes="(max-width: 860px) calc(92vw - 22px), 516px" alt="Reto Arcade de 60 segundos en horizontal" data-i18n-attr="alt:shots.challengeLandscapeDark" width="800" height="340" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.challengeLandscapeDark">Reto 60s en horizontal · Neón Oscuro</span>
             </button>
           </li>
@@ -425,7 +435,7 @@ hosting/             # Privacy policy + private /admin CMS</code></pre>
   <dialog class="lightbox" aria-label="Vista ampliada de captura" data-i18n-attr="aria-label:shots.lightboxLabel">
     <div class="lightbox-box">
       <button class="lightbox-close" type="button" aria-label="Cerrar vista ampliada" data-i18n-attr="aria-label:shots.close">✕</button>
-      <img class="lightbox-img" src="img/home_dark.png" alt="">
+      <img class="lightbox-img" src="img/home_dark.webp" alt="" loading="lazy">
       <p class="lightbox-caption"></p>
     </div>
   </dialog>
