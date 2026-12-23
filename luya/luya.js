@@ -121,6 +121,26 @@ $('.theme-toggle')?.addEventListener('click', () => {
 applyLang(root.dataset.lang === 'en' ? 'en' : 'es');
 themeMeta?.setAttribute('content', root.dataset.theme === 'light' ? '#f6f7f9' : '#07090d');
 
+// The links back to the home page return to it as the visitor left it, scroll position included,
+// like a back stack, when that is where they came from. Following the link would load a fresh
+// copy from the top instead.
+const homeLinks = $$('a[href="../"]');
+const homePath = new URL('../', location.href).pathname;
+
+function cameFromHome() {
+  // Read from window: the Navigation API is missing in older browsers, where the links stay links.
+  const { navigation } = window;
+  const previousEntry = navigation?.entries()[navigation.currentEntry.index - 1];
+  return previousEntry?.url != null && new URL(previousEntry.url).pathname === homePath;
+}
+
+homeLinks.forEach((link) => link.addEventListener('click', (event) => {
+  const opensElsewhere = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  if (opensElsewhere || !cameFromHome()) return;
+  event.preventDefault();
+  history.back();
+}));
+
 // Screenshot gallery filters.
 const filterBtns = $$('.filter-btn');
 const shotItems = $$('.shot-item');
