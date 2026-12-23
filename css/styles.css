@@ -948,6 +948,14 @@ html:active-view-transition-type(page-push)::view-transition-old(root) { animati
 html:active-view-transition-type(page-push)::view-transition-new(root) { animation-name: page-enter-over; z-index: 1; }
 html:active-view-transition-type(page-pop)::view-transition-old(root) { animation-name: page-leave-over; z-index: 1; }
 html:active-view-transition-type(page-pop)::view-transition-new(root) { animation-name: page-rise-under; }
+/* The Luya icon travels between its card on the home page and the hero of its own page. It is
+   named only during a navigation (boot.js), so the theme and language transitions keep capturing
+   the page as a whole. */
+html:active-view-transition-type(shared-element) [data-vt-shared] { view-transition-name: luya-icon; }
+html:active-view-transition-type(shared-element)::view-transition-group(luya-icon) {
+  animation-duration: var(--page-nav-duration);
+  animation-timing-function: var(--ease);
+}
 @keyframes page-enter-over { from { transform: translateX(100%); } }
 @keyframes page-leave-over { to { transform: translateX(100%); } }
 @keyframes page-sink-under { to { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); } }
