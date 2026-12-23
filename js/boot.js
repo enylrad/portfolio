@@ -11,4 +11,10 @@
     // Safety net: if the animations never start, show everything.
     setTimeout(function () { if (!window.__animReady) d.classList.remove('js-anim'); }, 2500);
   }
+  // Moving between pages runs as a cross-document view transition ("View transitions" in
+  // styles.css). The arriving page says which way it moves: a subpage is pushed over the home
+  // page, and the home page comes back from under it.
+  addEventListener('pagereveal', function (event) {
+    if (event.viewTransition) event.viewTransition.types.add(d.dataset.page ? 'page-push' : 'page-pop');
+  });
 })();

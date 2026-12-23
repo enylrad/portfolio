@@ -61,6 +61,10 @@
   --radius: 18px;
   --radius-sm: 12px;
   --ease: cubic-bezier(.22, 1, .36, 1);
+  /* Page-to-page navigation: how long it takes, and how far the page underneath moves and dims. */
+  --page-nav-duration: .42s;
+  --page-under-shift: -24%;
+  --page-under-opacity: .5;
   --container: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
   --nav-h: 68px;
@@ -927,6 +931,27 @@ html.vt-pixel::view-transition-old(root),
 html.vt-pixel::view-transition-new(root) { animation: vt-hold .72s linear both; mix-blend-mode: normal; }
 html.vt-pixel::view-transition-new(root) { z-index: 1; }
 @keyframes vt-hold { from { opacity: 1; } to { opacity: 1; } }
+/* Page to page: a subpage slides in over the home page and slides back out, like screens on a
+   back stack. boot.js adds the direction type, which only exists during a navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+html:active-view-transition-type(page-push, page-pop)::view-transition { background: var(--bg); }
+html:active-view-transition-type(page-push, page-pop)::view-transition-old(root),
+html:active-view-transition-type(page-push, page-pop)::view-transition-new(root) {
+  animation-duration: var(--page-nav-duration);
+  animation-timing-function: var(--ease);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(page-push)::view-transition-old(root) { animation-name: page-sink-under; }
+html:active-view-transition-type(page-push)::view-transition-new(root) { animation-name: page-enter-over; z-index: 1; }
+html:active-view-transition-type(page-pop)::view-transition-old(root) { animation-name: page-leave-over; z-index: 1; }
+html:active-view-transition-type(page-pop)::view-transition-new(root) { animation-name: page-rise-under; }
+@keyframes page-enter-over { from { transform: translateX(100%); } }
+@keyframes page-leave-over { to { transform: translateX(100%); } }
+@keyframes page-sink-under { to { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); } }
+@keyframes page-rise-under { from { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); } }
 
 /* ---------- Animations paused off-screen (JS adds .is-offscreen) ---------- */
 .is-offscreen, .is-offscreen::before, .is-offscreen::after, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
