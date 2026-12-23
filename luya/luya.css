@@ -93,19 +93,20 @@
 :root[data-theme="light"] .shot-light { display: block; }
 
 /* ---------- Feature cards ---------- */
+/* Six tracks, so a row takes three cards or two half-row ones. */
 .luya-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
 }
 .luya-card {
+  grid-column: span 2;
   padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
 }
-/* Fills its own row, so an odd number of cards leaves no gap. */
-.luya-card-wide { grid-column: 1 / -1; }
+.luya-card-half { grid-column: span 3; }
 .luya-card-kicker {
   font: 600 .76rem/1 var(--font-pixel);
   letter-spacing: .06em;
@@ -320,5 +321,11 @@
   }
   .luya-hero-visual { order: -1; }
   .shot-grid-wide { grid-template-columns: 1fr; }
+  .luya-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .luya-card,
+  .luya-card-half { grid-column: auto; }
   .phone-frame { width: min(100%, 240px); }
+}
+@media (max-width: 600px) {
+  .luya-grid { grid-template-columns: 1fr; }
 }

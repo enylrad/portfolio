@@ -43,7 +43,7 @@
     "applicationCategory": "GameApplication",
     "url": "https://dperez.dev/luya/",
     "downloadUrl": "https://play.google.com/store/apps/details?id=es.enylrad.luya",
-    "softwareVersion": "3.3.0",
+    "softwareVersion": "3.4.0",
     "inLanguage": ["es", "en"],
     "author": {
       "@type": "Person",
@@ -94,7 +94,7 @@
             <img class="luya-app-icon" src="img/icon.png" alt="Icono de Trivial: La Última y Apago" data-i18n-attr="alt:hero.iconAlt" width="64" height="64">
             <p class="hero-eyebrow">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="hero.badge">v3.3.0 · Disponible en Google Play · iOS próximamente</span>
+              <span data-i18n="hero.badge">v3.4.0 · Disponible en Google Play · iOS próximamente</span>
             </p>
           </div>
           <h1 class="luya-title" id="luya-title">
@@ -129,7 +129,7 @@
             <div class="phone-bar" aria-hidden="true">
               <span class="phone-dot"></span>
               <span class="phone-speaker"></span>
-              <span class="phone-badge">LuYa v3.3</span>
+              <span class="phone-badge">LuYa v3.4</span>
             </div>
             <img class="phone-shot shot-dark" src="img/home_dark.png" alt="Pantalla de inicio de LuYa en modo oscuro estilo Neón" data-i18n-attr="alt:hero.shotDarkAlt" width="360" height="800">
             <img class="phone-shot shot-light" src="img/home_light.png" alt="Pantalla de inicio de LuYa en modo claro estilo 8-Bit" data-i18n-attr="alt:hero.shotLightAlt" width="360" height="800">
@@ -178,10 +178,15 @@
             <h3 data-i18n="features.playGames.title">Google Play Games Services v2</h3>
             <p data-i18n="features.playGames.desc">4 rankings globales, 10 logros sincronizados con backfill automático al iniciar sesión, 12 estadísticas de perfil y panel de dominio por categoría.</p>
           </li>
-          <li class="luya-card luya-card-wide">
+          <li class="luya-card luya-card-half">
             <p class="luya-card-kicker">07 · Multiplayer</p>
             <h3 data-i18n="features.multiplayer.title">Multijugador local sin internet</h3>
             <p data-i18n="features.multiplayer.desc">Partidas de 2 a 4 jugadores pasándose un mismo móvil o, en Android, con un móvil cada uno por Bluetooth y Wi-Fi, sin conexión y con reconexión automática.</p>
+          </li>
+          <li class="luya-card luya-card-half">
+            <p class="luya-card-kicker">08 · Adaptive</p>
+            <h3 data-i18n="features.adaptive.title">Horizontal, tabletas y plegables</h3>
+            <p data-i18n="features.adaptive.desc">Cada pantalla se recoloca según el espacio que tiene, también alrededor de la bisagra de un plegable: las piezas viajan a su nuevo sitio sin perder la partida y los botones quedan del lado de tu mano dominante.</p>
           </li>
         </ul>
       </div>
@@ -300,7 +305,7 @@ shared/              # TrivialApp, Navigation, Koin DI
 core/
   ├── analytics/     # Opt-in usage statistics
   ├── game/          # Pure KMP engines &amp; board rules
-  ├── designsystem/  # 6 VisualStyles (zero Material 3)
+  ├── designsystem/  # 6 VisualStyles, adaptive layout, motion
   ├── audio/         # Synth SFX, crossfade music, haptics
   ├── questions/     # Room KMP catalog + OTA REST sync
   ├── stats/         # History, mastery &amp; achievements
@@ -346,22 +351,22 @@ hosting/             # Privacy policy + private /admin CMS</code></pre>
           <li class="roadmap-item">
             <div class="roadmap-meta">
               <span class="roadmap-badge is-active" data-i18n="roadmap.statusActive">En curso</span>
-              <span class="roadmap-ver">v3.4.0</span>
+              <span class="roadmap-ver">v3.5.0</span>
             </div>
-            <h3 data-i18n="roadmap.v34.title">Calidad de las preguntas</h3>
+            <h3 data-i18n="roadmap.v35.title">Calidad de las preguntas</h3>
             <ul class="featured-points">
-              <li data-i18n="roadmap.v34.p1">Tasa de acierto de cada pregunta en /admin para detectar las que no encajan con su dificultad.</li>
-              <li data-i18n="roadmap.v34.p2">Reporte de preguntas mal planteadas sin interrumpir la partida.</li>
+              <li data-i18n="roadmap.v35.p1">Tasa de acierto de cada pregunta en /admin para detectar las que no encajan con su dificultad.</li>
+              <li data-i18n="roadmap.v35.p2">Reporte de preguntas mal planteadas sin interrumpir la partida.</li>
             </ul>
           </li>
 
           <li class="roadmap-item">
             <div class="roadmap-meta">
               <span class="roadmap-badge is-next" data-i18n="roadmap.statusNext">Próximamente</span>
-              <span class="roadmap-ver">v3.5.0</span>
+              <span class="roadmap-ver">v3.6.0</span>
             </div>
-            <h3 data-i18n="roadmap.v35.title">Propuestas de la comunidad y restauración en la nube</h3>
-            <p data-i18n="roadmap.v35.desc">Preguntas propuestas por los jugadores con moderación previa, y progreso y logros recuperados al reinstalar mediante Google Play Games Services.</p>
+            <h3 data-i18n="roadmap.v36.title">Propuestas de la comunidad y restauración en la nube</h3>
+            <p data-i18n="roadmap.v36.desc">Preguntas propuestas por los jugadores con moderación previa, y progreso y logros recuperados al reinstalar mediante Google Play Games Services.</p>
           </li>
 
           <li class="roadmap-item">
