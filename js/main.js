@@ -111,7 +111,8 @@ function pixelThemeTransition(next, originX, originY) {
     }
   }
 
-  const style = document.createElement('style');
+  // A constructed stylesheet, not a <style> element: the Content Security Policy blocks inline ones.
+  const maskSheet = new CSSStyleSheet();
   const setMask = (progress) => {
     let rects = '';
     for (let r = 0; r < rows; r++) {
@@ -125,10 +126,10 @@ function pixelThemeTransition(next, originX, originY) {
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#fff">${rects}</svg>`;
     const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-    style.textContent = `html.vt-pixel::view-transition-new(root){-webkit-mask-image:${url};mask-image:${url};-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}`;
+    maskSheet.replaceSync(`html.vt-pixel::view-transition-new(root){-webkit-mask-image:${url};mask-image:${url};-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}`);
   };
   setMask(-1);
-  document.head.appendChild(style);
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, maskSheet];
 
   root.classList.add('vt-pixel', 'no-tx');
   const vt = document.startViewTransition(() => setTheme(next));
@@ -143,7 +144,7 @@ function pixelThemeTransition(next, originX, originY) {
     requestAnimationFrame(frame);
   }).catch(() => {});
   vt.finished.finally(() => {
-    style.remove();
+    document.adoptedStyleSheets = document.adoptedStyleSheets.filter((sheet) => sheet !== maskSheet);
     root.classList.remove('vt-pixel', 'no-tx');
     themeBusy = false;
   });

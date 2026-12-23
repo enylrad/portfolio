@@ -16,7 +16,9 @@ Constraints that shape every change:
   unless explicitly agreed with the owner.
 - **Strict Content Security Policy.** `firebase.json` enforces `script-src 'self'` and
   `default-src 'self'`. Never add executable inline `<script>` tags or `onclick="..."` handlers
-  (JSON-LD `<script type="application/ld+json">` is allowed).
+  (JSON-LD `<script type="application/ld+json">` is allowed). `style-src 'self'` blocks `<style>`
+  elements too, also the ones a script creates: styles go in the stylesheets, or in a constructed
+  `CSSStyleSheet` when they are computed at run time. Inline `style` attributes are allowed.
 - **Shared design system across subpages.** Root tokens, typography, and theme/language boot logic
   live in `css/styles.css` and `js/boot.js`. Subpages (such as `luya/`) reuse them instead of
   duplicating base styles or theme/language storage keys (`localStorage` keys `theme` and `lang`).
