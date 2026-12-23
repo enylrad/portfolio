@@ -151,6 +151,7 @@ $$('.shot-btn').forEach((btn) => {
     lightboxImg.src = btn.dataset.shotSrc;
     lightboxImg.alt = caption;
     lightboxCaption.textContent = caption;
+    lightbox.classList.toggle('is-wide', btn.closest('.shot-grid-wide') !== null);
     lightbox.showModal();
   });
 });
