@@ -121,6 +121,36 @@ $('.theme-toggle')?.addEventListener('click', () => {
 applyLang(root.dataset.lang === 'en' ? 'en' : 'es');
 themeMeta?.setAttribute('content', root.dataset.theme === 'light' ? '#f6f7f9' : '#07090d');
 
+// A page the browser restores from its back/forward cache comes back as the visitor left it, so
+// it would miss a theme or language they changed on another page in the meantime.
+addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  const theme = store.get('theme');
+  const lang = store.get('lang');
+  if ((theme === 'light' || theme === 'dark') && theme !== root.dataset.theme) setTheme(theme);
+  if ((lang === 'es' || lang === 'en') && lang !== root.lang) applyLang(lang);
+});
+
+// The links back to the home page return to it as the visitor left it, scroll position included,
+// like a back stack, when that is where they came from. Following the link would load a fresh
+// copy from the top instead.
+const homeLinks = $$('a[href="../"]');
+const homePath = new URL('../', location.href).pathname;
+
+function cameFromHome() {
+  // Read from window: the Navigation API is missing in older browsers, where the links stay links.
+  const { navigation } = window;
+  const previousEntry = navigation?.entries()[navigation.currentEntry.index - 1];
+  return previousEntry?.url != null && new URL(previousEntry.url).pathname === homePath;
+}
+
+homeLinks.forEach((link) => link.addEventListener('click', (event) => {
+  const opensElsewhere = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  if (opensElsewhere || !cameFromHome()) return;
+  event.preventDefault();
+  history.back();
+}));
+
 // Screenshot gallery filters.
 const filterBtns = $$('.filter-btn');
 const shotItems = $$('.shot-item');
