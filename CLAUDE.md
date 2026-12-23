@@ -109,6 +109,8 @@ node scripts/check.mjs
 3. Local asset and internal link integrity (`src`, `href`, `srcset`).
 4. CSP compliance (no executable inline `<script>` tags).
 5. Valid JSON/XML configuration (`firebase.json`, `.firebaserc`, `sitemap.xml`, `robots.txt`).
+6. Published files: every entry at the repository root is either served on purpose or listed in
+   `hosting.ignore`, so nothing goes live by accident.
 
 For manual visual checks, serve the repository over HTTP (ES modules do not run over `file://`):
 

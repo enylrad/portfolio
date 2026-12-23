@@ -13,7 +13,12 @@
       "scripts/**",
       "**/.*",
       "**/node_modules/**",
-      ".claude/**"
+      ".claude/**",
+      ".git/**",
+      ".github/**",
+      ".githooks/**",
+      ".idea/**",
+      ".vscode/**"
     ],
     "headers": [
       {

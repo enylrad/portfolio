@@ -28,7 +28,7 @@ It has to be served over HTTP (not `file://`), because `js/main.js` is an ES mod
 | `assets/` | Fonts (Inter, Space Grotesk, Pixelify Sans and VT323 for digits), favicons and photo |
 | `luya/` | Presentation landing page (`dperez.dev/luya`) for Trivial: La Última y Apago |
 | `cv/` | CV PDFs (ES/EN) and their source, `cv.html` |
-| `scripts/check.mjs` | Zero-dependency validation suite (JS syntax, ES/EN parity, local assets, CSP, config) |
+| `scripts/check.mjs` | Zero-dependency validation suite (JS syntax, ES/EN parity, local assets, CSP, config, published files) |
 | `firestore.rules` | Firestore security rules for the leaderboard |
 
 ## Verification & Git Hooks
