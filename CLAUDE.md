@@ -34,7 +34,9 @@ Constraints that shape every change:
 - **Light & dark themes.** Every visual change must look intentional and pass contrast checks in
   both `data-theme="dark"` and `data-theme="light"`.
 - **Clean URLs.** `firebase.json` enables `"cleanUrls": true`. Subpages live in `<slug>/index.html`
-  so they resolve at `https://dperez.dev/<slug>/`.
+  so they resolve at `https://dperez.dev/<slug>/`. `"trailingSlash": true` redirects `/<slug>` there:
+  a subpage loads its own files through relative URLs, which only resolve inside its folder when
+  the URL ends in a slash.
 
 ## Language
 
