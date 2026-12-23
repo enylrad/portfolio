@@ -99,6 +99,10 @@ done
 
 If you change the experience or the stack on the site, update `cv/cv.html` as well and regenerate the PDFs. Check that each one still fits on one page.
 
+## Luya screenshots
+
+Every screenshot in `luya/img/` is two WebP files: `<name>.webp`, the capture at its original size (lossless when that is the smaller file), which the lightbox opens, and a thumbnail for the grid, `<name>-480.webp` for a portrait capture or `<name>-1200.webp` for a landscape one. The trailer posters are `trailer_<lang>-360.webp` and `-720.webp`. The `<img>` lists both files in `srcset`, so a new screenshot needs both. Images are cached for a year, so a replaced image also needs a new file name.
+
 ## Deploying to Firebase Hosting
 
 Project `portfolio-8fa1d`. Public domain: **https://dperez.dev** (custom domain connected in Firebase Hosting); https://portfolio-8fa1d.web.app also serves the site. `og:url`, `<link rel="canonical">`, the JSON-LD `url`, `robots.txt` and `sitemap.xml` all point to `dperez.dev`, so search engines treat it as the original and the Firebase domains as copies. The configuration is already in `firebase.json` and `.firebaserc`: they serve the repo root, ignore `README.md` and hidden files, and set long-lived caching for fonts and images. JS and CSS use `no-cache` (revalidated through the ETag on every visit), so after a deploy no browser mixes the new HTML with old code or translations.
