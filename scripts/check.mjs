@@ -231,6 +231,7 @@ function checkConfigFiles() {
     ok(`sitemap.xml is well-formed (${locs.length} URL(s))`);
   }
   checkPagesRevalidate(pagePaths);
+  checkTrailingSlash();
 
   if (!existsSync(path.join(ROOT, 'robots.txt'))) {
     fail('robots.txt is missing');
@@ -250,6 +251,23 @@ function checkConfigFiles() {
   }
 }
 
+// A subpage loads its own files through relative URLs (`luya.css`, `img/...`), which only resolve
+// inside its folder when the page's URL ends in a slash. Left to its default, Hosting also serves the
+// page at `/luya`, where those URLs resolve against the root and nothing is found.
+function checkTrailingSlash() {
+  let hosting;
+  try {
+    hosting = JSON.parse(readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')).hosting;
+  } catch {
+    return; // Already reported above.
+  }
+  if (hosting.trailingSlash === true) {
+    ok('Pages are redirected to their URL with a trailing slash');
+  } else {
+    fail('firebase.json must set "trailingSlash": true, or a subpage opened without the slash loses its files');
+  }
+}
+
 // Pages are served at clean URLs, which the `**/*.html` rule of firebase.json does not match. A page
 // that no other rule covers is cached for an hour, Hosting's default, so after a deploy a visitor can
 // get its old HTML together with the new CSS and JavaScript, which are revalidated on every visit.
@@ -265,7 +283,8 @@ function checkPagesRevalidate(pagePaths) {
     rule.headers.some((header) => header.key === 'Cache-Control' && header.value === 'no-cache');
   // A glob is only recognised when it is the URL itself; anything wider has to be a `regex` rule.
   const matches = (rule, url) => (rule.regex ? new RegExp(rule.regex).test(url) : rule.source === url);
-  // Hosting serves a page both with and without its trailing slash.
+  // A page is requested with and without its trailing slash: Hosting answers the second with a
+  // redirect, which a browser caches by the same header.
   const urlsOf = (pagePath) => {
     const withoutSlash = pagePath.replace(/\/$/, '');
     return withoutSlash === '' ? ['/'] : [withoutSlash, `${withoutSlash}/`];
