@@ -67,9 +67,9 @@ export const en = {
   'shots.kicker': 'Screenshots',
   'shots.title': 'One game, multiple visual identities.',
   'shots.lead':
-    'Tap any screenshot to inspect it up close. Filter between 8-Bit Light and Neon Dark styles.',
+    'Tap any screenshot, portrait or landscape, to inspect it up close. Filter between 8-Bit Light and Neon Dark styles.',
   'shots.filterLabel': 'Filter screenshots by theme',
-  'shots.filterAll': 'All (8)',
+  'shots.filterAll': 'All (12)',
   'shots.filterLight': 'Light · 8-Bit',
   'shots.filterDark': 'Dark · Neon',
   'shots.homeLight': 'Home · 8-Bit Light',
@@ -80,6 +80,10 @@ export const en = {
   'shots.challengeDark': '60s Challenge · Neon Dark',
   'shots.roomDark': 'Local room · Neon Dark',
   'shots.statsDark': 'Stats & Achievements · Neon Dark',
+  'shots.homeLandscapeLight': 'Home in landscape · 8-Bit Light',
+  'shots.multiplayerLandscapeLight': 'Multiplayer in landscape · 8-Bit Light',
+  'shots.questionLandscapeDark': 'Question in landscape · Neon Dark',
+  'shots.challengeLandscapeDark': '60s Challenge in landscape · Neon Dark',
   'shots.lightboxLabel': 'Expanded screenshot view',
   'shots.close': 'Close expanded view',
 

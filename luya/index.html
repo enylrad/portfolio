@@ -193,11 +193,11 @@
         <header class="section-head">
           <p class="section-kicker">02 — <span data-i18n="shots.kicker">Capturas</span></p>
           <h2 class="section-title" id="shots-title" data-i18n="shots.title">Un mismo juego, múltiples identidades visuales.</h2>
-          <p class="section-lead" data-i18n="shots.lead">Pulsa cualquier captura para verla en detalle. Filtra entre el estilo 8-Bit claro y el estilo Neón oscuro.</p>
+          <p class="section-lead" data-i18n="shots.lead">Pulsa cualquier captura, en vertical o en horizontal, para verla en detalle. Filtra entre el estilo 8-Bit claro y el estilo Neón oscuro.</p>
         </header>
 
         <div class="shot-filters" role="group" aria-label="Filtrar capturas por tema" data-i18n-attr="aria-label:shots.filterLabel">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="shots.filterAll">Todas (8)</button>
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="shots.filterAll">Todas (12)</button>
           <button class="filter-btn" type="button" data-filter="light" aria-pressed="false" data-i18n="shots.filterLight">Modo Claro · 8-Bit</button>
           <button class="filter-btn" type="button" data-filter="dark" aria-pressed="false" data-i18n="shots.filterDark">Modo Oscuro · Neón</button>
         </div>
@@ -249,6 +249,33 @@
             <button class="shot-btn" type="button" data-shot-src="img/stats_dark.png" data-shot-caption="shots.statsDark">
               <img src="img/stats_dark.png" alt="Estadísticas, dominio por categoría y logros" data-i18n-attr="alt:shots.statsDark" width="360" height="800" loading="lazy" decoding="async">
               <span class="shot-caption" data-i18n="shots.statsDark">Estadísticas y Logros · Neón Oscuro</span>
+            </button>
+          </li>
+        </ul>
+
+        <ul class="shot-grid shot-grid-wide">
+          <li class="shot-item" data-theme-group="light">
+            <button class="shot-btn" type="button" data-shot-src="img/home_landscape_light.png" data-shot-caption="shots.homeLandscapeLight">
+              <img src="img/home_landscape_light.png" alt="Inicio en horizontal en modo claro 8-Bit" data-i18n-attr="alt:shots.homeLandscapeLight" width="800" height="360" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.homeLandscapeLight">Inicio en horizontal · 8-Bit Claro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="light">
+            <button class="shot-btn" type="button" data-shot-src="img/multiplayer_landscape_light.png" data-shot-caption="shots.multiplayerLandscapeLight">
+              <img src="img/multiplayer_landscape_light.png" alt="Partida multijugador en horizontal" data-i18n-attr="alt:shots.multiplayerLandscapeLight" width="800" height="360" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.multiplayerLandscapeLight">Multijugador en horizontal · 8-Bit Claro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="dark">
+            <button class="shot-btn" type="button" data-shot-src="img/question_landscape_dark.png" data-shot-caption="shots.questionLandscapeDark">
+              <img src="img/question_landscape_dark.png" alt="Pregunta en horizontal, con el enunciado a un lado y las respuestas al otro" data-i18n-attr="alt:shots.questionLandscapeDark" width="800" height="360" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.questionLandscapeDark">Pregunta en horizontal · Neón Oscuro</span>
+            </button>
+          </li>
+          <li class="shot-item" data-theme-group="dark">
+            <button class="shot-btn" type="button" data-shot-src="img/challenge_landscape_dark.png" data-shot-caption="shots.challengeLandscapeDark">
+              <img src="img/challenge_landscape_dark.png" alt="Reto Arcade de 60 segundos en horizontal" data-i18n-attr="alt:shots.challengeLandscapeDark" width="800" height="360" loading="lazy" decoding="async">
+              <span class="shot-caption" data-i18n="shots.challengeLandscapeDark">Reto 60s en horizontal · Neón Oscuro</span>
             </button>
           </li>
         </ul>
