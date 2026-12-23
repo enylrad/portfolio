@@ -27,10 +27,13 @@
   <link rel="preload" href="assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Applies the saved theme and language before first paint (no flash). Render-blocking on purpose. -->
-  <script src="js/boot.js"></script>
-
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Applies the saved theme and language before first paint (no flash). Render-blocking on purpose,
+       and after the stylesheet on purpose: a script waits for it, so the page-to-page transition it
+       opts into is known before the body is parsed. With the script first, the transition was lost
+       on some loads. -->
+  <script src="js/boot.js"></script>
 
   <!-- Scripts in the head with defer/module: discovered and downloaded in parallel, executed as if at the end of the body. -->
   <script src="vendor/gsap.min.js" defer></script>

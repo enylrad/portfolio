@@ -25,11 +25,13 @@
   <link rel="preload" href="../assets/fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 
-  <!-- Applies the saved theme and language before first paint (no flash). -->
-  <script src="../js/boot.js"></script>
-
   <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="luya.css">
+
+  <!-- Applies the saved theme and language before first paint (no flash). After the stylesheets on
+       purpose: a script waits for them, so the page-to-page transition they opt into is known
+       before the body is parsed. With the script first, the transition was lost on some loads. -->
+  <script src="../js/boot.js"></script>
 
   <link rel="modulepreload" href="i18n.js">
   <script src="luya.js" type="module"></script>

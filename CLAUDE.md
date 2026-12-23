@@ -25,7 +25,9 @@ Constraints that shape every change:
 - **Page-to-page transitions.** Navigation between pages is a cross-document view transition set up
   in the same two files: a page with `data-page` on `<html>` slides in over the home page and back
   out. An element marked `data-vt-shared="<name>"` on both pages travels between them, once
-  `css/styles.css` gives that name a `view-transition-name` rule.
+  `css/styles.css` gives that name a `view-transition-name` rule. In every page's `<head>`,
+  `js/boot.js` comes after the stylesheets: Chrome decides whether to run the transition when it
+  reaches `<body>`, and only a script placed after a stylesheet makes the parser wait for it.
 - **Bilingual ES / EN parity.** Spanish user-visible text lives directly in the HTML; English
   translations live in the page's `i18n.js` under matching `data-i18n` and `data-i18n-attr` keys.
   Every new visible string must exist in both languages.
