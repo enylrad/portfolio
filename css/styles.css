@@ -954,7 +954,10 @@ html:active-view-transition-type(page-pop)::view-transition-new(root) { animatio
    They are named only during a navigation (boot.js), so the theme and language transitions keep
    capturing the page as a whole. The title shrinks to its text so both sides scale alike. */
 html:active-view-transition-type(shared-luya-icon) [data-vt-shared="luya-icon"] { view-transition-name: luya-icon; }
-html:active-view-transition-type(shared-luya-title) [data-vt-shared="luya-title"] { view-transition-name: luya-title; width: fit-content; }
+html:active-view-transition-type(shared-luya-title) [data-vt-shared="luya-title"] {
+  view-transition-name: luya-title;
+  width: fit-content;
+}
 ::view-transition-group(luya-icon),
 ::view-transition-group(luya-title) {
   animation-duration: var(--page-nav-duration);
@@ -972,8 +975,12 @@ html:active-view-transition-type(shared-luya-title) [data-vt-shared="luya-title"
 }
 @keyframes page-enter-over { from { transform: translateX(100%); } }
 @keyframes page-leave-over { to { transform: translateX(100%); } }
-@keyframes page-sink-under { to { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); } }
-@keyframes page-rise-under { from { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); } }
+@keyframes page-sink-under {
+  to { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); }
+}
+@keyframes page-rise-under {
+  from { transform: translateX(var(--page-under-shift)); opacity: var(--page-under-opacity); }
+}
 
 /* ---------- Animations paused off-screen (JS adds .is-offscreen) ---------- */
 .is-offscreen, .is-offscreen::before, .is-offscreen::after, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
