@@ -8,6 +8,23 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
+
+// Root entries Firebase Hosting serves. Hosting publishes the repository root, so every other root
+// entry must be listed in `hosting.ignore` of firebase.json or it goes live with the next deploy.
+const PUBLISHED_ROOT_ENTRIES = [
+  'index.html',
+  'css',
+  'js',
+  'luya',
+  'cv',
+  'assets',
+  'vendor',
+  'robots.txt',
+  'sitemap.xml',
+];
+
+// Left out by the Firebase CLI itself, whatever firebase.json says.
+const IGNORED_BY_FIREBASE_CLI = ['.firebase', 'firebase-debug.log'];
 const errors = [];
 
 function fail(msg) {
@@ -214,12 +231,41 @@ function checkConfigFiles() {
   }
 }
 
+// 5. Validate that nothing at the repository root is published by accident.
+function checkPublishedFiles() {
+  console.log('\n5. Published files');
+  let ignore;
+  try {
+    ignore = JSON.parse(readFileSync(path.join(ROOT, 'firebase.json'), 'utf8')).hosting.ignore;
+  } catch {
+    return; // Already reported with the configuration files.
+  }
+
+  // `**/.*` only covers files: Firebase still uploads what is inside a folder whose name starts with a dot.
+  const isIgnored = (entry) =>
+    entry.isDirectory()
+      ? ignore.includes(`${entry.name}/**`) || ignore.includes(`**/${entry.name}/**`)
+      : ignore.includes(entry.name) || (entry.name.startsWith('.') && ignore.includes('**/.*'));
+
+  let unexpected = 0;
+  for (const entry of readdirSync(ROOT, { withFileTypes: true })) {
+    const isExpected = PUBLISHED_ROOT_ENTRIES.includes(entry.name) || IGNORED_BY_FIREBASE_CLI.includes(entry.name);
+    if (isExpected || isIgnored(entry)) continue;
+    fail(`"${entry.name}" would be published: add it to hosting.ignore in firebase.json or to PUBLISHED_ROOT_ENTRIES`);
+    unexpected++;
+  }
+  if (unexpected === 0) {
+    ok(`Only the ${PUBLISHED_ROOT_ENTRIES.length} expected root entries are published`);
+  }
+}
+
 await (async () => {
   console.log('Running dperez.dev validation suite...');
   checkJsSyntax();
   await checkI18nParity();
   checkAssetsAndCsp();
   checkConfigFiles();
+  checkPublishedFiles();
 
   if (errors.length > 0) {
     console.error(`\nFailed with ${errors.length} error(s).`);
