@@ -161,6 +161,16 @@ themeMeta.setAttribute('content', root.dataset.theme === 'light' ? '#f6f7f9' : '
 
 applyLang(root.dataset.lang === 'en' ? 'en' : 'es');
 
+// A page the browser restores from its back/forward cache comes back as the visitor left it, so
+// it would miss a theme or language they changed on another page in the meantime.
+addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  const theme = store.get('theme');
+  const lang = store.get('lang');
+  if ((theme === 'light' || theme === 'dark') && theme !== root.dataset.theme) setTheme(theme);
+  if ((lang === 'es' || lang === 'en') && lang !== root.lang) applyLang(lang);
+});
+
 /* =========================================================
    Copy email
    ========================================================= */
