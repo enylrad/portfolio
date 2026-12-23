@@ -108,7 +108,8 @@ node scripts/check.mjs
 2. 100% ES/EN translation parity between HTML `data-i18n` / `data-i18n-attr` keys and `i18n.js`.
 3. Local asset and internal link integrity (`src`, `href`, `srcset`).
 4. CSP compliance (no executable inline `<script>` tags).
-5. Valid JSON/XML configuration (`firebase.json`, `.firebaserc`, `sitemap.xml`, `robots.txt`).
+5. Valid JSON/XML configuration (`firebase.json`, `.firebaserc`, `sitemap.xml`, `robots.txt`) and a
+   `.well-known/security.txt` that has not expired.
 6. Published files: every entry at the repository root is either served on purpose or listed in
    `hosting.ignore`, so nothing goes live by accident.
 
