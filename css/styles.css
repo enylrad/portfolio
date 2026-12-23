@@ -65,6 +65,8 @@
   --page-nav-duration: .42s;
   --page-under-shift: -24%;
   --page-under-opacity: .5;
+  /* Share of that navigation after which the old title has faded out and the new one fades in. */
+  --page-title-swap: .3;
   --container: 1180px;
   --gutter: clamp(16px, 4vw, 40px);
   --nav-h: 68px;
@@ -948,13 +950,25 @@ html:active-view-transition-type(page-push)::view-transition-old(root) { animati
 html:active-view-transition-type(page-push)::view-transition-new(root) { animation-name: page-enter-over; z-index: 1; }
 html:active-view-transition-type(page-pop)::view-transition-old(root) { animation-name: page-leave-over; z-index: 1; }
 html:active-view-transition-type(page-pop)::view-transition-new(root) { animation-name: page-rise-under; }
-/* The Luya icon travels between its card on the home page and the hero of its own page. It is
-   named only during a navigation (boot.js), so the theme and language transitions keep capturing
-   the page as a whole. */
-html:active-view-transition-type(shared-element) [data-vt-shared] { view-transition-name: luya-icon; }
-html:active-view-transition-type(shared-element)::view-transition-group(luya-icon) {
+/* The Luya icon and title travel between its card on the home page and the hero of its own page.
+   They are named only during a navigation (boot.js), so the theme and language transitions keep
+   capturing the page as a whole. The title shrinks to its text so both sides scale alike. */
+html:active-view-transition-type(shared-luya-icon) [data-vt-shared="luya-icon"] { view-transition-name: luya-icon; }
+html:active-view-transition-type(shared-luya-title) [data-vt-shared="luya-title"] { view-transition-name: luya-title; width: fit-content; }
+::view-transition-group(luya-icon),
+::view-transition-group(luya-title) {
   animation-duration: var(--page-nav-duration);
   animation-timing-function: var(--ease);
+}
+/* The two titles break their lines differently, so they fade through instead of crossfading: the
+   old one is gone before the new one starts to show. */
+::view-transition-old(luya-title),
+::view-transition-new(luya-title) { animation-timing-function: linear; }
+::view-transition-old(luya-title) { animation-duration: calc(var(--page-nav-duration) * var(--page-title-swap)); }
+::view-transition-new(luya-title) {
+  animation-delay: calc(var(--page-nav-duration) * var(--page-title-swap));
+  animation-duration: calc(var(--page-nav-duration) * (1 - var(--page-title-swap)));
+  animation-fill-mode: both;
 }
 @keyframes page-enter-over { from { transform: translateX(100%); } }
 @keyframes page-leave-over { to { transform: translateX(100%); } }

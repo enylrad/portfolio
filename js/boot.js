@@ -17,19 +17,21 @@
   addEventListener('pagereveal', function (event) {
     if (!event.viewTransition) return;
     event.viewTransition.types.add(d.dataset.page ? 'page-push' : 'page-pop');
-    offerSharedElement(event.viewTransition);
+    offerSharedElements(event.viewTransition);
   });
-  // Each side also offers the element it marks with data-vt-shared, which then travels from one
-  // page to the other, but only while it can be seen: one that is scrolled away or still hidden
-  // would fly in from, or out to, nowhere.
+  // Each side also offers the elements it marks with data-vt-shared="name", which then travel from
+  // one page to the other, but only while they can be seen: one that is scrolled away or still
+  // hidden would fly in from, or out to, nowhere.
   addEventListener('pageswap', function (event) {
-    if (event.viewTransition) offerSharedElement(event.viewTransition);
+    if (event.viewTransition) offerSharedElements(event.viewTransition);
   });
-  function offerSharedElement(transition) {
-    var shared = document.querySelector('[data-vt-shared]'), box, onScreen;
-    if (!shared || !shared.checkVisibility({ opacityProperty: true })) return;
-    box = shared.getBoundingClientRect();
-    onScreen = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
-    if (onScreen) transition.types.add('shared-element');
+  function offerSharedElements(transition) {
+    document.querySelectorAll('[data-vt-shared]').forEach(function (shared) {
+      var box, onScreen;
+      if (!shared.checkVisibility({ opacityProperty: true })) return;
+      box = shared.getBoundingClientRect();
+      onScreen = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
+      if (onScreen) transition.types.add('shared-' + shared.dataset.vtShared);
+    });
   }
 })();
