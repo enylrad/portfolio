@@ -25,7 +25,7 @@ export const en = {
   'nav.roadmap': 'Roadmap',
 
   'hero.iconAlt': 'Trivial: La Última y Apago app icon',
-  'hero.badge': 'v3.4.0 · Available on Google Play · iOS coming soon',
+  'hero.badge': 'v3.5.0 · Available on Google Play · iOS coming soon',
   'hero.desc':
     '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. A ground-up rewrite of my original 2016 Android app.',
   'hero.tagOffline': '100% Offline-first',
@@ -44,7 +44,7 @@ export const en = {
     'Two distinct game modes, customizable retro visuals, and original synthesized audio crafted for the game.',
   'features.classic.title': 'Classic Trivial Mode',
   'features.classic.desc':
-    '30-tile pixel art hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 5-life Solo mode.',
+    '30-tile pixel art hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 5-life Solo mode. 3 right answers in a row bring the BONUS: pick a station you still need and play for its cartridge.',
   'features.challenge.title': '60s Arcade Challenge',
   'features.challenge.desc':
     '60-second countdown with +6s on right answers, -8s and -150 pts on misses, streak tiers up to 2000 pts, urgent <15s pulse, and crisp tactile feedback.',
@@ -62,7 +62,7 @@ export const en = {
     '4 global leaderboards, 10 synced achievements with automatic backfill on sign-in, 12 profile stats, and per-category mastery tracking.',
   'features.multiplayer.title': 'Local multiplayer, no internet',
   'features.multiplayer.desc':
-    'Matches for 2–4 players sharing one phone or, on Android, with a phone each over Bluetooth and Wi-Fi, fully offline and with automatic reconnection.',
+    'Matches for 2–4 players sharing one phone or, on Android, with a phone each over Bluetooth and Wi-Fi, fully offline and with automatic reconnection. Steals for whoever needs the cartridge, a head start cartridge, and rematches without leaving the room.',
   'features.adaptive.title': 'Landscape, tablets and foldables',
   'features.adaptive.desc':
     'Every screen lays itself out for the space it has, around a foldable’s hinge too: the pieces travel to their new place without losing the match, and the buttons sit on the side of your dominant hand.',
@@ -103,6 +103,8 @@ export const en = {
     'Automated EN/ES localization key-parity tests (LocalizationTest) alongside ktlint and Android Lint.',
   'arch.p4':
     'Private /admin web console on Firebase Hosting with Google sign-in to author, validate, batch-import bilingual questions, and publish OTA updates.',
+  'arch.p5':
+    'The rooms between nearby phones started as a module of the game and are now an open-source KMP library of my own, published on Maven Central:',
 
   'roadmap.kicker': 'What I am working on',
   'roadmap.title': 'Active roadmap.',
@@ -111,12 +113,12 @@ export const en = {
   'roadmap.statusActive': 'In progress',
   'roadmap.statusNext': 'Up next',
   'roadmap.statusPlanned': 'Planned',
-  'roadmap.v35.title': 'Question quality',
-  'roadmap.v35.p1':
+  'roadmap.v36.title': 'Question quality',
+  'roadmap.v36.p1':
     'Per-question success rate in /admin to spot the ones that do not match their difficulty.',
-  'roadmap.v35.p2': 'Reporting badly made questions without interrupting the match.',
-  'roadmap.v36.title': 'Community submissions & cloud restore',
-  'roadmap.v36.desc':
+  'roadmap.v36.p2': 'Reporting badly made questions without interrupting the match.',
+  'roadmap.v37.title': 'Community submissions & cloud restore',
+  'roadmap.v37.desc':
     'Moderated question submissions from players, plus progress and achievement restore on reinstall via Google Play Games Services.',
   'roadmap.monetization.title': 'Non-intrusive ads & one-time ad-free upgrade',
   'roadmap.monetization.desc':
