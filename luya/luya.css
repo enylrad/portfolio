@@ -250,6 +250,7 @@
   color: var(--text);
 }
 .arch-details .featured-points { margin-top: 0; }
+.arch-link { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
 .arch-pills { margin-top: 22px; }
 
 /* ---------- Roadmap ---------- */
