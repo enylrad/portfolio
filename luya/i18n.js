@@ -25,7 +25,7 @@ export const en = {
   'nav.roadmap': 'Roadmap',
 
   'hero.iconAlt': 'Trivial: La Última y Apago app icon',
-  'hero.badge': 'v3.5.0 · Available on Google Play · iOS coming soon',
+  'hero.badge': 'v3.5.1 · On Google Play · Coming soon to iPhone and iPad',
   'hero.desc':
     '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. A ground-up rewrite of my original 2016 Android app.',
   'hero.tagOffline': '100% Offline-first',
@@ -44,13 +44,13 @@ export const en = {
     'Two distinct game modes, customizable retro visuals, and original synthesized audio crafted for the game.',
   'features.classic.title': 'Classic Trivial Mode',
   'features.classic.desc':
-    '30-tile pixel art hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 5-life Solo mode. 3 right answers in a row bring the BONUS: pick a station you still need and play for its cartridge.',
+    '30-tile pixel art hexagonal circuit with 6 genre cartridges (RPG, Action, Shooters, Strategy, Sports, and Retro/Indie), animated 1–6 die, and a Final Boss question in 5-life Solo mode. Difficulty follows the stakes: cartridges and the Final Boss ask more of you than regular tiles. 3 right answers in a row bring the BONUS: pick a station you still need and play for its cartridge.',
   'features.challenge.title': '60s Arcade Challenge',
   'features.challenge.desc':
     '60-second countdown with +6s on right answers, -8s and -150 pts on misses, streak tiers up to 2000 pts, urgent <15s pulse, and crisp tactile feedback.',
   'features.styles.title': '6 visual styles + Light/Dark',
   'features.styles.desc':
-    'Switch anytime between 8-Bit, Arcade, Chaos, Game Boy, Neon, and Modern, paired with System, Light, or Dark themes.',
+    'Switch anytime between 8-Bit, Arcade, Chaos, Retro LCD, Neon, and Modern, paired with System, Light, or Dark themes.',
   'features.audio.title': 'Original audio & haptics',
   'features.audio.desc':
     '12 retro SFX and 10 original looping synth tracks with 500ms crossfades between the board and categories, plus Android HD haptics and iOS Taptic Engine.',
@@ -123,11 +123,12 @@ export const en = {
   'roadmap.monetization.title': 'Non-intrusive ads & one-time ad-free upgrade',
   'roadmap.monetization.desc':
     'Respectful monetization paired with a single one-time in-app purchase to remove ads permanently.',
-  'roadmap.ios.title': 'iOS App Store launch & Apple Game Center',
+  'roadmap.ios.title': 'Arrival on iPhone and iPad, and Game Center',
   'roadmap.ios.desc':
-    'Ship iosApp to the App Store and wire Apple GameKit behind the existing KMP GameServicesClient interface.',
+    'On its way to the App Store, with its leaderboards and achievements in Game Center behind the same KMP GameServicesClient interface that Google Play Games already uses.',
   'roadmap.backPortfolio': 'Back to dperez.dev',
 
+  'footer.website': 'Game website',
   'footer.privacy': 'Privacy Policy',
   'footer.contact': 'Contact',
   'footer.portfolio': 'Portfolio',

@@ -19,6 +19,7 @@ It has to be served over HTTP (not `file://`), because `js/main.js` is an ES mod
 | `js/boot.js` | Applies the saved theme and language before first paint |
 | `js/i18n.js` | English translations and per-language metadata |
 | `js/main.js` | Theme, language, animations and interactions |
+| `js/nav.js` | Background of the top bar on scroll, shared with the subpages |
 | `js/sprites.js` | Pixel art sprites (character matrices) for the site and the game |
 | `js/mascot.js` | Nav droid: puts on sunglasses in light mode and waves when clicked |
 | `js/game.js` | "Droid Runner" easter egg (loaded only when triggered) |
