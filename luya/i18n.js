@@ -56,7 +56,7 @@ export const en = {
     '12 retro SFX and 10 original looping synth tracks with 500ms crossfades between the board and categories, plus Android HD haptics and iOS Taptic Engine.',
   'features.catalog.title': 'Bilingual offline bank + OTA sync',
   'features.catalog.desc':
-    '300 verified Spanish and 300 verified English questions stored in Room KMP with ask-history tracking, updated over the air via Firestore REST API with zero extra SDKs.',
+    'Over 900 questions in Spanish and in English stored in Room KMP with ask-history tracking: 300 come with the app and the rest arrive via Firestore REST API with zero extra SDKs.',
   'features.playGames.title': 'Google Play Games Services v2',
   'features.playGames.desc':
     '4 global leaderboards, 10 synced achievements with automatic backfill on sign-in, 12 profile stats, and per-category mastery tracking.',
