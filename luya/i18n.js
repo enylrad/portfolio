@@ -25,7 +25,7 @@ export const en = {
   'nav.roadmap': 'Roadmap',
 
   'hero.iconAlt': 'Trivial: La Última y Apago app icon',
-  'hero.badge': 'v3.5.1 in beta · On Google Play · Coming soon to iPhone and iPad',
+  'hero.badge': 'v3.5.1 · On Google Play · Coming soon to iPhone and iPad',
   'hero.desc':
     '100% offline video game trivia built with Kotlin Multiplatform and Compose Multiplatform for Android and iOS. A ground-up rewrite of my original 2016 Android app.',
   'hero.tagOffline': '100% Offline-first',
@@ -125,7 +125,7 @@ export const en = {
     'Respectful monetization paired with a single one-time in-app purchase to remove ads permanently.',
   'roadmap.ios.title': 'Arrival on iPhone and iPad, and Game Center',
   'roadmap.ios.desc':
-    'First a TestFlight beta, then the App Store. Later on, Apple GameKit behind the existing KMP GameServicesClient interface.',
+    'On its way to the App Store, with its leaderboards and achievements in Game Center behind the same KMP GameServicesClient interface that Google Play Games already uses.',
   'roadmap.backPortfolio': 'Back to dperez.dev',
 
   'footer.website': 'Game website',
