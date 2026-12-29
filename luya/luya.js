@@ -1,6 +1,7 @@
 // Client logic for dperez.dev/luya: shared ES/EN & Light/Dark sync, trailer, gallery filters, and lightbox.
 
 import { en, esExtra, meta } from './i18n.js';
+import { initNav } from '../js/nav.js';
 
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
@@ -17,6 +18,8 @@ root.classList.remove('js-anim');
 
 const yearEl = $('.year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+initNav();
 
 // Build the Spanish dictionary from the primary HTML markup plus esExtra.
 const es = { ...esExtra };
