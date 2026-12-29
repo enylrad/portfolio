@@ -1,6 +1,7 @@
 import { en, esExtra, meta } from './i18n.js';
 import { mountSprites } from './sprites.js';
 import { initMascot } from './mascot.js';
+import { initNav } from './nav.js';
 
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
@@ -186,10 +187,7 @@ $$('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
 /* =========================================================
    Nav background on scroll
    ========================================================= */
-const nav = $('.nav');
-const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 20);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+initNav();
 
 /* =========================================================
    Tech cards: spotlight + 3D tilt
